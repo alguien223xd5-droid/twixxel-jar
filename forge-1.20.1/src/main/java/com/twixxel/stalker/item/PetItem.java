@@ -23,10 +23,16 @@ public class PetItem extends Item {
         this.petId = petId;
     }
 
+    // La mascota es unica: al ponerla el item se QUITA de la mano. Solo con st.shrink(1) en creativo el juego volvia a
+    // poner el item (restaura la cantidad tras usarlo) y cada clic sacaba otra mascota.
     @Override
     public InteractionResult useOn(UseOnContext ctx) {
         if (ctx.getLevel().isClientSide) return InteractionResult.SUCCESS;
-        if (ctx.getPlayer() instanceof ServerPlayer p) return Pets.place(p, ctx.getItemInHand(), petId, ctx.getClickedPos(), ctx.getClickedFace());
+        if (ctx.getPlayer() instanceof ServerPlayer p) {
+            InteractionResult r = Pets.place(p, ctx.getItemInHand(), petId, ctx.getClickedPos(), ctx.getClickedFace());
+            if (r == InteractionResult.SUCCESS) p.setItemInHand(ctx.getHand(), ItemStack.EMPTY);
+            return r;
+        }
         return InteractionResult.PASS;
     }
 
@@ -36,9 +42,12 @@ public class PetItem extends Item {
         if (level.isClientSide) return InteractionResultHolder.success(st);
         if (player instanceof ServerPlayer p) {
             BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE);
+            InteractionResult r;
             if (hit.getType() == HitResult.Type.BLOCK && hit.getLocation().distanceTo(player.getEyePosition()) <= 8)
-                Pets.place(p, st, petId, hit.getBlockPos(), hit.getDirection());
-            else Pets.place(p, st, petId, null, null);
+                r = Pets.place(p, st, petId, hit.getBlockPos(), hit.getDirection());
+            else r = Pets.place(p, st, petId, null, null);
+            if (r == InteractionResult.SUCCESS) return InteractionResultHolder.sidedSuccess(ItemStack.EMPTY, false);
+            return InteractionResultHolder.fail(st);
         }
         return InteractionResultHolder.sidedSuccess(st, false);
     }

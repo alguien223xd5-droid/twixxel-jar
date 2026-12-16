@@ -287,6 +287,7 @@ public final class Pets {
     }
 
     private static void pickUp(StalkerEntity m, ServerPlayer p) {
+        if (m.isRemoved() || !m.isAlive()) return;                       // doble clic en "Agarrar": no dar dos items
         Item it = ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(TwixxelMod.MODID, itemOf(m)));
         if (it == null) return;
         ItemStack st = new ItemStack(it);
