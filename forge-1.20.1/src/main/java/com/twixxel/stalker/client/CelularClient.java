@@ -56,6 +56,14 @@ public final class CelularClient {
         return ClientLang.es();
     }
 
+    /** Aviso corto en la barra de accion (diagnostico sin tener que sacar el latest.log). */
+    private static void say(String es, String en) {
+        var mc = Minecraft.getInstance();
+        if (mc.player != null) mc.player.displayClientMessage(Component.literal("§7[celular] " + (es() ? es : en)), true);
+    }
+
+    private static boolean loggedError;
+
     // ---------- control ----------
     public static void toggle() {
         long now = System.currentTimeMillis();
@@ -73,7 +81,9 @@ public final class CelularClient {
     private static void start(int v) {
         playing = v;
         loggedRender = false;
+        loggedError = false;
         missing = null;
+        say("Video " + (v + 1) + " iniciado", "Video " + (v + 1) + " started");
         LOG.info("[twixxel] celular: video {} ({} cuadros)", v + 1, VIDEOS[v].frames());
         t0 = System.currentTimeMillis();
         playSound();
@@ -158,8 +168,20 @@ public final class CelularClient {
         g.blit(FRAME, -50, -92, 100, 184, 0, 0, 200, 368, 200, 368);
         RenderSystem.enableBlend();
         // cuadro actual + fundido hacia el siguiente: 10 fps se ven fluidos como video; se recorta 1 px para que no se cuele el cuadro vecino
-        blitFrame(g, v, f, 1f);
-        if (nf != f && frac > .02f) blitFrame(g, v, nf, frac);
+        try {
+            blitFrame(g, v, f, 1f);
+            if (nf != f && frac > .02f) blitFrame(g, v, nf, frac);
+        } catch (Exception ex) {                                       // un cuadro que falla ya no tumba el juego ni queda mudo
+            if (!loggedError) {
+                loggedError = true;
+                LOG.error("[twixxel] celular: error dibujando el cuadro {} del video {}", f, playing + 1, ex);
+                say("Error al dibujar el cuadro " + f + " (mira latest.log)", "Error drawing frame " + f + " (see latest.log)");
+            }
+        }
+        if (System.currentTimeMillis() - t0 < 4000) {                  // los primeros 4 s: estado en pantalla
+            g.setColor(1f, 1f, 1f, 1f);
+            g.drawCenteredString(Minecraft.getInstance().font, "Video " + (playing + 1) + "  " + f + "/" + v.frames(), 0, 96, 0xAAAAAA);
+        }
         if (f != lastF) {                                              // suelta de la GPU los cuadros ya vistos (son 3268 imagenes)
             var tm = Minecraft.getInstance().getTextureManager();
             for (int k = Math.max(0, f - 6); k < f - 2; k++) tm.release(frameLoc(v, k));
@@ -195,6 +217,10 @@ public final class CelularClient {
 
     @Mod.EventBusSubscriber(modid = "twixxel", value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
     public static final class ForgeEvents {
+        static {
+            LOG.info("[twixxel] celular: eventos de dibujo registrados");   // si esta linea no sale, la clase no se registro
+        }
+
         @SubscribeEvent
         public static void gui(RenderGuiEvent.Post ev) {
             render(ev.getGuiGraphics(), ev.getWindow().getGuiScaledWidth(), ev.getWindow().getGuiScaledHeight());
@@ -208,6 +234,7 @@ public final class CelularClient {
                     || !(mc.player.getMainHandItem().getItem() instanceof com.twixxel.stalker.item.CelularItem
                     || mc.player.getOffhandItem().getItem() instanceof com.twixxel.stalker.item.CelularItem)) {
                 LOG.info("[twixxel] celular: apagado (lo soltaste o moriste)");
+                say("Apagado: ya no tienes el celular en la mano", "Off: the phone is no longer in your hand");
                 stop();
             }
         }
