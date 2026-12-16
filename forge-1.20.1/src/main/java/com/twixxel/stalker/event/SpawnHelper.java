@@ -390,18 +390,33 @@ public final class SpawnHelper {
             if (pk.treeOnly && !tree) continue;
             if (!tree && !cover(level, pk, b)) continue;
             double fx = (b.getX() + 0.5 - player.getX()) / d, fz = (b.getZ() + 0.5 - player.getZ()) / d;
-            double rx = -fz, rz = fx;
+            double lookFx = fx, lookFz = fz;
+            if (!tree) {    // pared: se usa la cara del bloque que da al jugador (N/S/E/O); en diagonal confundia paredes con esquinas
+                if (Math.abs(fx) >= Math.abs(fz)) {
+                    fx = Math.signum(fx);
+                    fz = 0;
+                } else {
+                    fx = 0;
+                    fz = Math.signum(fz);
+                }
+            }
+            int lx = (int) Math.round(-fz), lz = (int) Math.round(fx);            // a lo largo de la pared (lado +)
             double wallH = tree ? 3 : 0;
+            int sides = 3;
             if (!tree) {
-                BlockPos s1 = b.offset((int) Math.round(rx), 0, (int) Math.round(rz));
-                BlockPos s2 = b.offset((int) -Math.round(rx), 0, (int) -Math.round(rz));
-                boolean c1 = cover(level, pk, s1), c2 = cover(level, pk, s2);
+                boolean c1 = cover(level, pk, b.offset(lx, 0, lz)), c2 = cover(level, pk, b.offset(-lx, 0, -lz));
                 int h = 1;
                 while (h < 6 && cover(level, pk, b.above(h))) h++;
                 if (c1 && c2 && h >= 2 && h <= (pk.wallOnly ? 4 : 5)) wallH = h;      // pared de 3 de ancho
-                boolean edge = !c1 || !c2;                                           // pilar o esquina
-                if (pk.wallOnly ? wallH == 0 : (wallH == 0 && !edge)) continue;
+                if (pk.wallOnly && wallH == 0) continue;
                 if (!passable(level, b.above(h))) continue;                          // la parte de arriba debe estar libre
+                // de costado solo si la pared tapa toda la cabeza y al lado hay hueco para sacarla
+                sides = 0;
+                if (h + 0.25 >= pk.headUp) {
+                    if (sideOpen(level, b, lx, lz, pk.headUp)) sides |= 1;
+                    if (sideOpen(level, b, -lx, -lz, pk.headUp)) sides |= 2;
+                }
+                if (sides == 0 && !pk.canTop(wallH, false)) continue;
             }
             double sx = b.getX() + 0.5 + fx * pk.behind, sz = b.getZ() + 0.5 + fz * pk.behind;
             int gy = Integer.MIN_VALUE;
@@ -415,11 +430,17 @@ public final class SpawnHelper {
             if (gy == Integer.MIN_VALUE) continue;
             if (!tree && gy != b.getY()) continue;                  // el bloque es la base de la pared
             if (tree && Math.abs(gy - b.getY()) > 1) continue;
+            if (!tree) {    // el cuerpo se corre al costado al asomarse: ahi no puede haber bloques
+                BlockPos hb = BlockPos.containing(sx, gy, sz);
+                if ((sides & 1) != 0 && (!passable(level, hb.offset(lx, 0, lz)) || !passable(level, hb.offset(lx, 1, lz)))) sides &= ~1;
+                if ((sides & 2) != 0 && (!passable(level, hb.offset(-lx, 0, -lz)) || !passable(level, hb.offset(-lx, 1, -lz)))) sides &= ~2;
+                if (sides == 0 && !pk.canTop(wallH, false)) continue;
+            }
             Vec3 chest = new Vec3(sx, gy + 1.2, sz), foot = new Vec3(sx, gy + 0.4, sz);
             if (!hidden(level, player, chest) || !hidden(level, player, foot)) continue;
-            double[] c = {sx, gy, sz, fx, fz, wallH, tree ? 1 : 0};
+            double[] c = {sx, gy, sz, fx, fz, wallH, tree ? 1 : 0, sides};
             any.add(c);
-            if (look.x * fx / 1 + look.z * fz >= 0.3 * ll) good.add(c);
+            if (look.x * lookFx + look.z * lookFz >= 0.3 * ll) good.add(c);
         }
         List<double[]> pool = good.isEmpty() ? any : good;
         if (pool.isEmpty()) return false;
@@ -428,8 +449,15 @@ public final class SpawnHelper {
         if (e == null) return false;
         e.moveTo(c[0], c[1], c[2], 0f, 0f);
         e.setVictim(player);
-        e.setPeek(c[0], c[1], c[2], c[3], c[4], c[5], c[6] > 0);
+        e.setPeek(c[0], c[1], c[2], c[3], c[4], c[5], c[6] > 0, (int) c[7]);
         level.addFreshEntity(e);
+        return true;
+    }
+
+    /** Al costado de la pared (a la altura del cuerpo y la cabeza) no hay bloques: por ahi se ve al asomarse. */
+    private static boolean sideOpen(ServerLevel level, BlockPos b, int ox, int oz, double headUp) {
+        int top = Math.max(1, (int) Math.ceil(headUp) - 1);
+        for (int y = 1; y <= top; y++) if (!passable(level, b.offset(ox, y, oz))) return false;
         return true;
     }
 

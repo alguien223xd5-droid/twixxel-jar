@@ -38,6 +38,18 @@ public final class PeekProfile {
     public String textEs, textEn;        // texto al aparecer
     public int natMinTicks = 1200, natMaxTicks = 6000;
 
+    /** Cuanto baja el modelo (unidades de animacion) para que la cara quede justo encima de una pared de esa altura. */
+    public int baja(double wallH) {
+        return headStand > 0 ? (int) Math.round((headStand - (wallH + 0.45)) * 32) : 0;
+    }
+
+    /** Se puede asomar POR ARRIBA de esta pared (pared ancha de 2-5 de alto y la animacion alcanza a bajar lo necesario). */
+    public boolean canTop(double wallH, boolean tree) {
+        if (tree || style == Style.STATIC || style == Style.GRIP || wallH < 2 || wallH > 5) return false;
+        int b = baja(wallH);
+        return headStand == 0 || (b <= bajaMax && b >= -100);
+    }
+
     public static final Map<String, PeekProfile> ALL = new HashMap<>();
 
     static {

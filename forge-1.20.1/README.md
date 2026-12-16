@@ -265,3 +265,13 @@ Entidades: 114 definiciones (45 nuevas, `stalker_observer` se conserva aunque 5.
 - Celular con diagnostico en pantalla (sin necesitar el `latest.log`): al elegir un video sale en la barra de accion "[celular] Video N iniciado"; los primeros 4 s se ve debajo del telefono "Video N  cuadro/total"; si se apaga solo avisa "Apagado: ya no tienes el celular en la mano"; si un cuadro falla al dibujarse avisa y lo deja en el log en vez de tumbar el juego. Ademas `latest.log` registra "celular: eventos de dibujo registrados" al arrancar (si no sale, la clase de eventos no se registro).
 - Como leerlo: si ves "iniciado" pero ningun texto gris ni video, el evento de dibujo no se ejecuta; si ves el texto gris pero no el telefono, es la textura; si sale "Apagado", el tick lo esta cortando.
 - Aproximacion: es una version de diagnostico, no un arreglo confirmado del video (sigue sin reproducirse el fallo aqui).
+
+## Tanda 58
+- Los que se asoman tras una pared (`run_asoma`, `spotted_asoma`, `goat_asoma`, `peeker`) quedaban mal colocados:
+  - El costado se calculaba en diagonal (jugador -> bloque) y no a lo largo de la pared: ahora se usa la cara del bloque que da al jugador (N/S/E/O).
+  - Se asomaban de costado en medio de una pared ancha (la cabeza quedaba dentro de los bloques): ahora de costado solo si al lado de la pared hay hueco a la altura del cuerpo y la cabeza; si no, solo por arriba; si no se puede ninguna, se busca otro sitio.
+  - El lado izquierdo/derecho era al azar (la mitad de las veces se asomaba contra la pared): ahora siempre hacia el borde libre.
+  - De costado se exige que la pared tape toda la cabeza (antes valian paredes mas bajas y se veia la cabeza por encima).
+  - El cuerpo se corre al asomarse: se comprueba que ahi no haya bloques.
+- Los de arbol (`peek1/2`, `vida_asoma`, `grip`) no cambian.
+- Aproximacion: no se pudo probar en el juego.

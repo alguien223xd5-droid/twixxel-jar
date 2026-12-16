@@ -1673,6 +1673,12 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
 
     /** La define el spawner: posicion escondida, direccion jugador->escondite y altura de la pared. */
     public void setPeek(double x, double y, double z, double fx, double fz, double wallH, boolean tree) {
+        setPeek(x, y, z, fx, fz, wallH, tree, 3);
+    }
+
+    /** sides: por que costado se puede asomar (bit 1 = lado +, bit 2 = lado -, 0 = solo por arriba). */
+    public void setPeek(double x, double y, double z, double fx, double fz, double wallH, boolean tree, int sides) {
+        pSides = sides;
         hideX = x;
         hideY = y;
         hideZ = z;
@@ -1683,6 +1689,7 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
     }
 
     private boolean pTree = false;
+    private int pSides = 3;
 
     private float yawToward(ServerPlayer p) {
         return (float) (Math.atan2(-(p.getX() - getX()), p.getZ() - getZ()) * 180 / Math.PI) + peek.yawExtra;
@@ -1767,13 +1774,16 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
                     return;
                 }
                 if (--pT > 0 && pk.style == PeekProfile.Style.PEEKER) return;
-                pSgn = random.nextBoolean() ? 1 : -1;
-                setProp("lado", pSgn > 0 ? 0 : 1);
-                int baja = pk.headStand > 0 ? (int) Math.round((pk.headStand - (pWallH + 0.45)) * 32) : 0;
-                boolean topOk = !pTree && pWallH >= 2 && pWallH <= 5 && pk.style != PeekProfile.Style.STATIC
-                        && (pk.headStand == 0 || (baja <= pk.bajaMax && baja >= -100));
-                pMode = topOk && random.nextBoolean() ? 1 : 0;
+                int baja = pk.baja(pWallH);
+                boolean topOk = pk.canTop(pWallH, pTree);
+                boolean sideOk = pSides != 0;
+                pMode = topOk && (!sideOk || random.nextBoolean()) ? 1 : 0;
                 if (pk.style == PeekProfile.Style.STATIC) pMode = 0;
+                // de costado: siempre hacia el borde libre de la pared (antes era al azar y a veces se asomaba contra los bloques)
+                if (pMode == 0 && pSides == 1) pSgn = 1;
+                else if (pMode == 0 && pSides == 2) pSgn = -1;
+                else pSgn = random.nextBoolean() ? 1 : -1;
+                setProp("lado", pSgn > 0 ? 0 : 1);
                 setProp("baja", pMode == 1 ? baja : 0);
                 setProp("fase", pMode == 1 ? pk.topFase : pk.sideFase);
                 if (pk.scream != null && !pScreamed) {
