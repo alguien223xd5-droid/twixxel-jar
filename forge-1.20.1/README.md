@@ -305,3 +305,7 @@ Entidades: 114 definiciones (45 nuevas, `stalker_observer` se conserva aunque 5.
 - "Come with me" (`stalker_goat_window`) casi nunca salia: solo buscaba ventanas de EXACTAMENTE 1x1 (un solo cristal sin otro alrededor) y en casas normales no hay, asi que reintentaba cada 5 s sin encontrar sitio. Ahora sigue prefiriendo una 1x1, pero si no hay usa una de 1x2, 2x1 o 2x2 (`ScareProfile.fallbackSizes`).
 - Sale solo de forma natural cada 7.5-15 min si no hay otro stalker activo; para probarlo: `/twixxel event stalker_goat_window` cerca de una ventana (a 12 bloques o menos, con hueco detras del cristal).
 - Aproximacion: no se pudo probar en el juego.
+
+## Tanda 65
+- Stalkers de ventana: antes elegian el lado del cristal solo al aparecer. Ahora, mientras esperan (antes de activarse), cada medio segundo revisan de que lado esta el jugador: si estas afuera se ponen adentro y si entras a la casa se pasan afuera, siempre pegados al cristal y mirando hacia el (`StalkerEntity.windowSide`). Las grietas/sangre del cristal pasan a la cara que ve el jugador. Tiene medio bloque de margen para no temblar si estas justo en la pared, y solo cambia si al otro lado hay sitio.
+- Aproximacion: no se pudo probar en el juego.

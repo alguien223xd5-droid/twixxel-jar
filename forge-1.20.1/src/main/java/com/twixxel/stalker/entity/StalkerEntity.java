@@ -1371,6 +1371,38 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         this.crack = c;
     }
 
+    private boolean free(BlockPos b) {
+        return level().getBlockState(b).getCollisionShape(level(), b).isEmpty();
+    }
+
+    /**
+     * Ventana: siempre del lado contrario al jugador, pegado al cristal. Si estas afuera se pone adentro; si entras a la
+     * casa se pone afuera (solo mientras espera, y si al otro lado hay sitio). winN apunta hacia donde esta el stalker.
+     */
+    private void windowSide(ServerPlayer p, ScareProfile sc) {
+        if (glassBroken || (winNX == 0 && winNZ == 0)) return;
+        double front = (p.getX() - winX) * winNX + (p.getZ() - winZ) * winNZ;
+        if (front < 0.6) return;                                     // sigues del otro lado (con margen para no temblar)
+        double nx = -winNX, nz = -winNZ;
+        double sx = winX + nx * sc.out, sz = winZ + nz * sc.out;
+        BlockPos sp = BlockPos.containing(sx, getY(), sz);
+        if (!free(sp) || !free(sp.above())) return;                  // al otro lado no cabe
+        winNX = nx;
+        winNZ = nz;
+        setPos(sx, getY(), sz);
+        float yaw = (float) (Math.atan2(-nz, -nx) * 180 / Math.PI) - 90f;   // mira hacia el cristal
+        setYRot(yaw);
+        setYHeadRot(yaw);
+        setYBodyRot(yaw);
+        if (crack != null && !glass.isEmpty()) {                     // grietas / sangre: a la cara que ve el jugador
+            var key = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(level().getBlockState(glass.get(0)).getBlock());
+            boolean thin = key != null && (key.getPath().contains("pane") || key.getPath().contains("bars"));
+            double k = thin ? 0.12 : 0.53;
+            crack.moveTo(winX - nx * k, winY, winZ - nz * k, (float) (Math.atan2(nx, -nz) * 180 / Math.PI), 0f);
+        }
+        sGaze = 0;
+    }
+
     /** Entidad manejada por otra escena (no corre su propia IA). */
     /** Cabra/stalker de campo abierto esperando (aun no te persigue). */
     public boolean isFieldWaiting() {
@@ -1555,6 +1587,7 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
             return;
         }
         if (sPhase == 0) {
+            if (sc.kind == ScareProfile.Kind.WINDOW && sT > sc.riseTicks && sT % 10 == 0) windowSide(p, sc);
             if (sc.riseFrom > 0 && sT <= sc.riseTicks) {
                 double f = sT / (double) sc.riseTicks;
                 setPos(getX(), scareY + sc.spawnDy - sc.riseFrom * (1 - f), getZ());
