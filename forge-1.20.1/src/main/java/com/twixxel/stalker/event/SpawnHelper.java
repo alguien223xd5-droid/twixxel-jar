@@ -155,18 +155,19 @@ public final class SpawnHelper {
         ServerLevel level = player.serverLevel();
         hvFullFlag = full;
         if (sc.kind == ScareProfile.Kind.TUNNEL) return spawnCueva(player, level, ro.get());
-        return sc.kind == ScareProfile.Kind.TREE ? spawnTree(player, level, ro.get())
-                : spawnWindow(player, level, ro.get(), sc);
+        if (sc.kind == ScareProfile.Kind.TREE) return spawnTree(player, level, ro.get());
+        if (spawnWindow(player, level, ro.get(), sc, sc.sizes)) return true;
+        return sc.fallbackSizes != null && spawnWindow(player, level, ro.get(), sc, sc.fallbackSizes);
     }
 
     private static boolean spawnWindow(ServerPlayer player, ServerLevel level,
-                                       EntityType<StalkerEntity> type, ScareProfile sc) {
+                                       EntityType<StalkerEntity> type, ScareProfile sc, int[][] sizes) {
         BlockPos base = player.blockPosition();
         double bestD = 1e9;
         List<BlockPos> bestBlocks = null;
         double bx = 0, by = 0, bz = 0;
         int bAxis = 0;
-        for (int[] size : sc.sizes) {
+        for (int[] size : sizes) {
             int w = size[0], h = size[1];
             for (int x = -12; x <= 12; x++) for (int z = -12; z <= 12; z++) for (int y = -4; y <= 5; y++) {
                 BlockPos o = base.offset(x, y, z);

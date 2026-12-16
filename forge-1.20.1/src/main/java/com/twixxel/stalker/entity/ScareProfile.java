@@ -9,6 +9,7 @@ public final class ScareProfile {
 
     public Kind kind = Kind.WINDOW;
     public int[][] sizes = {{2, 2}};   // tamanos de ventana {ancho, alto}
+    public int[][] fallbackSizes;      // si no hay ninguna de "sizes" cerca, prueba estas
     public String voice;
     public int repeat = 80;            // la voz se repite cada N ticks hasta que lo mires
     public int voiceTicks = 32;        // el texto se ve mientras suena
@@ -148,6 +149,7 @@ public final class ScareProfile {
         p = new ScareProfile();                // cabra de la ventana 1x1: "Come with me"; si la miras se va a los 2 s
         p.kind = Kind.WINDOW;
         p.sizes = new int[][]{{1, 1}};
+        p.fallbackSizes = new int[][]{{1, 2}, {2, 1}, {2, 2}};   // casi nadie tiene ventanas 1x1: si no hay, usa otra
         p.voice = "stalker.goat_window_voice";
         p.repeat = 80;
         p.voiceTicks = 32;
