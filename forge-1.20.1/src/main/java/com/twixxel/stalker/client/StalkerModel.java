@@ -20,6 +20,17 @@ public class StalkerModel extends GeoModel<StalkerEntity> {
         return entity.animLocation();
     }
 
+    /**
+     * Con cara trasera oculta, como en Bedrock. Los modelos son planos (grosor 0) con cara delantera y trasera en el mismo
+     * plano; GeckoLib por defecto dibuja las dos (entityCutoutNoCull) y se veia el dibujo encimado con su reflejo
+     * (manos en circulo, piernas en rombos, piezas "descolocadas"). La Verity sigue igual por su malla propia.
+     */
+    @Override
+    public net.minecraft.client.renderer.RenderType getRenderType(StalkerEntity entity, ResourceLocation texture) {
+        if ("verity".equals(entity.getDefId())) return super.getRenderType(entity, texture);
+        return net.minecraft.client.renderer.RenderType.entityCutout(texture);
+    }
+
     /** Verity: la cara siempre mira a la camara (yaw calculado aqui, no depende del signo de la animacion Molang). */
     @Override
     public void setCustomAnimations(StalkerEntity entity, long instanceId, software.bernie.geckolib.core.animation.AnimationState<StalkerEntity> state) {

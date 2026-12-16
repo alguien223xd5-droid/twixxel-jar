@@ -275,3 +275,8 @@ Entidades: 114 definiciones (45 nuevas, `stalker_observer` se conserva aunque 5.
   - El cuerpo se corre al asomarse: se comprueba que ahi no haya bloques.
 - Los de arbol (`peek1/2`, `vida_asoma`, `grip`) no cambian.
 - Aproximacion: no se pudo probar en el juego.
+
+## Tanda 59
+- Texturas "bugueadas" (ej. la cabra malvada: manos en circulo, piernas en rombos, cabeza y piezas descolocadas): casi todos los modelos (117 de 122) son planos de grosor 0 con cara delantera y trasera en el mismo plano. GeckoLib dibuja por defecto sin ocultar caras traseras (`entityCutoutNoCull`), asi que se veia el dibujo encimado con su reflejo (o con el dibujo de la espalda). Ahora `StalkerModel.getRenderType` usa `entityCutout` (oculta la cara trasera, como en Bedrock). La Verity sigue igual por su malla propia.
+- Comprobado con el codigo de GeckoLib 4.4.9: las caras estan bien orientadas para esto, y con el giro hacia la camara del addon (`twx_mirar ... .yz`) la cara que queda de frente es la correcta.
+- Aproximacion: no se pudo ver en el juego; si algun stalker se ve de espaldas o desaparece desde un lado, avisa cual.
