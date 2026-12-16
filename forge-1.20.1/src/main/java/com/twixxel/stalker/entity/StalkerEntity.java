@@ -1116,6 +1116,20 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         return "door".equals(def.behavior);
     }
 
+    private BlockPos doorPos;   // la puerta detras de la que espera (la abre al activarse)
+
+    public void setDoorPos(BlockPos pos) {
+        doorPos = pos;
+    }
+
+    private void setDoorOpen(boolean open) {
+        if (doorPos == null) return;
+        BlockState st = level().getBlockState(doorPos);
+        if (st.getBlock() instanceof net.minecraft.world.level.block.DoorBlock db && st.getValue(net.minecraft.world.level.block.DoorBlock.OPEN) != open) {
+            db.setOpen(this, level(), st, doorPos, open);
+        }
+    }
+
     private void doorTick() {
         ServerPlayer p = victim();
         if (p == null) {
@@ -1150,6 +1164,7 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
                 doorPhase = 1;
                 doorT = 0;
                 setProp("activo", 1);
+                setDoorOpen(true);                                       // abre la puerta y mete el brazo
                 stopSoundAll("stalker.door_voice");
                 playTo(p, "stalker.door_anim");
                 p.connection.send(new ClientboundSetActionBarTextPacket(Component.empty()));
@@ -1157,6 +1172,7 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
                 p.addEffect(new MobEffectInstance(MobEffects.JUMP, 148, 200, false, false));
             }
         } else if (doorT >= 148) {         // acaba la animacion: te puedes mover; tienes 1 min para salir
+            setDoorOpen(false);                                          // se va y la puerta se cierra
             com.twixxel.stalker.event.Director.startRunWatch(p);
             discard();
         }

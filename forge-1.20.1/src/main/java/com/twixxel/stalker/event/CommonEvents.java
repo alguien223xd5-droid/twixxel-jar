@@ -66,6 +66,9 @@ public class CommonEvents {
         for (StalkerEntity e : StalkerEntity.ACTIVE) {
             if (e.isDoorStalker() || e.locksDoors()) {
                 event.setCanceled(true);
+                if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer sp)          // que no parezca un bug
+                    sp.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                            Lang.es() ? "\u00a77La puerta no se abre..." : "\u00a77The door won't open..."), true);
                 return;
             }
         }

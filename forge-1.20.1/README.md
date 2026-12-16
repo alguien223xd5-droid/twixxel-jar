@@ -290,3 +290,8 @@ Entidades: 114 definiciones (45 nuevas, `stalker_observer` se conserva aunque 5.
 - Celular: con la tanda 57 se vio que el video arranca (sale "Video N iniciado" y el audio) pero no se dibuja nada (ni el texto gris): el evento de dibujo de la GUI de Forge no esta pintando el celular. Ahora, si en un cuadro no se dibujo por `RenderGuiEvent.Post`, se dibuja con un respaldo propio al final del cuadro (`RenderTickEvent` + proyeccion de GUI propia), sin depender de ese evento.
 - Diagnostico: a los 2 s sale en la barra de accion "dibujo: GUI X / respaldo Y" (cuantas veces se dibujo por cada via).
 - Aproximacion: no se pudo probar en el juego.
+
+## Tanda 62
+- `stalker_door`: al mirarlo se activaba la animacion de "alcanzar" pero nunca se abria el bloque de la puerta (metia el brazo con la puerta cerrada). Ahora el spawner le pasa la puerta (`setDoorPos`), al activarse la abre y al terminar la animacion la cierra.
+- Mientras esta afuera no puedes usar puertas (es del addon, "GO OUTSIDE"); ahora al intentarlo sale "La puerta no se abre..." para que no parezca un bug.
+- Aproximacion: no se pudo probar en el juego; el addon original no esta en el repo para confirmar si dejaba la puerta abierta al final.

@@ -131,6 +131,7 @@ public final class SpawnHelper {
             e.moveTo(t.getX() + .5, t.getY(), t.getZ() + .5, 0f, 0f);
             e.setYRot((float) (Math.atan2(-d[1], -d[0]) * 180 / Math.PI) - 90f);   // mira hacia la puerta
             e.setVictim(player);
+            e.setDoorPos(best);
             level.addFreshEntity(e);
             return true;
         }
