@@ -285,3 +285,8 @@ Entidades: 114 definiciones (45 nuevas, `stalker_observer` se conserva aunque 5.
 - La mascota se multiplicaba: en creativo el juego devuelve el item tras usarlo, asi que `st.shrink(1)` no lo gastaba y cada clic sacaba otra mascota. Ahora al ponerla el item se quita de la mano (`setItemInHand(EMPTY)` / devolver `EMPTY`), tambien en creativo.
 - "Agarrar" ignora un segundo clic sobre una mascota ya recogida.
 - Aproximacion: si en supervivencia tambien se duplicaba, dime como lo haces paso a paso.
+
+## Tanda 61
+- Celular: con la tanda 57 se vio que el video arranca (sale "Video N iniciado" y el audio) pero no se dibuja nada (ni el texto gris): el evento de dibujo de la GUI de Forge no esta pintando el celular. Ahora, si en un cuadro no se dibujo por `RenderGuiEvent.Post`, se dibuja con un respaldo propio al final del cuadro (`RenderTickEvent` + proyeccion de GUI propia), sin depender de ese evento.
+- Diagnostico: a los 2 s sale en la barra de accion "dibujo: GUI X / respaldo Y" (cuantas veces se dibujo por cada via).
+- Aproximacion: no se pudo probar en el juego.

@@ -83,6 +83,9 @@ public final class CelularClient {
         loggedRender = false;
         loggedError = false;
         missing = null;
+        viaGui = 0;
+        viaBackup = 0;
+        reported = false;
         say("Video " + (v + 1) + " iniciado", "Video " + (v + 1) + " started");
         LOG.info("[twixxel] celular: video {} ({} cuadros)", v + 1, VIDEOS[v].frames());
         t0 = System.currentTimeMillis();
@@ -142,8 +145,38 @@ public final class CelularClient {
     }
 
     // ---------- pantalla del celular ----------
+    // un dibujo por cuadro: por el evento de la GUI de Forge o, si ese no llego, por el respaldo al final del cuadro
+    private static long frameId = 0, drawnFrame = -1;
+    private static int viaGui = 0, viaBackup = 0;
+    private static boolean reported = false;
+
+    /** Respaldo: dibuja el celular al final del cuadro con su propia proyeccion de GUI, sin depender de RenderGuiEvent. */
+    private static void drawBackup(Minecraft mc) {
+        var win = mc.getWindow();
+        float far = net.minecraftforge.client.ForgeHooksClient.getGuiFarPlane();
+        org.joml.Matrix4f proj = new org.joml.Matrix4f().setOrtho(0f, (float) (win.getWidth() / win.getGuiScale()),
+                (float) (win.getHeight() / win.getGuiScale()), 0f, 1000f, far);
+        RenderSystem.setProjectionMatrix(proj, com.mojang.blaze3d.vertex.VertexSorting.ORTHOGRAPHIC_Z);
+        var mv = RenderSystem.getModelViewStack();
+        mv.pushPose();
+        mv.setIdentity();
+        mv.translate(0f, 0f, 1000f - far);
+        RenderSystem.applyModelViewMatrix();
+        RenderSystem.disableDepthTest();
+        try {
+            GuiGraphics g = new GuiGraphics(mc, mc.renderBuffers().bufferSource());
+            render(g, win.getGuiScaledWidth(), win.getGuiScaledHeight());
+            g.flush();
+        } finally {
+            RenderSystem.enableDepthTest();
+            mv.popPose();
+            RenderSystem.applyModelViewMatrix();
+        }
+    }
+
     private static void render(GuiGraphics g, int w, int h) {
         if (playing < 0) return;
+        drawnFrame = frameId;
         Video v = VIDEOS[playing];
         if (!loggedRender) {
             loggedRender = true;
@@ -223,13 +256,41 @@ public final class CelularClient {
 
         @SubscribeEvent
         public static void gui(RenderGuiEvent.Post ev) {
+            if (playing < 0 || drawnFrame == frameId) return;
+            viaGui++;
             render(ev.getGuiGraphics(), ev.getWindow().getGuiScaledWidth(), ev.getWindow().getGuiScaledHeight());
+        }
+
+        @SubscribeEvent
+        public static void frame(TickEvent.RenderTickEvent ev) {
+            if (ev.phase == TickEvent.Phase.START) {
+                frameId++;
+                return;
+            }
+            if (playing < 0 || drawnFrame == frameId) return;
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.level == null || mc.options.hideGui) return;
+            viaBackup++;
+            try {
+                drawBackup(mc);
+            } catch (Exception ex) {
+                if (!loggedError) {
+                    loggedError = true;
+                    LOG.error("[twixxel] celular: fallo el dibujo de respaldo", ex);
+                    say("Error en el dibujo de respaldo (mira latest.log)", "Backup drawing failed (see latest.log)");
+                }
+            }
         }
 
         @SubscribeEvent
         public static void tick(TickEvent.ClientTickEvent ev) {
             if (ev.phase != TickEvent.Phase.END || playing < 0) return;
             Minecraft mc = Minecraft.getInstance();
+            if (!reported && System.currentTimeMillis() - t0 > 2000) {     // diagnostico: por donde se esta dibujando
+                reported = true;
+                LOG.info("[twixxel] celular: dibujos GUI={} respaldo={}", viaGui, viaBackup);
+                say("dibujo: GUI " + viaGui + " / respaldo " + viaBackup, "draw: GUI " + viaGui + " / backup " + viaBackup);
+            }
             if (mc.player == null || !mc.player.isAlive()
                     || !(mc.player.getMainHandItem().getItem() instanceof com.twixxel.stalker.item.CelularItem
                     || mc.player.getOffhandItem().getItem() instanceof com.twixxel.stalker.item.CelularItem)) {
