@@ -114,6 +114,7 @@ public class StalkerCommands {
     private static int runEvent(CommandContext<CommandSourceStack> ctx, ServerPlayer player) {
         String type = StringArgumentType.getString(ctx, "type");
         com.twixxel.stalker.entity.FieldProfile fp = com.twixxel.stalker.entity.FieldProfile.ALL.get(type);
+        SpawnHelper.lastFail = null;
         boolean ok = type.equals("stalker_bed") ? BedStalker.startNear(player)
                 : type.equals("stalker_life") ? LifeEvent.startFor(player)
                 : type.equals("stalker_run_pasillo") ? HallwayEvent.arm(player)
@@ -140,7 +141,7 @@ public class StalkerCommands {
                 : type.equals("bipedal") ? SpawnHelper.spawnBipedal(player)
                 : fp != null ? SpawnHelper.spawnGround(player, type, fp.dist)
                 : SpawnHelper.spawnChase(player, type, true);
-        ctx.getSource().sendSuccess(() -> Component.literal(ok ? "Evento iniciado: " + type : "No se pudo iniciar: " + type), true);
+        ctx.getSource().sendSuccess(() -> Component.literal(ok ? "Evento iniciado: " + type : "No se pudo iniciar: " + type + (SpawnHelper.lastFail != null ? " (" + SpawnHelper.lastFail + ")" : "")), true);
         return ok ? 1 : 0;
     }
 }

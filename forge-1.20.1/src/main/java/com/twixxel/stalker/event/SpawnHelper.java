@@ -156,17 +156,22 @@ public final class SpawnHelper {
         hvFullFlag = full;
         if (sc.kind == ScareProfile.Kind.TUNNEL) return spawnCueva(player, level, ro.get());
         if (sc.kind == ScareProfile.Kind.TREE) return spawnTree(player, level, ro.get());
+        lastFail = null;
         if (spawnWindow(player, level, ro.get(), sc, sc.sizes)) return true;
-        return sc.fallbackSizes != null && spawnWindow(player, level, ro.get(), sc, sc.fallbackSizes);
+        if (sc.fallbackSizes != null && spawnWindow(player, level, ro.get(), sc, sc.fallbackSizes)) return true;
+        return spawnWindow(player, level, ro.get(), sc, ANY_WINDOW);     // cualquier ventana de 1x1 a 3x3
     }
+
+    /** Tamanos de respaldo para todos los stalkers de ventana si no hay una de su tamano exacto. */
+    private static final int[][] ANY_WINDOW = {{1, 1}, {1, 2}, {2, 1}, {2, 2}, {1, 3}, {3, 1}, {2, 3}, {3, 2}, {3, 3}};
+
+    /** Por que fallo el ultimo intento de ventana (para el mensaje de /twixxel event). */
+    public static String lastFail;
 
     private static boolean spawnWindow(ServerPlayer player, ServerLevel level,
                                        EntityType<StalkerEntity> type, ScareProfile sc, int[][] sizes) {
         BlockPos base = player.blockPosition();
-        double bestD = 1e9;
-        List<BlockPos> bestBlocks = null;
-        double bx = 0, by = 0, bz = 0;
-        int bAxis = 0;
+        List<Object[]> cands = new ArrayList<>();                      // {bloques, cx, y, cz, eje, distancia}
         for (int[] size : sizes) {
             int w = size[0], h = size[1];
             for (int x = -12; x <= 12; x++) for (int z = -12; z <= 12; z++) for (int y = -4; y <= 5; y++) {
@@ -193,27 +198,39 @@ public final class SpawnHelper {
                     if (!ok) continue;
                     double cx = o.getX() + .5 + ax * (w - 1) / 2.0, cz = o.getZ() + .5 + az * (w - 1) / 2.0;
                     double d = Math.hypot(cx - player.getX(), cz - player.getZ());
-                    if (d > 12 || d >= bestD) continue;
-                    bestD = d;
-                    bestBlocks = blocks;
-                    bx = cx;
-                    by = o.getY();
-                    bz = cz;
-                    bAxis = axis;
+                    if (d > 12) continue;
+                    cands.add(new Object[]{blocks, cx, (double) o.getY(), cz, axis, d});
                 }
             }
         }
-        if (bestBlocks == null) return false;
-        // normal de la ventana: el stalker va al lado opuesto al jugador, a 0.9 bloques del cristal
-        double nx = bAxis == 0 ? 0 : 1, nz = bAxis == 0 ? 1 : 0;
-        double front = (player.getX() - bx) * nx + (player.getZ() - bz) * nz;
-        if (front > 0) {
-            nx = -nx;
-            nz = -nz;
+        if (cands.isEmpty()) {
+            lastFail = Lang.es() ? "no hay ninguna ventana de cristal (de 1x1 a 3x3) a 12 bloques" : "no glass window (1x1 to 3x3) within 12 blocks";
+            return false;
         }
-        double sx = bx + nx * sc.out, sz = bz + nz * sc.out;
-        BlockPos sp = BlockPos.containing(sx, by, sz);
-        if (!passable(level, sp) || !passable(level, sp.above())) return false;
+        cands.sort(java.util.Comparator.comparingDouble(c -> (double) c[5]));
+        // la mas cercana en la que quepa: el stalker va al lado opuesto al jugador, a 0.9 bloques del cristal
+        List<BlockPos> bestBlocks = null;
+        double bx = 0, by = 0, bz = 0, nx = 0, nz = 0, sx = 0, sz = 0;
+        for (Object[] c : cands) {
+            double cx = (double) c[1], cy = (double) c[2], cz = (double) c[3];
+            int axis = (int) c[4];
+            double ux = axis == 0 ? 0 : 1, uz = axis == 0 ? 1 : 0;
+            if ((player.getX() - cx) * ux + (player.getZ() - cz) * uz > 0) {
+                ux = -ux;
+                uz = -uz;
+            }
+            double tx = cx + ux * sc.out, tz = cz + uz * sc.out;
+            BlockPos sp = BlockPos.containing(tx, cy, tz);
+            if (!passable(level, sp) || !passable(level, sp.above())) continue;
+            @SuppressWarnings("unchecked") List<BlockPos> bl = (List<BlockPos>) c[0];
+            bestBlocks = bl;
+            bx = cx; by = cy; bz = cz; nx = ux; nz = uz; sx = tx; sz = tz;
+            break;
+        }
+        if (bestBlocks == null) {
+            lastFail = Lang.es() ? "hay ventana, pero al otro lado del cristal no hay sitio libre (2 de alto)" : "there is a window, but no free space (2 high) behind the glass";
+            return false;
+        }
         StalkerEntity e = type.create(level);
         if (e == null) return false;
         e.moveTo(sx, by, sz, 0f, 0f);

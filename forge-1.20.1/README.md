@@ -309,3 +309,8 @@ Entidades: 114 definiciones (45 nuevas, `stalker_observer` se conserva aunque 5.
 ## Tanda 65
 - Stalkers de ventana: antes elegian el lado del cristal solo al aparecer. Ahora, mientras esperan (antes de activarse), cada medio segundo revisan de que lado esta el jugador: si estas afuera se ponen adentro y si entras a la casa se pasan afuera, siempre pegados al cristal y mirando hacia el (`StalkerEntity.windowSide`). Las grietas/sangre del cristal pasan a la cara que ve el jugador. Tiene medio bloque de margen para no temblar si estas justo en la pared, y solo cambia si al otro lado hay sitio.
 - Aproximacion: no se pudo probar en el juego.
+
+## Tanda 66
+- "No se pudo iniciar" en los stalkers de ventana (`run_window`, `smiler_ventana`, etc.): cada uno pedia una ventana de tamano EXACTO (casi todos 2x2) y ademas solo probaba la mas cercana. Ahora todos prueban primero su tamano, luego sus tamanos de respaldo y al final cualquier ventana de 1x1 a 3x3; y prueban todas las ventanas cercanas (de la mas cercana a la mas lejana) hasta encontrar una con sitio al otro lado.
+- El mensaje de `/twixxel event` dice el motivo: "no hay ninguna ventana de cristal (de 1x1 a 3x3) a 12 bloques" o "hay ventana, pero al otro lado del cristal no hay sitio libre (2 de alto)".
+- Aproximacion: no se pudo probar en el juego; en ventanas mas grandes o mas chicas que la original el stalker puede verse algo distinto.
