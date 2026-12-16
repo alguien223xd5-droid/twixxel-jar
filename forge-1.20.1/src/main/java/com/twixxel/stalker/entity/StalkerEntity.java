@@ -146,10 +146,52 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
     }
 
+    /** Jumpscare pegado a la camara: "x,y,z,yaw" en coordenadas de la camara (vacio = normal). */
+    private static final EntityDataAccessor<String> CAMLOCK =
+            SynchedEntityData.defineId(StalkerEntity.class, EntityDataSerializers.STRING);
+
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(PROPS, "");
+        this.entityData.define(CAMLOCK, "");
+    }
+
+    /** Servidor: el stalker se dibuja en esta posicion relativa a la camara (adelante = +Z, arriba = +Y) y con este giro relativo. */
+    public void setCamLock(float lx, float ly, float lz, float relYaw) {
+        entityData.set(CAMLOCK, String.format(java.util.Locale.ROOT, "%.4f,%.4f,%.4f,%.2f", lx, ly, lz, relYaw));
+    }
+
+    private String clRaw = "";
+    private float[] clPrev, clCur;
+
+    /** Cliente: posicion/giro relativos a la camara para este cuadro (suavizado entre ticks), o null si no esta pegado. */
+    public float[] camLock(float partialTick) {
+        String raw = entityData.get(CAMLOCK);
+        if (raw.isEmpty()) {
+            clCur = null;
+            return null;
+        }
+        if (!raw.equals(clRaw)) {
+            clRaw = raw;
+            String[] s = raw.split(",");
+            if (s.length != 4) return null;
+            float[] v = new float[4];
+            try {
+                for (int i = 0; i < 4; i++) v[i] = Float.parseFloat(s[i]);
+            } catch (NumberFormatException ex) {
+                return null;
+            }
+            clPrev = clCur == null ? v : clCur;
+            clCur = v;
+        }
+        if (clCur == null) return null;
+        return new float[]{Mth.lerp(partialTick, clPrev[0], clCur[0]), Mth.lerp(partialTick, clPrev[1], clCur[1]),
+                Mth.lerp(partialTick, clPrev[2], clCur[2]), Mth.rotLerp(partialTick, clPrev[3], clCur[3])};
+    }
+
+    public boolean isCamLocked() {
+        return !entityData.get(CAMLOCK).isEmpty();
     }
 
     // ------------------------------------------------------------------ propiedades "twixxel:*"

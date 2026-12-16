@@ -295,3 +295,8 @@ Entidades: 114 definiciones (45 nuevas, `stalker_observer` se conserva aunque 5.
 - `stalker_door`: al mirarlo se activaba la animacion de "alcanzar" pero nunca se abria el bloque de la puerta (metia el brazo con la puerta cerrada). Ahora el spawner le pasa la puerta (`setDoorPos`), al activarse la abre y al terminar la animacion la cierra.
 - Mientras esta afuera no puedes usar puertas (es del addon, "GO OUTSIDE"); ahora al intentarlo sale "La puerta no se abre..." para que no parezca un bug.
 - Aproximacion: no se pudo probar en el juego; el addon original no esta en el repo para confirmar si dejaba la puerta abierta al final.
+
+## Tanda 63
+- Jumpscares pegados a la camara: la camara (armor stand) y el stalker se movian por separado desde el servidor (20 veces/s) y el cliente suavizaba cada uno a su manera; ademas la carta plana solo giraba en horizontal. Por eso el susto se desfasaba, se ladeaba al mirar arriba/abajo y dejaba de mirarte.
+- Ahora el servidor manda la posicion y el giro del stalker RELATIVOS a la camara (`StalkerEntity.setCamLock`, dato sincronizado aparte) y el cliente lo dibuja con la rotacion real de la camara de cada cuadro (`StalkerRenderer.renderLocked`): queda fijo en pantalla y mirandote. Vale para los jumpscares de escena y los propios (OJS).
+- Aproximacion: no se pudo probar en el juego.

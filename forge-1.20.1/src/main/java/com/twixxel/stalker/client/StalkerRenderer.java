@@ -19,8 +19,53 @@ public class StalkerRenderer extends GeoEntityRenderer<StalkerEntity> {
     }
 
     @Override
+    public boolean shouldRender(StalkerEntity entity, net.minecraft.client.renderer.culling.Frustum frustum, double x, double y, double z) {
+        return entity.isCamLocked() || super.shouldRender(entity, frustum, x, y, z);
+    }
+
+    /**
+     * Jumpscare pegado a la camara: se dibuja en coordenadas de la camara de ESTE cuadro (no en el mundo), asi no se
+     * desfasa con la camara del armor stand, no se ladea al mirar arriba/abajo y siempre te mira.
+     */
+    private void renderLocked(StalkerEntity entity, float[] lk, float partialTick, PoseStack poseStack,
+                              MultiBufferSource bufferSource, int packedLight) {
+        var cam = net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera();
+        net.minecraft.world.phys.Vec3 cp = cam.getPosition();
+        double ex = net.minecraft.util.Mth.lerp(partialTick, entity.xOld, entity.getX());
+        double ey = net.minecraft.util.Mth.lerp(partialTick, entity.yOld, entity.getY());
+        double ez = net.minecraft.util.Mth.lerp(partialTick, entity.zOld, entity.getZ());
+        float by = entity.yBodyRot, byo = entity.yBodyRotO, hy = entity.yHeadRot, hyo = entity.yHeadRotO, yr = entity.getYRot(), yro = entity.yRotO;
+        entity.yBodyRot = entity.yBodyRotO = entity.yHeadRot = entity.yHeadRotO = entity.yRotO = lk[3];
+        entity.setYRot(lk[3]);
+        poseStack.pushPose();
+        try {
+            poseStack.translate(cp.x - ex, cp.y - ey, cp.z - ez);               // vuelve al ojo de la camara
+            poseStack.mulPose(new org.joml.Quaternionf(cam.rotation()));        // ejes de la camara (adelante = +Z)
+            poseStack.translate(lk[0], lk[1], lk[2]);
+            // Molang en el marco de la camara: la camara esta en el origen
+            setMolangCamera(entity, -lk[0], -(lk[1] + entity.getBbHeight() * 0.5), -lk[2], lk[3]);
+            float s = (float) entity.renderScale();
+            poseStack.scale(s, s, s);
+            super.render(entity, lk[3], partialTick, poseStack, bufferSource, packedLight);
+        } finally {
+            poseStack.popPose();
+            entity.yBodyRot = by;
+            entity.yBodyRotO = byo;
+            entity.yHeadRot = hy;
+            entity.yHeadRotO = hyo;
+            entity.setYRot(yr);
+            entity.yRotO = yro;
+        }
+    }
+
+    @Override
     public void render(StalkerEntity entity, float entityYaw, float partialTick, PoseStack poseStack,
                        MultiBufferSource bufferSource, int packedLight) {
+        float[] lk = entity.camLock(partialTick);
+        if (lk != null) {
+            renderLocked(entity, lk, partialTick, poseStack, bufferSource, packedLight);
+            return;
+        }
         applyMolangVariables(entity);
         float s = (float) entity.renderScale();
         poseStack.pushPose();
@@ -98,11 +143,15 @@ public class StalkerRenderer extends GeoEntityRenderer<StalkerEntity> {
      */
     private static void applyMolangVariables(StalkerEntity entity) {
         net.minecraft.world.phys.Vec3 cam = net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
-        double cdx = cam.x - entity.getX(), cdy = cam.y - (entity.getY() + entity.getBbHeight() * 0.5), cdz = cam.z - entity.getZ();
+        setMolangCamera(entity, cam.x - entity.getX(), cam.y - (entity.getY() + entity.getBbHeight() * 0.5), cam.z - entity.getZ(), entity.yBodyRot);
+    }
+
+    /** (cdx, cdy, cdz) = vector del stalker a la camara; bodyYaw = giro del cuerpo en el mismo marco. */
+    private static void setMolangCamera(StalkerEntity entity, double cdx, double cdy, double cdz, float bodyYaw) {
         MolangBridge.set(MolangBridge.CAM_PITCH, -Math.toDegrees(Math.atan2(cdy, Math.hypot(cdx, cdz))));
         MolangBridge.set(MolangBridge.CAM_YAW, Math.toDegrees(Math.atan2(-cdx, cdz)));
         MolangBridge.set(MolangBridge.CAM_DIST, Math.sqrt(cdx * cdx + cdy * cdy + cdz * cdz));
-        MolangBridge.set(MolangBridge.BODY_YAW, net.minecraft.util.Mth.wrapDegrees(entity.yBodyRot));
+        MolangBridge.set(MolangBridge.BODY_YAW, net.minecraft.util.Mth.wrapDegrees(bodyYaw));
         for (String name : entity.def.props.keySet()) {
             MolangBridge.set(MolangBridge.PROP + name, entity.getProp(name));
         }

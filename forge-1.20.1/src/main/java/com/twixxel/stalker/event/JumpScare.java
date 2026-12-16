@@ -338,6 +338,15 @@ public final class JumpScare {
         return true;
     }
 
+    /** Pega el stalker a la camara del jugador: manda su posicion y giro relativos a la camara (el cliente lo dibuja ahi). */
+    private static void lock(StalkerEntity ent, Vec3 entPos, float entYaw, Vec3 cam, float camYaw, float camPitch) {
+        float deg = (float) (Math.PI / 180);
+        org.joml.Quaternionf q = new org.joml.Quaternionf().rotationYXZ(-camYaw * deg, camPitch * deg, 0f);   // igual que Camera
+        org.joml.Vector3f d = new org.joml.Vector3f((float) (entPos.x - cam.x), (float) (entPos.y - cam.y), (float) (entPos.z - cam.z));
+        q.conjugate().transform(d);
+        ent.setCamLock(d.x, d.y, d.z, net.minecraft.util.Mth.wrapDegrees(entYaw - camYaw));
+    }
+
     private static void blood(St s, Vec3 at) {
         s.level.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.6f, 0f, 0f), 1.3f), at.x, at.y, at.z, 14, .25, .2, .25, 0.02);
     }
@@ -427,18 +436,20 @@ public final class JumpScare {
                 if (t == MBJ_LEN - 10) p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0, false, false));
             }
         }
+        float eyaw = s.yaw + 180;
+        Vec3 entPos = new Vec3(s.eye.x + s.fx * d, ey, s.eye.z + s.fz * d);
         if (s.ent != null && s.ent.isAlive()) {
             if (fase != s.lastFase) {
                 s.lastFase = fase;
                 s.ent.setProp("fase", fase);
             }
-            float eyaw = s.yaw + 180;
-            s.ent.setPos(s.eye.x + s.fx * d, ey, s.eye.z + s.fz * d);
+            s.ent.setPos(entPos.x, entPos.y, entPos.z);
             s.ent.setYRot(eyaw);
             s.ent.setYHeadRot(eyaw);
             s.ent.setYBodyRot(eyaw);
         }
         if (t < s.shakeUntil && !Opciones.calm()) cam = cam.add(rn() * s.shakeAmp, rn() * s.shakeAmp, rn() * s.shakeAmp);
+        if (s.ent != null && s.ent.isAlive()) lock(s.ent, entPos, eyaw, cam, s.yaw, (float) pitch);
         if (s.rig != null && s.rig.isAlive()) {
             s.rig.setPos(cam.x, cam.y - s.rig.getEyeHeight(), cam.z);
             s.rig.setYRot(s.yaw);
@@ -606,6 +617,7 @@ public final class JumpScare {
                 s.ent.setYRot(ey);
                 s.ent.setYHeadRot(ey);
                 s.ent.setYBodyRot(ey);
+                lock(s.ent, pos, ey, cp, camYaw, camPitch);
             }
             if (t >= sc.get("len").getAsInt()) finish(s, p, true);
         }
