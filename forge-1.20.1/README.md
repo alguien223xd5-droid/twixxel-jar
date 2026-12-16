@@ -314,3 +314,7 @@ Entidades: 114 definiciones (45 nuevas, `stalker_observer` se conserva aunque 5.
 - "No se pudo iniciar" en los stalkers de ventana (`run_window`, `smiler_ventana`, etc.): cada uno pedia una ventana de tamano EXACTO (casi todos 2x2) y ademas solo probaba la mas cercana. Ahora todos prueban primero su tamano, luego sus tamanos de respaldo y al final cualquier ventana de 1x1 a 3x3; y prueban todas las ventanas cercanas (de la mas cercana a la mas lejana) hasta encontrar una con sitio al otro lado.
 - El mensaje de `/twixxel event` dice el motivo: "no hay ninguna ventana de cristal (de 1x1 a 3x3) a 12 bloques" o "hay ventana, pero al otro lado del cristal no hay sitio libre (2 de alto)".
 - Aproximacion: no se pudo probar en el juego; en ventanas mas grandes o mas chicas que la original el stalker puede verse algo distinto.
+
+## Tanda 67
+- Mascotas que "cambiaban" al agarrarlas: la correspondencia mascota -> item -> mascota esta bien (mascota2 -> pet2 -> mascota2, etc.). Lo probable: el menu de la mascota son botones en el chat y los viejos seguian funcionando, asi que un "[Agarrar]" de un menu anterior agarraba a OTRA mascota (por ejemplo Mascot 1). Ahora solo sirve el ultimo menu que abriste (un boton viejo avisa "Ese menu ya no sirve") y el boton dice el nombre: "[Agarrar a PET 2]".
+- Aproximacion: no se pudo probar en el juego; si sigue pasando usando el ultimo menu, avisa con los pasos exactos.

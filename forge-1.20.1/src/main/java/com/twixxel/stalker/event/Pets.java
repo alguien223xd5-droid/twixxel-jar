@@ -187,13 +187,13 @@ public final class Pets {
         root.then(Commands.literal("agarrar").then(Commands.argument("id", StringArgumentType.word()).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             Entity e = p.serverLevel().getEntity(UUID.fromString(StringArgumentType.getString(c, "id")));
-            if (isPet(e) && tamed(e) && e.distanceTo(p) <= 8) pickUp((StalkerEntity) e, p);
+            if (isPet(e) && tamed(e) && e.distanceTo(p) <= 8 && menuOk(p, e)) pickUp((StalkerEntity) e, p);
             return 1;
         })));
         root.then(Commands.literal("sentar").then(Commands.argument("id", StringArgumentType.word()).executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             Entity e = p.serverLevel().getEntity(UUID.fromString(StringArgumentType.getString(c, "id")));
-            if (isPet(e) && tamed(e) && e.distanceTo(p) <= 8) toggleSit((StalkerEntity) e, p);
+            if (isPet(e) && tamed(e) && e.distanceTo(p) <= 8 && menuOk(p, e)) toggleSit((StalkerEntity) e, p);
             return 1;
         })));
         root.then(Commands.literal("aparecer").requires(s -> s.hasPermission(2)).executes(c -> {
@@ -239,12 +239,23 @@ public final class Pets {
         return Component.literal("[" + label + "] ").withStyle(s -> s.withColor(color).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, cmd)));
     }
 
+    /** Ultimo menu abierto por cada jugador: los botones viejos del chat (de otra mascota) ya no hacen nada. */
+    private static final Map<UUID, UUID> lastMenu = new HashMap<>();
+
     private static void menu(StalkerEntity m, ServerPlayer p, boolean withSit, String name) {
+        lastMenu.put(p.getUUID(), m.getUUID());
         MutableComponent c = Component.literal("§f" + name + " §7— " + t("¿Qué quieres hacer?", "What do you want to do?") + "\n");
         String id = m.getUUID().toString();
         if (withSit) c.append(button(sitting(m) ? t("Pararse", "Stand up") : t("Sentarse", "Sit down"), "/twxpet sentar " + id, ChatFormatting.AQUA));
-        c.append(button(t("Agarrar (ítem)", "Pick up (item)"), "/twxpet agarrar " + id, ChatFormatting.GREEN));
+        c.append(button(t("Agarrar a ", "Pick up ") + name, "/twxpet agarrar " + id, ChatFormatting.GREEN));
         p.sendSystemMessage(c);
+    }
+
+    /** El boton es del ultimo menu que abriste (si no, era de otra mascota o de antes). */
+    private static boolean menuOk(ServerPlayer p, Entity e) {
+        if (e != null && e.getUUID().equals(lastMenu.get(p.getUUID()))) return true;
+        bar(p, t("§7Ese menú ya no sirve: toca otra vez a tu mascota", "§7That menu is old: touch your pet again"));
+        return false;
     }
 
     private static String nameOf(StalkerEntity m) {
