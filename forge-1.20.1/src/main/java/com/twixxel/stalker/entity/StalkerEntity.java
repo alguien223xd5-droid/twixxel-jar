@@ -1022,6 +1022,10 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
                     goatWait(p);
                     return;
                 }
+                if (pr.spot766 && gNear) {                      // 7.6.6: spotted que ya te hablo (no se va por tiempo)
+                    spotWait(p);
+                    return;
+                }
                 if (pr.waitAmb != null && pr.waitAmbEvery > 0 && phaseTick % pr.waitAmbEvery == 0 && random.nextBoolean()) {
                     SoundEvent wa = soundAny(pr.waitAmb);
                     if (wa != null) p.playNotifySound(wa, SoundSource.HOSTILE, 1f, 0.6f);
@@ -1039,6 +1043,10 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
                 faceTowards(p, pr.yawOffset);
                 if (pr.goat766) {                               // 7.6.6: la cabra a 5 bl "ven aqui", mirarla 3 s = persecucion de la mirada
                     goatWait(p);
+                    return;
+                }
+                if (pr.spot766) {                               // 7.6.6: spotted "no tengas miedo" / "corre" / "por que te alejas"
+                    spotWait(p);
                     return;
                 }
                 if (pr.waitRepeat > 0 && tickCount % pr.waitRepeat == 1) {
@@ -1262,6 +1270,7 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
                 if (++gT >= 64) {
                     gMode = 0;
                     setProp("fase", 0);
+                    gTxt = "";
                     gTsin = true;
                     startFieldChase(p);
                 }
@@ -1333,9 +1342,91 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         return false;
     }
 
+    // ---- spotted 7.6.6 (twxSN_*/twxSP_*, P62351-62600)
+    private boolean gNear = false, gAleja = false;
+
+    private void spotBar(ServerPlayer p, String txt) {
+        bar(p, "\u00a74\u00a7l" + txt);
+    }
+
+    private void spotWait(ServerPlayer p) {
+        boolean es = com.twixxel.stalker.event.Lang.es();
+        double d = distanceTo(p);
+        faceTowards(p, profile.yawOffset);
+        if (gMode == 6) {                                       // grita "corre" o "por que te alejas"
+            gT++;
+            int gt = gAleja ? 50 : 0;
+            if (gAleja && gT == gt) {
+                setProp("fase", 3);
+                for (Player q : level().players()) if (q instanceof ServerPlayer sp && sp.distanceTo(this) <= 48) playTo(sp, "stalker.solocorre_grito");
+                com.twixxel.stalker.event.Net.shake(p, 0.35f, 32);
+            }
+            if (gT >= gt && gT % 2 == 0) com.twixxel.stalker.event.Humo.aura(this, 3.9);
+            if (gT % 20 == 1) {
+                int k = 1 + gT / 20;
+                spotBar(p, gAleja ? (es ? "\u00bfPOR QU\u00c9 TE ALEJ" + "A".repeat(k) + "S".repeat(k) + "?" : "WHY ARE YOU WALKING AWA" + "A".repeat(k) + "Y".repeat(k) + "?")
+                        : (es ? "CORR" + "E".repeat(k) + ", CORR" + "E".repeat(k) : "RU" + "N".repeat(k) + ", RU" + "N".repeat(k)));
+            }
+            if (gT >= gt + 108) {                               // pose de huesos (twxSP_Pose)
+                gTxt = gAleja ? (es ? "NO DEBISTE ALEJARTE" : "YOU SHOULDN'T HAVE WALKED AWAY") : (es ? "CORRE" : "RUN");
+                gMode = 7;
+                gT = 0;
+                setProp("fase", 2);
+                playAt("stalker.spotted_hueso", 1.5f, 1f);
+                SoundEvent se = soundOf("stalker.spotted_hueso");
+                if (se != null) p.playNotifySound(se, SoundSource.MASTER, 0.8f, 1f);
+            }
+            return;
+        }
+        if (gMode == 7) {
+            if (++gT >= 30) {
+                gMode = 0;
+                gTsin = true;
+                startFieldChase(p);
+            }
+            return;
+        }
+        if (gNear && (d > 64 || tickCount > 8400)) {           // se fue lejos (o 7 min): desaparece
+            finishField();
+            return;
+        }
+        if (!gNear && d <= 5) {                                 // "No tengas miedo, no te hare dano"
+            gNear = true;
+            gMode = 5;
+            gT = 0;
+            victimId = p.getUUID();
+            stopMusic();
+            SoundEvent se = soundOf(es ? "stalker.spotted_nomiedo_es" : "stalker.spotted_nomiedo_en");
+            if (se != null) p.playNotifySound(se, SoundSource.MASTER, 1.4f, 1f);
+            spotBar(p, es ? "No tengas miedo, no te har\u00e9 da\u00f1o" : "Don't be afraid, I won't hurt you");
+            return;
+        }
+        if (gMode == 5) {
+            gT++;
+            if (gT % 40 == 0 && gT < 95) spotBar(p, es ? "No tengas miedo, no te har\u00e9 da\u00f1o" : "Don't be afraid, I won't hurt you");
+            if (gT >= 95) gMode = 0;
+        }
+        if (gNear && (d <= 2 || d >= 10)) {
+            gAleja = d >= 10;
+            gMode = 6;
+            gT = 0;
+            victimId = p.getUUID();
+            stopSoundAll("stalker.spotted_nomiedo_es");
+            stopSoundAll("stalker.spotted_nomiedo_en");
+            setProp("fase", gAleja ? 0 : 3);
+            if (gAleja) {
+                SoundEvent se = soundOf(es ? "stalker.spotted_alejas_es" : "stalker.spotted_alejas_en");
+                if (se != null) p.playNotifySound(se, SoundSource.MASTER, 1.4f, 1f);
+            } else {
+                for (Player q : level().players()) if (q instanceof ServerPlayer sp && sp.distanceTo(this) <= 48) playTo(sp, "stalker.solocorre_grito");
+                com.twixxel.stalker.event.Net.shake(p, 0.35f, 32);
+            }
+        }
+    }
+
     /** Persecucion "tsin": barra con CORRE/RUN parpadeando entre barras negras. */
     private void goatTsinBar(ServerPlayer v) {
-        String w = com.twixxel.stalker.event.Lang.es() ? "CORRE" : "RUN";
+        String w = !gTxt.isEmpty() ? gTxt : com.twixxel.stalker.event.Lang.es() ? "CORRE" : "RUN";
         bar(v, phaseTick % 2 == 1 ? GS_BAR + " \u00a7l\u00a74" + w + " " + GS_BAR : GS_BAR + " \u00a7c" + w + " " + GS_BAR);
     }
 

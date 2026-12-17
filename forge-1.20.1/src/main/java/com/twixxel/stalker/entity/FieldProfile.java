@@ -131,7 +131,8 @@ public final class FieldProfile {
     public int auraShakeAt = -1, auraShakeTicks = 28;
     public float auraShakeAmp = 0.3f;
     public String auraSfx;                 // sonido (tsin_run_sfx) al empezar el aura
-    public boolean goat766 = false;        // cabra 7.6.6: "ven aqui" a 5 bl y persecucion de la mirada (StalkerEntity.goatWait)
+    public boolean goat766 = false;
+    public boolean spot766 = false;        // spotted 7.6.6: voces a 5/2/10 bl, grito con aura y pose de huesos (StalkerEntity.spotWait)        // cabra 7.6.6: "ven aqui" a 5 bl y persecucion de la mirada (StalkerEntity.goatWait)
 
     private static Step step(int ticks, int ticksEn, String prop, int val, String sound, String soundEn, String text, String textEn) {
         Step t = new Step();
@@ -397,9 +398,10 @@ public final class FieldProfile {
         p.natMaxTicks = min(10);
         ALL.put("stalker_goat", p);
 
-        p = new FieldProfile();   // spotted: a 8 bloques dice RUN y te sigue 34.6 s
+        p = new FieldProfile();   // spotted: 7.6.6 -> a 5 bl "no tengas miedo"; a 2 grita "corre" (o a 10 "por que te alejas"), pose de huesos y te sigue 34.6 s
         p.dist = range(20, 10, 2);
-        p.triggerDist = 8;
+        p.spot766 = true;
+        p.stopSounds = new String[]{"stalker.spotted_nomiedo_es", "stalker.spotted_nomiedo_en", "stalker.spotted_alejas_es", "stalker.spotted_alejas_en", "stalker.solocorre_grito"};
         p.chaseSound = "stalker.spotted_chase";
         p.chaseTicks = 693;
         p.natMinTicks = min(10);
