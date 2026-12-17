@@ -638,7 +638,10 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
                 ServerPlayer n = nearestPlayer();
                 if (n != null) victimId = n.getUUID();
             }
-            playMusicToAll(jeo ? "twixxel.evil_cuenta" : music);
+            if (!countdown && !jeo) {                       // Tanda 82: sin cuenta atras la musica sigue al stalker
+                musicEvent = music;
+                playFollow(music);
+            } else playMusicToAll(jeo ? "twixxel.evil_cuenta" : music);
             if (countdown) setInvisible(true);
             else chaseStartTick = tickCount;
         }
@@ -684,7 +687,8 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
                 v.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
                 v.connection.send(new ClientboundSetActionBarTextPacket(Component.literal(" ")));
                 stopMusic();
-                playMusicToAll("twixxel.evil_jeopardy");
+                musicEvent = "twixxel.evil_jeopardy";      // Tanda 82: pegada al stalker
+                playFollow("twixxel.evil_jeopardy");
             }
         }
 
@@ -748,6 +752,8 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
     private void boostAlongPath() {
         if (!onGround()) return;
         double target = com.twixxel.stalker.Config.CHASE_SPEED.get() / 20.0;
+        if (victimId != null)                                       // Tanda 82: si vas mas rapido (elitra), te iguala
+            target = Math.max(target, com.twixxel.stalker.event.PlayerSpeed.get(level().getPlayerByUUID(victimId)));
         double dx, dz;
         Path path = getNavigation().getPath();
         if (path != null && !path.isDone()) {
@@ -797,6 +803,24 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
     private void playTo(ServerPlayer p, String ev) {
         SoundEvent se = soundOf(ev);
         if (se != null && p != null) p.playNotifySound(se, SoundSource.MASTER, 1.0f, 1.0f);
+    }
+
+    /**
+     * Tanda 82: sonido de persecucion PEGADO al stalker (se mueve con el y se oye segun la distancia a el).
+     * Antes sonaba fijo donde estaba el jugador y, al alejarse, dejaba de oirse. Se manda como MASTER para que los
+     * stopSoundAll/stopMusic de siempre lo sigan cortando. A quien este muy lejos se le pone como antes.
+     */
+    private void playFollow(String ev) {
+        SoundEvent se = soundOf(ev);
+        if (se == null || level().getServer() == null) return;
+        long seed = random.nextLong();
+        for (ServerPlayer p : level().getServer().getPlayerList().getPlayers()) {
+            if (p.level() != level()) continue;
+            if (p.distanceToSqr(this) < 96 * 96)
+                p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundEntityPacket(
+                        net.minecraft.core.Holder.direct(se), SoundSource.MASTER, this, 4f, 1f, seed));
+            else p.playNotifySound(se, SoundSource.MASTER, 1.0f, 1.0f);
+        }
     }
 
     private void playAll(String ev) {
@@ -1483,7 +1507,7 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         phaseTick = 0;
         setProp(profile.runProp, profile.runVal);
         if (profile.runProp2 != null) setProp(profile.runProp2, profile.runVal2);
-        if (profile.chaseSound != null) playAll(profile.chaseSound);
+        if (profile.chaseSound != null) playFollow(profile.chaseSound);   // Tanda 82: pegado al stalker
         if (profile.runSound != null) playTo(p, profile.runSound);
         if (profile.text != null) p.connection.send(new ClientboundSetActionBarTextPacket(Component.literal(chaseText())));
         if (profile.title != null && !gTsin && !gMirada) com.twixxel.stalker.event.Net.title(p, chaseTitle(), profile.titleEvery > 0 ? 70 : 30);
@@ -1722,8 +1746,8 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         if (phaseTick % 10 == 0 && def.props.containsKey("alto")) updateAlto();
         chaseExtras(v);
         if (pr.darkDuring && phaseTick % 40 == 0) v.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0, false, false));
-        if (pr.chaseSoundRepeat > 0 && phaseTick % pr.chaseSoundRepeat == 0) playAll(pr.chaseSound);
-        if (pr.chaseSound2 != null && phaseTick == pr.chaseSound2At) playAll(pr.chaseSound2);
+        if (pr.chaseSoundRepeat > 0 && phaseTick % pr.chaseSoundRepeat == 0) playFollow(pr.chaseSound);
+        if (pr.chaseSound2 != null && phaseTick == pr.chaseSound2At) playFollow(pr.chaseSound2);
         if (pr.runSoundEvery > 0 && phaseTick % pr.runSoundEvery == 0) {
             playTo(v, pr.runSound);
             if (pr.text != null) v.connection.send(new ClientboundSetActionBarTextPacket(Component.literal(chaseText())));

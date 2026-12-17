@@ -475,3 +475,8 @@ Entidades: 114 definiciones (45 nuevas, `stalker_observer` se conserva aunque 5.
 - Restaurados 18 textos de `es_mx` que se habian perdido (armarios, mascota7, observer, peluche de la Verity).
 - Nombres que faltaban desde antes: objetos `pet2` ("PET 2") y `zoom` ("Zoom") en los 3 idiomas.
 - Estado del port 7.6.6: G1-G12 hechos (96/96 entidades nuevas + cambios en las viejas). Nada probado en el juego; aproximaciones anotadas en cada tanda.
+
+## Tanda 82
+- Sonido de las persecuciones pegado al stalker: la musica/sonido de persecucion (`chaseSound`/`chaseSound2` de los perfiles de campo y la musica de los perseguidores evil/goatevil/quad_red sin cuenta atras, y `evil_jeopardy`) se manda con `ClientboundSoundEntityPacket`: se mueve con el stalker y se oye segun la distancia a el (hasta ~64 bl). Antes sonaba fijo donde estaba el jugador y al alejarse dejaba de oirse. Se sigue cortando con los mismos stop de siempre (MASTER). A jugadores a mas de 96 bl se les pone como antes.
+- Ya no se teletransporta detras de ti si te alejas (se quito el "a mas de 34 bl por 2 s -> reaparece"). En cambio, si vas mas rapido que el (elitra, caballo...), iguala tu velocidad horizontal (`PlayerSpeed`, medida en el servidor): a 20 b/s va a 20 b/s. Sigue reapareciendo cerca solo si se queda ATASCADO (sin moverse) como antes.
+- Lo demas no cambia. Aproximacion: no se pudo probar en el juego; los sonidos propios de algunos eventos (boybath, alcantarilla...) siguen como estaban.

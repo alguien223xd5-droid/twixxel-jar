@@ -703,6 +703,7 @@ public final class ChaseNav {
         if (!(ent.level() instanceof ServerLevel sl)) return 0;
         this.level = sl;
         this.yawOffset = yawOff;
+        speed = Math.max(speed, com.twixxel.stalker.event.PlayerSpeed.get(target));   // Tanda 82: si vas mas rapido (elitra), te iguala
         tick++;
         if (br != null) {
             tickBreak();
@@ -906,9 +907,8 @@ public final class ChaseNav {
             wdZ = ent.getZ();
             lastCheck = tick;
         }
-        if (horiz > RUN_FAR) farTicks++;
-        else farTicks = 0;
-        if (farTicks > 40 && relocate(p)) return true;
+        // Tanda 82: ya no reaparece detras de ti por alejarte (ahora iguala tu velocidad); solo si se queda atascado
+        farTicks = 0;
         if (tick - lastCheck >= 20) {
             double mv = Math.sqrt(Math.pow(ent.getX() - wdX, 2) + Math.pow(ent.getY() - wdY, 2) + Math.pow(ent.getZ() - wdZ, 2));
             double stuckMin = !low ? 0.8 : Math.min(0.8, Math.max(LOW_MIN_SPEED, pSpeed) * 20 * 0.5);

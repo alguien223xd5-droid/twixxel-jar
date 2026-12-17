@@ -126,6 +126,7 @@ public class TwixxelMod {
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         MinecraftForge.EVENT_BUS.register(new CommonEvents());
+        MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.PlayerSpeed());   // Tanda 82
         MinecraftForge.EVENT_BUS.register(new StalkerCommands());
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.HelloVisit());
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.BedStalker());
