@@ -193,7 +193,7 @@ Usan los mismos ayudantes (`Sr` = posición en el eje de la pelea, `Te` = sonido
 - **The Locust**: ahora también sale **en el overworld** (clave `locust`, 30–45 min, rotación): espera, a 5 bl se dobla (fase 5), persigue 566 t a 0.28 con `locust_chase`, y te mata a 2.2 con su OJS (P54443–54540).
 - **Global**: humo negro al aparecer y desaparecer, 10 % de oscuridad "no quiere amigar", `twixxel:anim` para evil/sangre/estrella, armas que aturden y matan stalkers.
 
-**Estado G12 (Tanda 80):** en curso. Hecho: partVis pendientes (mitad, run_poste 6, vendado 8, grietas ventana2), humo negro global + 10 % oscuridad (`Humo`), aura del RUN y de la gritante, baile del HELLO, cabra (ven aqui/habla/tsin/huesos, mirada + ventana `GoatMirada`, tsin de la cabra de la cama), spotted (voces, grito, pose), evil jeopardy (cuenta que acelera, muros `EvilMuros`), secuestro de mascotas (`Secuestro`, modelo sec_hold). Falta: mitad (gigante contra RUN), README.
+**Estado G12 (Tanda 80):** hecho (cabra ven aqui/habla/tsin/huesos + mirada y ventana `GoatMirada`, spotted, baile del HELLO, auras del RUN y la gritante, humo negro global + 10 % de oscuridad `Humo`, evil jeopardy con muros `EvilMuros`, secuestro de mascotas `Secuestro`, gigante contra RUN `GiganteRun`, partVis pendientes). `/twixxel event <secuestro|gigante_run>`. No portado: modelo `sec_evil` (el main.js no lo usa), cabra modo agujero (`forceCrawl`, el addon no la usa).
 
 ---
 
@@ -214,6 +214,6 @@ Orden pensado para que cada grupo compile solo y reutilice lo del anterior.
 | G9 ✅ T77 | Otras peleas | pelea_rg, prg_run, prg_parte, pelea_hello, pelea_ansiedad, pelea_gritante, pcv_creador, pcv_vendado (8) | tablas TB/EV (extraíbles), modo `gritante` y `alianza` de PeleaEvent, Creador contra Vendado, Locust contra Boiled | `PeleaEvent` + `pelea.json` (gritante, alianza), nuevos `PeleaRG`, `PeleaHello`, `PeleaAnsiedad`, `CreadorVsVendado` |
 | G10 ✅ T78 | Paga o muere + sueño 6 | paga_o_muere, twx_popup_a, twx_popup_b, twx_popup_pay, paga_o_muere2, twx_popup2_a, twx_popup2_b, twx_popup2_n, twx_popup2_pay, tele6 (10) | minijuego de popups (mejor overlay de cliente), pagar con hierro o diamante; 5.ª etapa del sueño | nuevos `PagaOMuere` (servidor) + `PopupClient` (cliente) + paquetes en `Net`; `SuenoEvent`, `SuenoClient` |
 | G11 ✅ T79 | Armas | marca_balazo, charco_sangre (2) + ítems pistola/mp5/escopeta, balas, manuales | disparo por rayo, aturdir, caer al 3.º, marcas y charcos | nuevos ítems en `item/`, `GunHandler`, `StalkerEntity` (`caido`), recetas |
-| G12 (opcional) | Cambios de §3 | — | cabra (mirada/ventana/agujero/"ven aquí"), HELLO baile, spotted, alianza, gigante contra RUN, secuestro de mascotas, evil jeopardy, alto/techo, auras, humo | `StalkerEntity`, `FieldProfile`, `PeleaEvent`, `Pets`, `ChaseNav` |
+| G12 ✅ T80 | Cambios de §3 | — | cabra (mirada/ventana/agujero/"ven aquí"), HELLO baile, spotted, alianza, gigante contra RUN, secuestro de mascotas, evil jeopardy, alto/techo, auras, humo | `StalkerEntity`, `FieldProfile`, `PeleaEvent`, `Pets`, `ChaseNav` |
 
 Total G1–G11 = 96 entidades.
