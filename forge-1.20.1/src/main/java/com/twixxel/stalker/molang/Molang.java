@@ -299,6 +299,11 @@ public final class Molang {
                     return c -> Math.sqrt(Math.max(0, a.eval(c)));
                 case "math.floor":
                     return c -> Math.floor(a.eval(c));
+                case "math.mod":                                   // Tanda 76: part_visibility por bits (prop sin)
+                    return c -> {
+                        double y = b.eval(c);
+                        return y == 0 ? 0 : a.eval(c) % y;
+                    };
                 case "math.ceil":
                     return c -> Math.ceil(a.eval(c));
                 case "math.round":

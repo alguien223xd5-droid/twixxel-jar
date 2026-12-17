@@ -67,7 +67,7 @@ public class TwixxelMod {
                             .sized((float) d.w, (float) d.h)
                             .fireImmune()
                             .clientTrackingRange(16)
-                            .updateInterval(d.id.equals("jumpscare") || d.id.startsWith("js_") ? 1 : 2)
+                            .updateInterval(d.id.equals("jumpscare") || d.id.startsWith("js_") || d.id.equals("pdesc_limb") || d.id.equals("psuf_parte") ? 1 : 2)
                             .build(d.id));
             TYPES.put(d.id, type);
             if (d.egg != null) {
