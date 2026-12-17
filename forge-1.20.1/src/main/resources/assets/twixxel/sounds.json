@@ -2847,5 +2847,53 @@
     "volume": 1.0
    }
   ]
+ },
+ "twx.pistola_disparo": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/pistola_disparo",
+    "volume": 1.0
+   }
+  ]
+ },
+ "twx.mp5_tiro": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/mp5_tiro",
+    "volume": 1.0
+   }
+  ]
+ },
+ "twx.mp5_rafaga": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/mp5_rafaga",
+    "volume": 1.0
+   }
+  ]
+ },
+ "twx.mp5_rafaga4": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/mp5_rafaga4",
+    "volume": 1.0
+   }
+  ]
+ },
+ "twx.escopeta_disparo": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/escopeta_disparo",
+    "volume": 1.0
+   }
+  ]
+ },
+ "twx.escopeta_recarga": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/escopeta_recarga",
+    "volume": 1.0
+   }
+  ]
  }
 }
