@@ -643,6 +643,7 @@ public final class SpawnHelper {
                 || id.equals("stalker_hole") || id.equals("stalker_agujero")
                 || id.equals("stalker_observado") || id.equals("vigilante6") || id.equals("silent_door") || id.equals("silent_door2")
                 || id.equals("stalker_boybath") || id.equals("stalker_boybath_ventana") || id.equals("run_poste_asoma") || id.equals("stalker_alcantarilla2") || id.equals("stalker_run_escondidas") || id.equals("stalker_hole_goat") || id.equals("stalker_ice")
+                || id.equals("stalker_run_toca")
                 || com.twixxel.stalker.entity.PeekProfile.ALL.containsKey(id);
     }
 
@@ -680,6 +681,8 @@ public final class SpawnHelper {
                 return HoleGoatEvent.start(player, true);
             case "stalker_ice":
                 return IceEvent.start(player, true);
+            case "stalker_run_toca":             // 7.6.6 Tanda 74 (G6)
+                return RunTocaEvent.start(player, true);
             default:
                 return spawnPeek(player, id);
         }

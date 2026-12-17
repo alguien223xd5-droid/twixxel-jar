@@ -298,6 +298,39 @@ public final class Net {
         }
     }
 
+    /** Tanda 74: servidor -> cliente: zoom de evento (fov en grados, 0 = normal) y camara (0 igual, 1 primera persona, 2 la de antes). */
+    public static final class View {
+        final float fov;
+        final int cam;
+
+        View(float fov, int cam) {
+            this.fov = fov;
+            this.cam = cam;
+        }
+
+        static void enc(View m, FriendlyByteBuf b) {
+            b.writeFloat(m.fov);
+            b.writeByte(m.cam);
+        }
+
+        static View dec(FriendlyByteBuf b) {
+            return new View(b.readFloat(), b.readByte());
+        }
+
+        static void handle(View m, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
+                com.twixxel.stalker.client.ZoomClient.eventFov(m.fov);
+                if (m.cam == 1) com.twixxel.stalker.client.HudClient.firstPerson(true);
+                else if (m.cam == 2) com.twixxel.stalker.client.HudClient.firstPerson(false);
+            }));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    public static void view(ServerPlayer p, float fov, int cam) {
+        CH.send(PacketDistributor.PLAYER.with(() -> p), new View(fov, cam));
+    }
+
     public static void thirdPerson(ServerPlayer p, boolean on) {
         CH.send(PacketDistributor.PLAYER.with(() -> p), new Cam(on));
     }
@@ -327,6 +360,8 @@ public final class Net {
         CH.registerMessage(7, Cam.class, Cam::enc, Cam::dec, Cam::handle,
                 java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CH.registerMessage(8, Fade.class, Fade::enc, Fade::dec, Fade::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CH.registerMessage(9, View.class, View::enc, View::dec, View::handle,
                 java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CH.registerMessage(0, OpenChoice.class, OpenChoice::enc, OpenChoice::dec, OpenChoice::handle,
                 java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));

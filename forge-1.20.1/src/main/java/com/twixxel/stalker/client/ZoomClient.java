@@ -12,6 +12,12 @@ public final class ZoomClient {
     private static boolean on = false;
     private static float cur = 1f;
     private static long lastToggle = -99;
+    private static float evFov = 0f, evCur = 1f;      // Tanda 74: zoom de un evento (fov_set del addon), 0 = normal
+
+    /** FOV en grados pedido por un evento (Don't Cry: 52); 0 lo quita. Transicion de ~0.6 s. */
+    public static void eventFov(float fov) {
+        evFov = fov;
+    }
 
     private ZoomClient() {
     }
@@ -27,12 +33,17 @@ public final class ZoomClient {
     public static void fov(ComputeFovModifierEvent ev) {
         float target = on ? 20f / 70f : 1f;
         cur += (target - cur) * 0.35f;
-        ev.setNewFovModifier(ev.getNewFovModifier() * cur);
+        float base = net.minecraft.client.Minecraft.getInstance().options.fov().get();
+        float evTarget = evFov > 0 && base > 0 ? Math.min(1f, evFov / base) : 1f;
+        evCur += (evTarget - evCur) * 0.25f;
+        ev.setNewFovModifier((evFov > 0 ? 1f : ev.getNewFovModifier()) * cur * evCur);   // con zoom de evento no cuenta la lentitud
     }
 
     @SubscribeEvent
     public static void login(ClientPlayerNetworkEvent.LoggingIn ev) {
         on = false;
         cur = 1f;
+        evFov = 0f;
+        evCur = 1f;
     }
 }

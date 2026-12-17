@@ -46,6 +46,18 @@ public final class HudClient {
         }
     }
 
+    /** Tanda 74: primera persona forzada (camera set first_person del addon) mientras te agarran; false = la de antes. */
+    public static void firstPerson(boolean on) {
+        var o = Minecraft.getInstance().options;
+        if (on) {
+            if (prevCam == null) prevCam = o.getCameraType();
+            o.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+        } else if (prevCam != null) {
+            o.setCameraType(prevCam);
+            prevCam = null;
+        }
+    }
+
     private static long fadeStart;
     private static int fadeIn, fadeHold, fadeOut, fadeRgb;
 

@@ -93,6 +93,15 @@ public class CommonEvents {
         if (server == null) return;
         long now = server.getTickCount();
         Director.tick(server);
+        if (!RETRY.isEmpty()) {                                 // Tanda 74: busquedas repartidas que terminaron
+            for (var it = RETRY.entrySet().iterator(); it.hasNext(); ) {
+                var m = it.next();
+                it.remove();
+                int[] r = SPECIAL.get(m.getKey());
+                if (r == null) continue;
+                nextField.put("x_" + m.getKey(), now + (m.getValue() < 0 ? SpawnConfig.ticks(m.getKey(), r[0], r[1], rnd) : m.getValue()));
+            }
+        }
         if (now % 20 != 0 || !Config.NATURAL_SPAWNS.get()) return;
 
         List<ServerPlayer> players = server.getPlayerList().getPlayers().stream()
@@ -190,11 +199,25 @@ public class CommonEvents {
         SPECIAL.put("stalker_run_escondidas", new int[]{24000, 36000});
         SPECIAL.put("stalker_hole_goat", new int[]{9600, 14400});
         SPECIAL.put("stalker_ice", new int[]{9600, 14400});
+        SPECIAL.put("stalker_run_toca", new int[]{6000, 6001});        // 7.6.6 (G6): 5 min (busca repartido en ticks)
+    }
+
+    private static final Map<String, Integer> RETRY = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Tanda 74: un evento con busqueda repartida termino: ticks >= 0 reintenta en ese tiempo, < 0 = intervalo completo. */
+    public static void retryLater(String id, int ticks) {
+        RETRY.put(id, ticks);
     }
 
     /** Eventos de la Tanda 73 que pueden estar en marcha sin titere (esperando a que mires la ventana...). */
     private static boolean g5Busy() {
-        return BoyBathEvent.active() || RunPosteEvent.active() || Alcantarilla2Event.active() || EscondidasEvent.active() || HoleGoatEvent.active() || IceEvent.active();
+        return BoyBathEvent.active() || RunPosteEvent.active() || Alcantarilla2Event.active() || EscondidasEvent.active() || HoleGoatEvent.active() || IceEvent.active()
+                || g6Busy();
+    }
+
+    /** Eventos de la Tanda 74 (G6) en marcha o buscando sitio. */
+    private static boolean g6Busy() {
+        return RunTocaEvent.active() || DoubleDoors.busy();
     }
 
     public static int[] specialRange(String id) {

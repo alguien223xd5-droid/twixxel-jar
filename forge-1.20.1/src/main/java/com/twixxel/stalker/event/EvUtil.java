@@ -160,4 +160,62 @@ final class EvUtil {
     static void breakAll(ServerLevel l, java.util.List<BlockPos> list) {
         for (BlockPos b : list) if (!l.getBlockState(b).isAir()) l.destroyBlock(b, false);
     }
+
+    // ---- Tanda 74 (G6) ----
+
+    /** R_() del addon: no te puedes mover ni saltar (solo la camara). Se renueva llamandolo otra vez; unhold lo quita. */
+    static void hold(ServerPlayer p, int ticks) {
+        if (p == null) return;
+        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 10, false, false));
+        p.addEffect(new MobEffectInstance(MobEffects.JUMP, ticks, 200, false, false));
+        p.setSprinting(false);
+    }
+
+    /** Qn() del addon: se puede mover otra vez. */
+    static void unhold(ServerPlayer p) {
+        if (p == null) return;
+        p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        p.removeEffect(MobEffects.JUMP);
+    }
+
+    /** Abre o cierra la puerta (mitad de abajo) sin sonido; true si cambio (lr() del addon). */
+    static boolean door(ServerLevel l, BlockPos lower, boolean open) {
+        BlockState s = l.getBlockState(lower);
+        if (!(s.getBlock() instanceof net.minecraft.world.level.block.DoorBlock)) return false;
+        if (s.getValue(net.minecraft.world.level.block.DoorBlock.OPEN) == open) return false;
+        BlockPos base = s.getValue(net.minecraft.world.level.block.DoorBlock.HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER ? lower : lower.below();
+        BlockState b = l.getBlockState(base);
+        if (!(b.getBlock() instanceof net.minecraft.world.level.block.DoorBlock)) return false;
+        l.setBlock(base, b.setValue(net.minecraft.world.level.block.DoorBlock.OPEN, open), 10);
+        BlockState u = l.getBlockState(base.above());
+        if (u.getBlock() instanceof net.minecraft.world.level.block.DoorBlock) l.setBlock(base.above(), u.setValue(net.minecraft.world.level.block.DoorBlock.OPEN, open), 10);
+        return true;
+    }
+
+    /** Puerta abierta? */
+    static boolean doorOpen(ServerLevel l, BlockPos p) {
+        BlockState s = l.getBlockState(p);
+        return s.getBlock() instanceof net.minecraft.world.level.block.DoorBlock && s.getValue(net.minecraft.world.level.block.DoorBlock.OPEN);
+    }
+
+    /** Coloca a un jugador (teletransporte) sin velocidad ni caida. */
+    static void place(ServerPlayer p, double x, double y, double z, float yaw, float pitch) {
+        p.connection.teleport(x, y, z, yaw, pitch);
+        p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        p.fallDistance = 0;
+    }
+
+    /** Mirando a ese punto (coseno minimo cos, hasta range bl) y sin bloque solido en medio (el cristal no tapa). */
+    static boolean looking(ServerPlayer p, net.minecraft.world.phys.Vec3 target, double cos, double range) {
+        net.minecraft.world.phys.Vec3 h = p.getEyePosition(), v = p.getLookAngle(), d = target.subtract(h);
+        double len = d.length();
+        if (len < 0.3 || len > range) return false;
+        if (v.dot(d) / len < cos) return false;
+        net.minecraft.world.phys.Vec3 end = h.add(v.scale(Math.max(0.1, len - 0.9)));
+        var hit = p.level().clip(new net.minecraft.world.level.ClipContext(h, end, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p));
+        if (hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return true;
+        BlockState s = p.level().getBlockState(hit.getBlockPos());
+        String id = String.valueOf(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()));
+        return id.contains("glass") || id.contains("iron_bars") || s.getBlock() instanceof net.minecraft.world.level.block.DoorBlock;
+    }
 }
