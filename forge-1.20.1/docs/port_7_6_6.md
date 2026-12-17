@@ -193,7 +193,7 @@ Usan los mismos ayudantes (`Sr` = posición en el eje de la pelea, `Te` = sonido
 - **The Locust**: ahora también sale **en el overworld** (clave `locust`, 30–45 min, rotación): espera, a 5 bl se dobla (fase 5), persigue 566 t a 0.28 con `locust_chase`, y te mata a 2.2 con su OJS (P54443–54540).
 - **Global**: humo negro al aparecer y desaparecer, 10 % de oscuridad "no quiere amigar", `twixxel:anim` para evil/sangre/estrella, armas que aturden y matan stalkers.
 
-**Estado G12 (Tanda 80):** en curso. Hecho: partVis pendientes (mitad, run_poste 6, vendado 8, grietas ventana2), humo negro global + 10 % oscuridad (`Humo`), aura del RUN y de la gritante, baile del HELLO, cabra (ven aqui/habla/tsin/huesos, mirada + ventana `GoatMirada`, tsin de la cabra de la cama), spotted (voces, grito, pose), evil jeopardy (cuenta que acelera, muros `EvilMuros`). Falta: secuestro de mascotas, mitad, README.
+**Estado G12 (Tanda 80):** en curso. Hecho: partVis pendientes (mitad, run_poste 6, vendado 8, grietas ventana2), humo negro global + 10 % oscuridad (`Humo`), aura del RUN y de la gritante, baile del HELLO, cabra (ven aqui/habla/tsin/huesos, mirada + ventana `GoatMirada`, tsin de la cabra de la cama), spotted (voces, grito, pose), evil jeopardy (cuenta que acelera, muros `EvilMuros`), secuestro de mascotas (`Secuestro`, modelo sec_hold). Falta: mitad (gigante contra RUN), README.
 
 ---
 
