@@ -151,6 +151,8 @@ Usan los mismos ayudantes (`Sr` = posición en el eje de la pelea, `Te` = sonido
 - `pcv_creador` + `pcv_vendado` (P54546–54590 y P53431–53575): **Creador contra Vendado**. Si un `creador` y un vendado (griton/parpadeo/atras/imitador) están a ≤48 bl, se quitan y se monta una cinemática de 395 t en el punto medio (fases 0–9). El Creador saluda, golpea, levanta al Vendado, lo estampa (charco) y lo lanza 9.5 bl. El vendado desaparece a los 340 t.
 - Extra sin entidad propia: **Locust contra Boiled** (P54075–54360, 580 t) cuando the_locust y boiled están a ≤48 bl.
 
+**Estado:** en curso (Tanda 77). Hecho: tablas en `data/twixxel/peleas_g9.json` y `pelea.json` (alianza, gritante), partVis de `prg_parte` (y part_visibility por hueso como en Bedrock). Falta: PeleaRG, PeleaHello, PeleaAnsiedad, modo gritante/alianza de PeleaEvent, CreadorVsVendado, LocustBoiled.
+
 ### 2.10 Paga o Muere (9) + sueño 6 (1)
 - `paga_o_muere` + `twx_popup_a` + `twx_popup_b` + `twx_popup_pay` (`twxPM_ID` `L142:6`, P58513–58965): cada **120 min fijos** (`twxPM_MIN=144000`). Es un minijuego de "virus":
   - Cada ronda pone 7 popups rojos (5 `b` y 2 `a`) y 1 `pay` **delante de la cámara**: posiciones fijas en coordenadas de pantalla (`twxPM_SR`/`SP`, FOV tan 0.577, a ≤2.3 bl). Se recolocan **cada tick** para seguir la vista.

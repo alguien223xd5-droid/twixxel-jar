@@ -120,8 +120,18 @@ public class StalkerRenderer extends GeoEntityRenderer<StalkerEntity> {
                           float red, float green, float blue, float alpha) {
         if (entity.def.partVis != null && !entity.def.partVis.isEmpty()) {
             for (GeoBone b : model.topLevelBones()) applyVisibility(entity, b);
+        } else {
+            for (GeoBone b : model.topLevelBones()) showAll(b);    // el modelo es compartido (prg_parte usa el del gritante)
         }
         super.preRender(poseStack, entity, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);
+    }
+
+    private static void showAll(GeoBone bone) {
+        if (bone.isHidden() || bone.isHidingChildren()) {
+            bone.setHidden(false);
+            bone.setChildrenHidden(false);
+        }
+        for (GeoBone c : bone.getChildBones()) showAll(c);
     }
 
     private static void applyVisibility(StalkerEntity entity, GeoBone bone) {
@@ -134,6 +144,7 @@ public class StalkerRenderer extends GeoEntityRenderer<StalkerEntity> {
             if (match) vis = Molang.truthy(entity.def.partVisE.get(i).eval(entity));
         }
         bone.setHidden(!vis);
+        bone.setChildrenHidden(false);      // como en Bedrock: cada hueso por separado (prg_parte oculta "*" y muestra un brazo)
         for (GeoBone c : bone.getChildBones()) applyVisibility(entity, c);
     }
 
