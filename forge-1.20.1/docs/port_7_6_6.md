@@ -170,7 +170,7 @@ Usan los mismos ayudantes (`Sr` = posición en el eje de la pelea, `Te` = sonido
 - `charco_sangre`: charco en el suelo (prop `tam` 2–7).
 - Las dos dependen del sistema de armas (§1.5, P65858–66200), con caída al 3.er aturdimiento (`caido`) y muerte del stalker. **Parecido:** la linterna y `aturdido` (Tanda 17). Hay que portar antes pistola, MP5 y escopeta (ítems, recetas, balas, recarga, manuales).
 
-**Estado:** Tanda 79 en curso. Hecho (sin compilar aun): items+recetas+lang, `GunHandler` (disparo/recarga/aturdir), marcas/charcos/caida, manuales (`ManualScreen`), contador (`GunClient`), modelo 2D en la mano. Falta: compilar en verde, README.
+**Estado:** hecho en la Tanda 79 (`GunItem`/`ManualItem`, `GunHandler`: rayo, recarga, aturdir, sangre, `marca_balazo`, `charco_sangre` y caida al 3.er aturdimiento; `ManualScreen`, `GunClient`; recetas; `/twixxel event <armas|marca_balazo|charco_sangre>`). Nota: las armas se ven como sprite 2D (sin los attachables 3D); 10 balas por lingote pasa a 20 por 2 lingotes en columna (chocaba con lingote -> pepitas).
 
 ---
 
@@ -211,7 +211,7 @@ Orden pensado para que cada grupo compile solo y reutilice lo del anterior.
 | G8 ✅ T76 | Peleas con despiece | pelea_desc, pdesc_goat, pdesc_goatevil, pdesc_unknown, pdesc_limb, pelea_sufrimiento, psuf_cabra, psuf_victima, psuf_parte (9) | cinemáticas con miembros que vuelan (física), sangre | nuevo `GoreFight` base + `PeleaDesc`, `PeleaSufrimiento`; partículas de sangre de `PeleaEvent` |
 | G9 ✅ T77 | Otras peleas | pelea_rg, prg_run, prg_parte, pelea_hello, pelea_ansiedad, pelea_gritante, pcv_creador, pcv_vendado (8) | tablas TB/EV (extraíbles), modo `gritante` y `alianza` de PeleaEvent, Creador contra Vendado, Locust contra Boiled | `PeleaEvent` + `pelea.json` (gritante, alianza), nuevos `PeleaRG`, `PeleaHello`, `PeleaAnsiedad`, `CreadorVsVendado` |
 | G10 ✅ T78 | Paga o muere + sueño 6 | paga_o_muere, twx_popup_a, twx_popup_b, twx_popup_pay, paga_o_muere2, twx_popup2_a, twx_popup2_b, twx_popup2_n, twx_popup2_pay, tele6 (10) | minijuego de popups (mejor overlay de cliente), pagar con hierro o diamante; 5.ª etapa del sueño | nuevos `PagaOMuere` (servidor) + `PopupClient` (cliente) + paquetes en `Net`; `SuenoEvent`, `SuenoClient` |
-| G11 | Armas | marca_balazo, charco_sangre (2) + ítems pistola/mp5/escopeta, balas, manuales | disparo por rayo, aturdir, caer al 3.º, marcas y charcos | nuevos ítems en `item/`, `GunHandler`, `StalkerEntity` (`caido`), recetas |
+| G11 ✅ T79 | Armas | marca_balazo, charco_sangre (2) + ítems pistola/mp5/escopeta, balas, manuales | disparo por rayo, aturdir, caer al 3.º, marcas y charcos | nuevos ítems en `item/`, `GunHandler`, `StalkerEntity` (`caido`), recetas |
 | G12 (opcional) | Cambios de §3 | — | cabra (mirada/ventana/agujero/"ven aquí"), HELLO baile, spotted, alianza, gigante contra RUN, secuestro de mascotas, evil jeopardy, alto/techo, auras, humo | `StalkerEntity`, `FieldProfile`, `PeleaEvent`, `Pets`, `ChaseNav` |
 
 Total G1–G11 = 96 entidades.
