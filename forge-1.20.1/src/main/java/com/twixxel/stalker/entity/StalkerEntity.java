@@ -56,7 +56,8 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
     public static final Set<StalkerEntity> ACTIVE = ConcurrentHashMap.newKeySet();
 
     // tiempos del evento "evil" (igual que el addon)
-    public static final int EVIL_COUNTDOWN_TICKS = 21 * 20;
+    public static final int EVIL_COUNTDOWN_TICKS = 444;    // 7.6.6: Du (duracion de evil_cuenta)
+    public static final int EVIL_JEO_TICKS = 622;          // 7.6.6: persecucion con evil_jeopardy (1066 - 444)
     public static final int EVIL_CHASE_TICKS = 1200;
     private static final double EVIL_KILL_DISTANCE = 1.3;
     private static final int WATCHER_LIFETIME = 2 * 60 * 20;   // se va a los 2 min
@@ -391,6 +392,11 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         if (nav != null) nav.finish();
         if (!level().isClientSide && musicEvent != null) stopMusic();
         if (!level().isClientSide) {
+            if (jeo) {                                       // 7.6.6: se quitan los muros del evil
+                com.twixxel.stalker.event.EvilMuros.quitar(level().getServer());
+                ServerPlayer jv = victim();
+                if (jv != null) jv.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+            }
             if (humoHecho && (reason == RemovalReason.DISCARDED || reason == RemovalReason.KILLED) && !(loadedFromDisk && tickCount < 3))
                 com.twixxel.stalker.event.Humo.vanish(this);         // 7.6.6: humo negro al desaparecer
             if (crack != null && crack.isAlive()) crack.discard();
@@ -606,8 +612,23 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
     public void startNaturalEvent(ServerPlayer victim) {
         this.victimId = victim.getUUID();
         this.countdown = true;
+        this.jeo = true;
         setInvisible(true);
     }
+
+    private boolean jeo = false;            // Tanda 80: evil natural de la 7.6.6 (cuenta que acelera, jeopardy y muros)
+
+    /** twxEvD: 400 -> 0 acelerando (1/s, luego 0.5 s, 0.1 s y muy rapido al final). */
+    private static int evilD(int t) {
+        if (t <= 0) return 400;
+        if (t < 120) return 400 - t / 20;
+        if (t < 220) return 394 - (t - 120) / 10;
+        if (t < 320) return 384 - (t - 220) / 2;
+        double x = Math.min(1, (t - 320) / (double) (EVIL_COUNTDOWN_TICKS - 320));
+        return (int) Math.max(0, Math.round(334 * (1 - (0.3 * x + 0.7 * x * x))));
+    }
+
+    private int lastD = -1;
 
     private void chaserTick() {
         String music = "stalker_goatevil".equals(def.id) ? "stalker.goatevil" : "stalker.evil";
@@ -617,7 +638,7 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
                 ServerPlayer n = nearestPlayer();
                 if (n != null) victimId = n.getUUID();
             }
-            playMusicToAll(music);
+            playMusicToAll(jeo ? "twixxel.evil_cuenta" : music);
             if (countdown) setInvisible(true);
             else chaseStartTick = tickCount;
         }
@@ -640,10 +661,17 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         // ---- cuenta regresiva: 400 -> 0 bloques en 21 s
         if (countdown && tickCount < EVIL_COUNTDOWN_TICKS) {
             getNavigation().stop();
-            if (tickCount % 4 == 0) {
-                int blocks = Math.max(0, Math.round(400f * (1f - tickCount / (float) EVIL_COUNTDOWN_TICKS)));
+            int blocks = evilD(tickCount);                  // 7.6.6: la cuenta acelera
+            if (blocks != lastD) {
+                lastD = blocks;
                 v.connection.send(new ClientboundSetActionBarTextPacket(
-                        Component.literal(com.twixxel.stalker.event.Lang.es() ? "§cEstá a §f" + blocks + "§c bloques de ti" : "§cIt is §f" + blocks + "§c blocks away from you")));
+                        Component.literal(com.twixxel.stalker.event.Lang.es() ? "\u00a7fEst\u00e1 a " + blocks + " bloques de ti" : "\u00a7fIt is " + blocks + " blocks away from you")));
+            }
+            if (tickCount % 20 == 0) {
+                v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 2, false, false));
+                int g = EVIL_COUNTDOWN_TICKS - tickCount + 20;
+                MobEffectInstance dk = v.getEffect(MobEffects.DARKNESS);
+                if (dk == null || dk.getDuration() < g - 30) v.addEffect(new MobEffectInstance(MobEffects.DARKNESS, g, 0, false, false));
             }
             return;
         }
@@ -651,13 +679,33 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
             setInvisible(false);
             placeBehind(v);
             chaseStartTick = tickCount;
+            if (jeo) {                                      // 7.6.6: evil_jeopardy en vez de la cuenta
+                v.removeEffect(MobEffects.DARKNESS);
+                v.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+                v.connection.send(new ClientboundSetActionBarTextPacket(Component.literal(" ")));
+                stopMusic();
+                playMusicToAll("twixxel.evil_jeopardy");
+            }
         }
 
         // ---- persecucion
         setProp("run", 1);
-        if (tickCount - chaseStartTick > EVIL_CHASE_TICKS) {
+        int ct = tickCount - chaseStartTick;
+        if (ct > (jeo ? EVIL_JEO_TICKS : EVIL_CHASE_TICKS)) {
             discard();
             return;
+        }
+        if (jeo) {
+            if (ct >= 200 && (ct - 200) % 200 == 0) {       // twxEvTick: muro invisible delante cada 10 s
+                SoundEvent gl = soundOf("stalker.paga_glitch");
+                if (gl != null) v.playNotifySound(gl, SoundSource.MASTER, 1f, 1f);
+                com.twixxel.stalker.event.Net.shake(v, 0.5f, 8);
+                com.twixxel.stalker.event.EvilMuros.muro(v);
+            }
+            if (ct % 20 == 0) {
+                boolean es = com.twixxel.stalker.event.Lang.es(), ge = "stalker_goatevil".equals(def.id);
+                com.twixxel.stalker.event.Net.title(v, "\u00a74\u00a7l" + (ge ? (es ? "\u00a1VEN!" : "COME!") : (es ? "\u00a1NO TE ESCONDAS!" : "DO NOT HIDE!")), 30);
+            }
         }
         if (distanceTo(v) <= EVIL_KILL_DISTANCE) {
             com.twixxel.stalker.event.JumpScare.kill(v, this);
