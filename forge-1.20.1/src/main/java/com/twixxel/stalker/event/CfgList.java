@@ -97,7 +97,8 @@ public final class CfgList {
         {"run_toca", "Run que toca la puerta", "Run knocking on the door"},
         {"run_puerta2", "Run de la puerta 2", "Run of the door 2"},
         {"dontcry_door", "Don't Cry (puerta doble)", "Don't Cry (double door)"},
-        {"run_mano", "Run que mete la mano", "Run that reaches in"}
+        {"run_mano", "Run que mete la mano", "Run that reaches in"},
+        {"sueno2", "Stalker de los Sue\u00f1os 2", "Dream Stalker 2"}
     };
 
     private CfgList() {

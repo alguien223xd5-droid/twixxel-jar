@@ -203,6 +203,7 @@ public class CommonEvents {
         SPECIAL.put("stalker_run_puerta2", new int[]{24000, 24001});   // 20 min
         SPECIAL.put("dontcry", new int[]{18000, 24000});               // 15-20 min (clave dontcry_door)
         SPECIAL.put("stalker_run_mano", new int[]{12000, 24000});      // 10-20 min (dentro de casa)
+        SPECIAL.put("stalker_sueno2", new int[]{36000, 36020});        // 30 min
     }
 
     private static final Map<String, Integer> RETRY = new java.util.concurrent.ConcurrentHashMap<>();
@@ -220,7 +221,7 @@ public class CommonEvents {
 
     /** Eventos de la Tanda 74 (G6) en marcha o buscando sitio. */
     private static boolean g6Busy() {
-        return RunTocaEvent.active() || RunPuerta2Event.active() || DoubleDoors.busy() || DontCryEvent.active() || RunManoEvent.active();
+        return RunTocaEvent.active() || RunPuerta2Event.active() || DoubleDoors.busy() || DontCryEvent.active() || RunManoEvent.active() || Sueno2Event.active();
     }
 
     public static int[] specialRange(String id) {
