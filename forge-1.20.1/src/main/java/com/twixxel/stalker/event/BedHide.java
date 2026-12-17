@@ -485,6 +485,7 @@ public final class BedHide {
             p.displayClientMessage(Component.literal(es() ? "§7No hay espacio delante del armario" : "§7There is no room in front of the wardrobe"), true);
             return;
         }
+        if (ClosetGoatEvent.intenta(p, level, base, f)) return;        // Tanda 75: la cabra del closet no te deja entrar
         H h = new H();
         h.pid = p.getUUID();
         h.level = level;

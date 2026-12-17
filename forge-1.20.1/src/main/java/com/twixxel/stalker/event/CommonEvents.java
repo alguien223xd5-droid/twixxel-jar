@@ -227,7 +227,7 @@ public class CommonEvents {
 
     /** Eventos de la Tanda 75 (G7, la cabra) en marcha (algunos sin titere: textos de la cama, armario esperando...). */
     private static boolean g7Busy() {
-        return GoatManoEvent.active() || GoatBedEvent.active();
+        return GoatManoEvent.active() || GoatBedEvent.active() || ClosetGoatEvent.active();
     }
 
     /** Hay algun stalker o evento en marcha (xt() del addon, para los eventos que no pasan por el programador). */
