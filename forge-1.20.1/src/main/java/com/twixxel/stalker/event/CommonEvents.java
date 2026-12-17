@@ -242,7 +242,8 @@ public class CommonEvents {
 
     /** Peleas de la Tanda 77 (G9): RUN/HELLO contra la gritante, ansiedad, Creador/Vendado y Locust/Boiled van en GoreFight; la gritante y la alianza en PeleaEvent. */
     private static boolean g9Busy() {
-        return PeleaEvent.active() || PagaOMuere.active();         // + Tanda 78 (G10): paga o muere
+        return PeleaEvent.active() || PagaOMuere.active()          // + Tanda 78 (G10): paga o muere
+                || GoatMirada.active() || Secuestro.active() || GiganteRun.active();   // + Tanda 80 (G12)
     }
 
     /** Hay algun stalker o evento en marcha (xt() del addon, para los eventos que no pasan por el programador). */

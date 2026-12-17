@@ -1916,6 +1916,20 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
     }
 
     /** Empieza (con la animacion previa, si tiene) la persecucion de un stalker de campo abierto. */
+    /** Tanda 80: empieza los pasos previos del perfil (la diversion habla tras partir al RUN); sin pasos = forceStart. */
+    public void startSteps(ServerPlayer p) {
+        if (profile == null || profile.steps.isEmpty()) {
+            forceStart(p);
+            return;
+        }
+        victimId = p.getUUID();
+        started = true;
+        phase = 6;
+        phaseTick = 0;
+        stepIdx = 0;
+        beginStep(p);
+    }
+
     public void forceStart(ServerPlayer p) {
         victimId = p.getUUID();
         started = true;

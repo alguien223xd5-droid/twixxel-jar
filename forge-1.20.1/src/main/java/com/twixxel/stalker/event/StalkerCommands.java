@@ -42,7 +42,7 @@ public class StalkerCommands {
             "stalker_run_toca", "stalker_run_puerta2", "dontcry", "stalker_run_mano", "stalker_sueno2",
             "goat_mano", "goat_bed", "cabra_closet_huevo", "cabra_tejado_huevo", "pelea_desc", "pelea_sufrimiento",
             "pelea_rg", "pelea_hello", "pelea_ansiedad", "pelea_gritante", "pelea_alianza", "pcv_creador", "locust_boiled",
-            "paga_o_muere", "paga_o_muere2", "sueno_6", "marca_balazo", "charco_sangre", "armas", "secuestro");
+            "paga_o_muere", "paga_o_muere2", "sueno_6", "marca_balazo", "charco_sangre", "armas", "secuestro", "gigante_run");
 
     @SubscribeEvent
     public void register(RegisterCommandsEvent event) {
@@ -161,6 +161,7 @@ public class StalkerCommands {
                 : type.equals("paga_o_muere2") ? PagaOMuere.start(player, true, false)
                 : type.equals("marca_balazo") || type.equals("charco_sangre") || type.equals("armas") ? GunHandler.command(player, type)   // Tanda 79 (G11)
                 : type.equals("secuestro") ? Secuestro.command(player)                                  // Tanda 80 (G12)
+                : type.equals("gigante_run") ? GiganteRun.command(player)
                 : type.equals("stalker_run_salafuera") ? SalAfueraEvent.startFor(player)
                 : type.equals("stalker_maebi") ? MaebiEvent.startFor(player)
                 : type.equals("stalker_goat_puerta") ? GoatPuertaEvent.startFor(player)
