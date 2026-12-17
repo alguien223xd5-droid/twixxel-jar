@@ -883,6 +883,27 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         return profile != null;
     }
 
+    /** Tanda 77: fase del perfil de campo (0 espera, 1 previa, 2 persecucion, 7 se va) o -1 si no tiene perfil. */
+    public int fieldPhase() {
+        return profile == null ? -1 : phase;
+    }
+
+    /** Tanda 77: fase de "te gusta la vida" (0 espera, 1 preguntando, 2 persigue, 3 mata). */
+    public int vidaPhase() {
+        return vPhase;
+    }
+
+    /** Tanda 77: un titere de pelea pasa a perseguidor con su animacion previa (ansiedad que abre la cabeza). */
+    public void toChaserPre(FieldProfile p, ServerPlayer v) {
+        scripted = false;
+        profile = p;
+        setNoGravity(false);
+        noPhysics = false;
+        setNoAi(false);
+        getNavigation().stop();
+        forceStart(v);
+    }
+
     /** Humo negro al desaparecer (twixxel:humo_negro_vendado del addon). */
     public void smokePuff() {
         if (level() instanceof net.minecraft.server.level.ServerLevel sl)

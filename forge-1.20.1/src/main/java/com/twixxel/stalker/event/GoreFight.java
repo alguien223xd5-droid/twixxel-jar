@@ -38,7 +38,10 @@ public abstract class GoreFight {
     static final int RANGE = 96;
     static final Random RND = new Random();
     /** Entidades de las dos peleas: sueltas (huevo, comando /summon o guardadas al cerrar) se quitan. */
-    static final Set<String> PUPPETS = Set.of("pdesc_goat", "pdesc_goatevil", "pdesc_unknown", "pdesc_limb", "psuf_cabra", "psuf_victima", "psuf_parte");
+    static final Set<String> PUPPETS = Set.of("pdesc_goat", "pdesc_goatevil", "pdesc_unknown", "pdesc_limb", "psuf_cabra", "psuf_victima", "psuf_parte",
+            "prg_run", "prg_parte", "pcv_creador", "pcv_vendado");                       // Tanda 77 (G9)
+    /** Huevos de las peleas que lleva esta base (pelea_gritante va en PeleaEvent). */
+    static final Set<String> EGGS = Set.of("pelea_desc", "pelea_sufrimiento", "pelea_rg", "pelea_hello", "pelea_ansiedad");
 
     static final class Actor {
         StalkerEntity e;
@@ -61,6 +64,17 @@ public abstract class GoreFight {
     final List<StalkerEntity> extra = new ArrayList<>();
 
     static GoreFight cur;
+
+    /** Tanda 77: para las peleas que arman su propio eje (PeleaRG, PeleaHello, PeleaAnsiedad, CreadorVsVendado, LocustBoiled). */
+    GoreFight(ServerLevel l, Vec3 anchor) {
+        level = l;
+        A = anchor;
+    }
+
+    /** Distancia a la que se oye/ve la pelea (Te() del addon: 96; Creador 72, Locust 80). */
+    double range() {
+        return RANGE;
+    }
 
     /** Arma el eje: v hacia el jugador mas cercano, R perpendicular (del lado con suelo a ka bloques). */
     GoreFight(ServerLevel l, Vec3 anchor, ServerPlayer near, double ka) {
@@ -121,7 +135,8 @@ public abstract class GoreFight {
 
     List<ServerPlayer> players() {
         List<ServerPlayer> out = new ArrayList<>();
-        for (ServerPlayer q : level.players()) if (EvUtil.ok(q) && Math.hypot(q.getX() - A.x, q.getZ() - A.z) < RANGE) out.add(q);
+        double r = range();
+        for (ServerPlayer q : level.players()) if (EvUtil.ok(q) && Math.hypot(q.getX() - A.x, q.getZ() - A.z) < r) out.add(q);
         return out;
     }
 
@@ -132,6 +147,14 @@ public abstract class GoreFight {
             case "mob.ravager.bite": return SoundEvents.RAVAGER_ATTACK;
             case "mob.warden.roar": return SoundEvents.WARDEN_ROAR;
             case "mob.warden.attack_impact": return SoundEvents.WARDEN_ATTACK_IMPACT;
+            case "mob.ravager.hurt": return SoundEvents.RAVAGER_HURT;
+            case "mob.irongolem.hit": return SoundEvents.IRON_GOLEM_HURT;
+            case "damage.fallbig": return SoundEvents.PLAYER_BIG_FALL;
+            case "random.bow": return SoundEvents.ARROW_SHOOT;
+            case "random.explode": return SoundEvents.GENERIC_EXPLODE;
+            case "random.hurt": return SoundEvents.PLAYER_HURT;
+            case "ambient.weather.thunder": return SoundEvents.LIGHTNING_BOLT_THUNDER;
+            case "mob.zombie.wood": return SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR;
             default: return EvUtil.se(id);
         }
     }
@@ -141,6 +164,33 @@ public abstract class GoreFight {
         SoundEvent s = sound(id);
         if (s == null) return;
         for (ServerPlayer q : players()) q.playNotifySound(s, SoundSource.HOSTILE, (float) vol, (float) pitch);
+    }
+
+    /** dim.playSound(): sonido en una posicion (lo oye quien este cerca). */
+    void sndAt(String id, Vec3 p, double vol, double pitch) {
+        SoundEvent s = sound(id);
+        if (s != null) level.playSound(null, p.x, p.y, p.z, s, SoundSource.HOSTILE, (float) vol, (float) pitch);
+    }
+
+    /** twixxel:humo_negro (humo de vanilla) en una columna de 4 bl. */
+    void humo(Vec3 p, int n) {
+        level.sendParticles(ParticleTypes.LARGE_SMOKE, p.x, p.y + 2, p.z, n * 3, 0.6, 1.3, 0.6, 0.01);
+    }
+
+    /** Quita un actor con humo (twxRG_Fin / twxHG_Fin / ft() del addon). */
+    void fuera(StalkerEntity e, int n) {
+        if (e == null || !e.isAlive()) return;
+        humo(e.position(), n);
+        e.discard();
+    }
+
+    /** Quita los textos de los stalkers que se pasan a la pelea (setActionBar("") + title clear del addon). */
+    static void limpia(ServerLevel l, String... sonidos) {
+        for (ServerPlayer q : l.players()) {
+            q.displayClientMessage(net.minecraft.network.chat.Component.empty(), true);
+            q.connection.send(new net.minecraft.network.protocol.game.ClientboundClearTitlesPacket(true));
+            for (String s : sonidos) EvUtil.stop(q, s);
+        }
     }
 
     /** camerashake add @s amp seg positional. */
@@ -302,7 +352,14 @@ public abstract class GoreFight {
                         return;
                     }
                     f.step();
-                } else if (server.getTickCount() % 20 == 0) PeleaSufrimiento.autoCheck(server);
+                } else if (server.getTickCount() % 20 == 0) {
+                    PeleaSufrimiento.autoCheck(server);
+                    if (cur == null) PeleaRG.autoCheck(server);             // Tanda 77 (G9)
+                    if (cur == null) PeleaHello.autoCheck(server);
+                    if (cur == null) CreadorVsVendado.autoCheck(server);
+                    if (cur == null) LocustBoiled.autoCheck(server);
+                }
+                if (server.getTickCount() % 20 == 0) PeleaAnsiedad.watch(server);     // 10 % de cada "te gusta la vida"
             } catch (Exception ex) {
                 TwixxelMod.LOGGER.error("[twixxel] pelea con despiece: error", ex);
                 if (cur != null) cur.end();
@@ -315,15 +372,25 @@ public abstract class GoreFight {
         public void onJoin(EntityJoinLevelEvent ev) {
             if (ev.getLevel().isClientSide || !(ev.getEntity() instanceof StalkerEntity se) || se.isScripted()) return;
             String id = se.getDefId();
-            boolean desc = id.equals("pelea_desc"), suf = id.equals("pelea_sufrimiento");
-            if (!desc && !suf && !PUPPETS.contains(id)) return;
+            boolean egg = EGGS.contains(id);
+            if (!egg && !PUPPETS.contains(id)) return;
             ev.setCanceled(true);
-            if (ev.loadedFromDisk() || (!desc && !suf) || !(ev.getLevel() instanceof ServerLevel sl)) return;
+            if (ev.loadedFromDisk() || !egg || !(ev.getLevel() instanceof ServerLevel sl)) return;
             Vec3 at = se.position();
             sl.getServer().execute(() -> {
-                if (active()) return;
-                if (desc) PeleaDesc.start(sl, at, null, null);
-                else PeleaSufrimiento.start(sl, at, null, null);
+                if (active()) {
+                    ServerPlayer q = nearestAny(sl, at);
+                    if (q != null && !id.equals("pelea_desc") && !id.equals("pelea_sufrimiento"))
+                        EvUtil.bar(q, "\u00a7cYa hay una pelea en curso", "\u00a7cA fight is already happening");
+                    return;
+                }
+                switch (id) {
+                    case "pelea_desc" -> PeleaDesc.start(sl, at, null, null);
+                    case "pelea_sufrimiento" -> PeleaSufrimiento.start(sl, at, null, null);
+                    case "pelea_rg" -> PeleaRG.egg(sl, at);
+                    case "pelea_hello" -> PeleaHello.egg(sl, at);
+                    default -> PeleaAnsiedad.egg(sl, at);
+                }
             });
         }
 
@@ -331,6 +398,7 @@ public abstract class GoreFight {
         public void onStopped(ServerStoppedEvent ev) {
             cur = null;
             PeleaDesc.clearPending();
+            PeleaAnsiedad.clear();
         }
     }
 }
