@@ -185,11 +185,12 @@ public class CommonEvents {
         SPECIAL.put("silent_door2", new int[]{12000, 18000});          // 7.6.6: 10-15 min
         SPECIAL.put("stalker_boybath", new int[]{14400, 21600});       // 7.6.6 (G5): 12-18 min
         SPECIAL.put("stalker_boybath_ventana", new int[]{18000, 30000}); // 15-25 min (dentro, ventana 2x2)
+        SPECIAL.put("stalker_ice", new int[]{9600, 14400});
     }
 
     /** Eventos de la Tanda 73 que pueden estar en marcha sin titere (esperando a que mires la ventana...). */
     private static boolean g5Busy() {
-        return BoyBathEvent.active();
+        return BoyBathEvent.active() || IceEvent.active();
     }
 
     public static int[] specialRange(String id) {

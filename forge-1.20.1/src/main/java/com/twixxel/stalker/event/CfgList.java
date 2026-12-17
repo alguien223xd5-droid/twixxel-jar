@@ -88,7 +88,8 @@ public final class CfgList {
         {"silent_door", "Silent Door (puerta con ventana 1x2)", "Silent Door (door with a 1x2 window)"},
         {"silent_door2", "Silent Door 2 (dejame entrar)", "Silent Door 2 (let me in)"},
         {"boybath", "Boy Bath (el ni\u00f1o de la ba\u00f1era)", "Boy Bath"},
-        {"boybath_ventana", "Boy Bath (ventana 2x2)", "Boy Bath (2x2 window)"}
+        {"boybath_ventana", "Boy Bath (ventana 2x2)", "Boy Bath (2x2 window)"},
+        {"ice", "Ice Run Cleker (debajo del hielo)", "Ice Run Cleker (under the ice)"}
     };
 
     private CfgList() {

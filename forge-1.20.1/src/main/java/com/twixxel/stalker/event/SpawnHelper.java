@@ -642,7 +642,7 @@ public final class SpawnHelper {
         return id.equals("stalker_arriba") || id.equals("stalker_vida") || id.equals("stalker_door2")
                 || id.equals("stalker_hole") || id.equals("stalker_agujero")
                 || id.equals("stalker_observado") || id.equals("vigilante6") || id.equals("silent_door") || id.equals("silent_door2")
-                || id.equals("stalker_boybath") || id.equals("stalker_boybath_ventana")
+                || id.equals("stalker_boybath") || id.equals("stalker_boybath_ventana") || id.equals("stalker_ice")
                 || com.twixxel.stalker.entity.PeekProfile.ALL.containsKey(id);
     }
 
@@ -670,6 +670,8 @@ public final class SpawnHelper {
                 return BoyBathEvent.start(player, true);
             case "stalker_boybath_ventana":
                 return BoyBathEvent.startWindow(player, true);
+            case "stalker_ice":
+                return IceEvent.start(player, true);
             default:
                 return spawnPeek(player, id);
         }
