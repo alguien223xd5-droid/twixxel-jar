@@ -170,6 +170,8 @@ Usan los mismos ayudantes (`Sr` = posición en el eje de la pelea, `Te` = sonido
 - `charco_sangre`: charco en el suelo (prop `tam` 2–7).
 - Las dos dependen del sistema de armas (§1.5, P65858–66200), con caída al 3.er aturdimiento (`caido`) y muerte del stalker. **Parecido:** la linterna y `aturdido` (Tanda 17). Hay que portar antes pistola, MP5 y escopeta (ítems, recetas, balas, recarga, manuales).
 
+**Estado:** Tanda 79 en curso. Hecho: nada aun. Falta: items+recetas+lang, `GunHandler` (disparo/recarga/aturdir), marcas/charcos/caida, manuales, modelo en la mano.
+
 ---
 
 ## 3. Cambios en entidades que ya existían (resumen)
