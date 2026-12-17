@@ -204,6 +204,7 @@ public class CommonEvents {
         SPECIAL.put("dontcry", new int[]{18000, 24000});               // 15-20 min (clave dontcry_door)
         SPECIAL.put("stalker_run_mano", new int[]{12000, 24000});      // 10-20 min (dentro de casa)
         SPECIAL.put("stalker_sueno2", new int[]{36000, 36020});        // 30 min
+        SPECIAL.put("pelea_desc", new int[]{108000, 108020});          // 7.6.6 (G8): 90 min (rotacion fija del addon)
     }
 
     private static final Map<String, Integer> RETRY = new java.util.concurrent.ConcurrentHashMap<>();
@@ -227,7 +228,13 @@ public class CommonEvents {
 
     /** Eventos de la Tanda 75 (G7, la cabra) en marcha (algunos sin titere: textos de la cama, armario esperando...). */
     private static boolean g7Busy() {
-        return GoatManoEvent.active() || GoatBedEvent.active() || ClosetGoatEvent.active() || RoofGoatEvent.active();
+        return GoatManoEvent.active() || GoatBedEvent.active() || ClosetGoatEvent.active() || RoofGoatEvent.active()
+                || g8Busy();
+    }
+
+    /** Peleas con despiece de la Tanda 76 (G8) en marcha (o la cabra que aparece antes de la pelea del Desconocido). */
+    private static boolean g8Busy() {
+        return GoreFight.active();
     }
 
     /** Hay algun stalker o evento en marcha (xt() del addon, para los eventos que no pasan por el programador). */
@@ -286,6 +293,11 @@ public class CommonEvents {
                     || (p.outsideOnly && Houses.isInsideHouse(target))) {
                 nextField.put(e.getKey(), now + 200);       // 7.6.6: solo en el overworld / solo afuera
                 continue;
+            }
+            if (e.getKey().equals("stalker_goat") && rnd.nextDouble() < PeleaDesc.CHANCE && PeleaDesc.fromGoatSpawn(target, p.dist)) {
+                // 7.6.6 (G8): 10 %: la cabra aparece y a los 30 t se pelea con el Desconocido
+                nextField.put(e.getKey(), now + SpawnConfig.ticks(e.getKey(), p.natMinTicks, p.natMaxTicks, rnd));
+                return true;
             }
             if (e.getKey().equals("stalker_goat") && !PeleaEvent.active() && rnd.nextDouble() < PeleaEvent.CHANCE) {
                 // 20 %: la cabra aparece peleando con el spotted (y con el RUN un 30 % de las veces)

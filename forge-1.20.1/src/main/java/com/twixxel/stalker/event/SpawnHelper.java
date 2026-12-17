@@ -644,6 +644,7 @@ public final class SpawnHelper {
                 || id.equals("stalker_observado") || id.equals("vigilante6") || id.equals("silent_door") || id.equals("silent_door2")
                 || id.equals("stalker_boybath") || id.equals("stalker_boybath_ventana") || id.equals("run_poste_asoma") || id.equals("stalker_alcantarilla2") || id.equals("stalker_run_escondidas") || id.equals("stalker_hole_goat") || id.equals("stalker_ice")
                 || id.equals("stalker_run_toca") || id.equals("stalker_run_puerta2") || id.equals("dontcry") || id.equals("stalker_run_mano") || id.equals("stalker_sueno2")
+                || id.equals("pelea_desc")
                 || com.twixxel.stalker.entity.PeekProfile.ALL.containsKey(id);
     }
 
@@ -691,6 +692,8 @@ public final class SpawnHelper {
                 return RunManoEvent.start(player, true);
             case "stalker_sueno2":
                 return Sueno2Event.start(player, true);
+            case "pelea_desc":                   // 7.6.6 Tanda 76 (G8)
+                return PeleaDesc.natural(player);
             default:
                 return spawnPeek(player, id);
         }
