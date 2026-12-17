@@ -169,6 +169,7 @@ public class TwixxelMod {
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.RunManoEvent());
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.Sueno2Event());
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.GoatManoEvent());    // Tanda 75 (G7)
+        MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.GoatBedEvent());
     }
 
     private static void loadDefs() {
