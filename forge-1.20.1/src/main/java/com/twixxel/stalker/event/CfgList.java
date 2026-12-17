@@ -89,7 +89,8 @@ public final class CfgList {
         {"silent_door2", "Silent Door 2 (dejame entrar)", "Silent Door 2 (let me in)"},
         {"boybath", "Boy Bath (el ni\u00f1o de la ba\u00f1era)", "Boy Bath"},
         {"boybath_ventana", "Boy Bath (ventana 2x2)", "Boy Bath (2x2 window)"},
-        {"ice", "Ice Run Cleker (debajo del hielo)", "Ice Run Cleker (under the ice)"}
+        {"ice", "Ice Run Cleker (debajo del hielo)", "Ice Run Cleker (under the ice)"},
+        {"hole_goat", "Stalker de la escalera (cabra)", "Ladder stalker (goat)"}
     };
 
     private CfgList() {

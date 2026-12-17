@@ -117,7 +117,7 @@ Notas: screamer2 y estrella_ojo son el mismo código casi línea por línea (una
   - Mata a 2.4 → js **run_sueno**. Acaba a >110 bl o a los 240 s.
   - **Parecido:** `FieldProfile` + `ChaseNav` + `DoorBreaker`. La mano en la ventana se parece a `stalker_hello2`.
 
-**Estado:** en curso (Tanda 73, rama wip-7.6.6). Hecho: boybath + boybath_ventana + glass_crack_bb (`BoyBathEvent`), ice + ice_crack (`IceEvent`). Falta: hole_goat, run_escondidas, alcantarilla2, run_poste_asoma/run_poste/run_poste_mano.
+**Estado:** en curso (Tanda 73, rama wip-7.6.6). Hecho: boybath + boybath_ventana + glass_crack_bb (`BoyBathEvent`), ice + ice_crack (`IceEvent`), hole_goat (`HoleGoatEvent`). Falta: run_escondidas, alcantarilla2, run_poste_asoma/run_poste/run_poste_mano.
 
 ### 2.6 Puertas, brazos y arrastres (12)
 - `stalker_run_toca` (P54900–55420, `const o_` `L132:30423`): 5 min (rotación). Escanea (con `runJob`, radio 100, y −6..+6) **puertas dobles 2x2** a 7–100 bl. El RUN toca la puerta por fuera: fase 1/2 alternando cada 168 t con `run_toca_puerta`. Las puertas quedan bloqueadas ("La puerta no se abre..."). Si pasas al otro lado, cambia de lado. Cuando te acercas a ≤5 (tras 168 t) → abre las puertas (fase 3), gira hacia ti y a los 12 t dice `run_toca_voz(_en)` + chat "Stalker: te estoy viendo". A los 72 t se va hacia atrás (fase 4) y a los 96 t te deja 11 s de oscuridad + ceguera. Expone `globalThis.__rtp` (buscador de puertas, reutilizado). **Parecido:** `stalker_door` / `DoorsEvent`.
