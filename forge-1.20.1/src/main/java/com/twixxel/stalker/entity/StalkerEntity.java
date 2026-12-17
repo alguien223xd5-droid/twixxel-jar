@@ -1929,7 +1929,13 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
             if (sT == sc.hits[i]) {
                 if (sc.hitSounds.length > 0) playTo(p, sc.hitSounds[Math.min(i, sc.hitSounds.length - 1)]);
                 if (crack != null) crack.setProp("grieta", i + 1);
-                else if (sc.selfGrieta) setProp("grieta", i + 1);
+                else if (sc.selfGrieta) {
+                    if (!glass.isEmpty()) {                                  // 7.6.6: grieta fina si es panel de vidrio
+                        var gk = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(level().getBlockState(glass.get(0)).getBlock());
+                        setProp("fino", gk != null && gk.getPath().endsWith("_pane") ? 1 : 0);
+                    }
+                    setProp("grieta", i + 1);
+                }
                 if (sc.gore) p.playNotifySound(SoundEvents.SLIME_SQUISH, SoundSource.MASTER, 0.8f, 0.6f);
             }
         }
