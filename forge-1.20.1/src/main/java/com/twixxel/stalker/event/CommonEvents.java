@@ -130,6 +130,10 @@ public class CommonEvents {
             // se asoma / no mires arriba
         } else if (spawnDueDoor(now, target)) {
             // el stalker de la puerta aparecio
+        } else if (spawnDueVendado(now, target)) {
+            // 7.6.6: una variante del vendado
+        } else if (spawnDueDoctor(now, target)) {
+            // 7.6.6: Doctor Nowhere en una ventana
         } else if (spawnDueField(now, target)) {
             // un stalker de campo abierto (goat, spotted, smiler...) aparecio
         } else if (now >= nextBipedal) {
@@ -245,6 +249,39 @@ public class CommonEvents {
             }
             nextField.put(e.getKey(), now + 100);   // sin sitio: reintenta en 5 s
         }
+        return false;
+    }
+
+    /** El Vendado (7.6.6): 6-10 min la primera vez, luego 8-15; una variante al azar que tenga sitio (solo overworld). */
+    private boolean spawnDueVendado(long now, ServerPlayer target) {
+        long due = nextField.computeIfAbsent("v_vendado", k -> now + SpawnConfig.ticks("vendado", 1200 * 6, 1200 * 10, rnd));
+        if (now < due) return false;
+        if (target.isCreative() || target.level().dimension() != net.minecraft.world.level.Level.OVERWORLD || VendadoEvent.any()) {
+            nextField.put("v_vendado", now + 600);
+            return false;
+        }
+        if (VendadoEvent.startRandom(target, true)) {
+            nextField.put("v_vendado", now + SpawnConfig.ticks("vendado", 1200 * 8, 1200 * 15, rnd));
+            return true;
+        }
+        nextField.put("v_vendado", now + 200);
+        return false;
+    }
+
+    /** Doctor Nowhere (7.6.6): 15-30 min, solo si estas dentro de casa con una ventana 2x2 cerca. */
+    private boolean spawnDueDoctor(long now, ServerPlayer target) {
+        long due = nextField.computeIfAbsent("d_doctor", k -> now + SpawnConfig.ticks("doctor", 18000, 36000, rnd));
+        if (now < due) return false;
+        if (target.isCreative() || target.level().dimension() != net.minecraft.world.level.Level.OVERWORLD || DoctorEvent.active()
+                || DoctorEvent.marked(target) || !Houses.isInsideHouse(target)) {
+            nextField.put("d_doctor", now + 100);
+            return false;
+        }
+        if (DoctorEvent.startWindow(target)) {
+            nextField.put("d_doctor", now + SpawnConfig.ticks("doctor", 18000, 36000, rnd));
+            return true;
+        }
+        nextField.put("d_doctor", now + 100);
         return false;
     }
 

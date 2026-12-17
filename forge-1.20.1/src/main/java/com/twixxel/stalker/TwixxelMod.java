@@ -151,6 +151,8 @@ public class TwixxelMod {
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.Opciones());
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.WatcherClock());
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.Trampillas());
+        MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.VendadoEvent());
+        MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.DoctorEvent());
     }
 
     private static void loadDefs() {

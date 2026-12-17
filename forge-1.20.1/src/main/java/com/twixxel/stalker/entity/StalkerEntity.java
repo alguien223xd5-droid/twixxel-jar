@@ -446,7 +446,8 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
 
     private void serverTick() {
         if (scripted) return;
-        if (loadedFromDisk && (def.id.equals("jumpscare") || def.id.startsWith("js_") || def.id.startsWith("stalker_glass_") || def.id.equals("stalker_bedscene") || def.id.equals("stalker_life") || def.id.equals("stalker_run_pasillo") || def.id.equals("stalker_run_bedpeek") || def.id.equals("stalker_bed") || def.id.equals("stalker_puertas") || def.id.equals("stalker_puertas_cuerpo") || def.id.equals("stalker_puertas_mano") || def.id.equals("stalker_vigilante") || def.id.equals("stalker_goat_door"))) {
+        if (loadedFromDisk && (def.id.equals("jumpscare") || def.id.startsWith("js_") || def.id.startsWith("stalker_glass_") || def.id.equals("stalker_bedscene") || def.id.equals("stalker_life") || def.id.equals("stalker_run_pasillo") || def.id.equals("stalker_run_bedpeek") || def.id.equals("stalker_bed") || def.id.equals("stalker_puertas") || def.id.equals("stalker_puertas_cuerpo") || def.id.equals("stalker_puertas_mano") || def.id.equals("stalker_vigilante") || def.id.equals("stalker_goat_door")
+                || def.id.startsWith("vendado_") || def.id.startsWith("doctor_nowhere"))) {
             discard();
             return;
         }
@@ -780,6 +781,8 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         String snd = !es && st.soundEn != null ? st.soundEn : st.sound;
         if (snd != null) playAll(snd);
         if (st.dark > 0) p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, st.dark, 0, false, false));
+        if (st.nausea > 0) p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, st.nausea, 0, false, false));
+        if (st.slow > 0) p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, st.slow, st.slowAmp, false, false));
         if (st.shake > 0) com.twixxel.stalker.event.Net.shake(p, st.shake, st.shakeTicks);
         String ch = !es && st.chatEn != null ? st.chatEn : st.chat;
         if (ch != null)
@@ -850,8 +853,38 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         discard();
     }
 
+    private int randT = -1;
+
+    /** Sonido por id: "minecraft:..." = vanilla, si no uno del mod (stalker.*). */
+    private SoundEvent soundAny(String id) {
+        if (id == null) return null;
+        if (id.contains(":")) return net.minecraftforge.registries.ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(id));
+        return soundOf(id);
+    }
+
+    /** Sonido en la posicion del stalker (lo oyen los que estan cerca). */
+    private void playAt(String id, float vol, float pitch) {
+        SoundEvent se = soundAny(id);
+        if (se != null) level().playSound(null, getX(), getY() + 1, getZ(), se, SoundSource.HOSTILE, vol, pitch);
+    }
+
+    /** 7.6.6: un titere de evento (vendado colgado/ventana) pasa a perseguir con un perfil de campo. */
+    public void toChaser(FieldProfile p, ServerPlayer v) {
+        scripted = false;
+        profile = p;
+        setNoGravity(false);
+        noPhysics = false;
+        setNoAi(false);
+        getNavigation().stop();
+        forceChase(v, false);
+    }
+
+    public boolean hasFieldProfile() {
+        return profile != null;
+    }
+
     /** Humo negro al desaparecer (twixxel:humo_negro_vendado del addon). */
-    private void smokePuff() {
+    public void smokePuff() {
         if (level() instanceof net.minecraft.server.level.ServerLevel sl)
             sl.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, getX(), getY() + getBbHeight() * 0.5, getZ(), 40, 0.3, getBbHeight() * 0.35, 0.3, 0.02);
     }
@@ -863,6 +896,10 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         phaseTick = 0;
         getNavigation().stop();
         if (pr.leaveProp != null) setProp(pr.leaveProp, pr.leaveVal);
+        if (pr.leaveSound != null) {                  // vendado: se hunde con crujido y humo
+            playAt(pr.leaveSound, 1f, 0.7f);
+            if (pr.smoke) smokePuff();
+        }
         stopSoundAll(pr.chaseSound);
         stopSoundAll(pr.chaseSound2);
         ServerPlayer v = victim();
@@ -932,6 +969,19 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         }
         switch (phase) {
             case 0: {   // espera
+                if (pr.introTicks > 0 && phaseTick <= pr.introTicks) {     // 7.6.6: entrada (vendado: SALIR)
+                    if (phaseTick == 1) {
+                        if (pr.introProp != null) setProp(pr.introProp, pr.introVal);
+                        if (pr.introSound != null) playAll(pr.introSound);
+                    }
+                    if (phaseTick == pr.introTicks && pr.introProp != null) setProp(pr.introProp, 0);
+                    faceTowards(p, pr.yawOffset);
+                    return;
+                }
+                if (pr.waitAmb != null && pr.waitAmbEvery > 0 && phaseTick % pr.waitAmbEvery == 0 && random.nextBoolean()) {
+                    SoundEvent wa = soundAny(pr.waitAmb);
+                    if (wa != null) p.playNotifySound(wa, SoundSource.HOSTILE, 1f, 0.6f);
+                }
                 if ((pr.stayTicks > 0 && tickCount > pr.stayTicks) || (pr.leaveFar > 0 && distanceTo(p) > pr.leaveFar)) {
                     stopMusic();
                     if (pr.leaveProp != null || pr.smoke) {   // 7.6.6: animacion "vete" y humo
@@ -1039,7 +1089,7 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         if (profile.chaseSound != null) playAll(profile.chaseSound);
         if (profile.runSound != null) playTo(p, profile.runSound);
         if (profile.text != null) p.connection.send(new ClientboundSetActionBarTextPacket(Component.literal(chaseText())));
-        if (profile.title != null) com.twixxel.stalker.event.Net.title(p, chaseTitle(), 30);
+        if (profile.title != null) com.twixxel.stalker.event.Net.title(p, chaseTitle(), profile.titleEvery > 0 ? 70 : 30);
         lastPos = position();
         stuck = 0;
         crawlT = -100000;
@@ -1060,11 +1110,22 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
             int d = (int) Math.max(0, Math.round(distanceTo(v)));
             String pre = !es && pr.distPreEn != null ? pr.distPreEn : pr.distPre;
             String bar = (es ? "\u00a7fEst\u00e1 a " + d + " bloques de ti" : "\u00a7fIt is " + d + " blocks away from you");
+            if (pr.nearBarDist > 0 && distanceTo(v) < pr.nearBarDist) bar = !es && pr.nearBarEn != null ? pr.nearBarEn : pr.nearBar;
+            else if (pr.nearBarDist > 0) pre = pre == null ? "" : pre;   // vendado: blanco, sin el rojo de antes
             v.connection.send(new ClientboundSetActionBarTextPacket(Component.literal(pre != null ? pre + bar : "\u00a7c" + bar)));
         } else if (pr.textEvery > 0 && pr.text != null && phaseTick % pr.textEvery == 0) {
             v.connection.send(new ClientboundSetActionBarTextPacket(Component.literal(chaseText())));
         }
-        if (pr.title != null && phaseTick % 20 == 0) com.twixxel.stalker.event.Net.title(v, chaseTitle(), 30);
+        if (pr.title != null && phaseTick % (pr.titleEvery > 0 ? pr.titleEvery : 20) == 0) com.twixxel.stalker.event.Net.title(v, chaseTitle(), pr.titleEvery > 0 ? 70 : 30);
+        if (pr.randSounds.length > 1) {               // vendado W(): crujidos y ruidos sueltos
+            if (randT < 0) randT = 50 + random.nextInt(71);
+            if (--randT <= 0) {
+                randT = pr.randMin + random.nextInt(Math.max(1, pr.randMax - pr.randMin + 1));
+                boolean first = random.nextDouble() < pr.randFirst;
+                String id = first ? pr.randSounds[0] : pr.randSounds[1 + random.nextInt(pr.randSounds.length - 1)];
+                playAt(id, first ? 1f : 0.8f, first ? 0.85f + random.nextFloat() * 0.25f : 0.4f + random.nextFloat() * 0.3f);
+            }
+        }
         if (pr.darkEvery > 0 && phaseTick % pr.darkEvery == 0)
             v.addEffect(new MobEffectInstance(MobEffects.DARKNESS, pr.darkLen, 0, false, false));
         if (pr.footstep != null && pr.footstepEvery > 0 && phaseTick % pr.footstepEvery == 0) {

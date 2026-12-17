@@ -77,6 +77,8 @@ public final class FieldProfile {
         public int shakeTicks = 0;
         public String chat, chatEn;        // mensaje en el chat al empezar el paso
         public String title, titleEn;      // titulo grande cada 20 ticks durante el paso
+        public int nausea = 0;             // nausea al empezar el paso (ticks)
+        public int slow = 0, slowAmp = 0;  // lentitud al empezar el paso
     }
 
     public java.util.List<Step> steps = new java.util.ArrayList<>();
@@ -110,6 +112,19 @@ public final class FieldProfile {
     public int footstepEvery = 0;
     public String crawlSound;              // grito al gatear o ir bajo techo (amarilla)
     public int crawlEvery = 0;
+    // 7.6.6 (Tanda 71, vendado/doctor)
+    public int introTicks = 0;             // al aparecer: animacion de entrada N ticks (no se activa mientras tanto)
+    public String introProp, introSound;   // propiedad y sonido de la entrada (vendado: estado 6 SALIR)
+    public int introVal;
+    public String waitAmb;                 // sonido suelto mientras espera (id con ':' = vanilla), 50 % cada waitAmbEvery
+    public int waitAmbEvery = 0;
+    public double nearBarDist = 0;         // barra de distancia: a menos de N bloques muestra nearBar
+    public String nearBar, nearBarEn;
+    public int titleEvery = 0;             // titulo cada N ticks (0 = cada 20)
+    public String leaveSound;              // sonido al empezar la animacion "vete"
+    public String[] randSounds = {};       // sonidos sueltos en la persecucion (vendado W(): el 1.o con randFirst, si no uno de los demas)
+    public double randFirst = 0;
+    public int randMin = 60, randMax = 160;
 
     private static Step step(int ticks, int ticksEn, String prop, int val, String sound, String soundEn, String text, String textEn) {
         Step t = new Step();
@@ -963,5 +978,108 @@ public final class FieldProfile {
             p.natMaxTicks = id.endsWith("1") ? min(15) : min(30);
             ALL.put(id, p);
         }
+    }
+
+    // ------------------------------------------------------------------ EL VENDADO y DOCTOR NOWHERE (Tanda 71)
+    private static final Map<Integer, FieldProfile> VENDADO_CHASE = new HashMap<>();
+    private static final String[] VENDADO_AMB = {"stalker.vendado_huesos", "minecraft:ambient.cave", "minecraft:block.wooden_door.close", "minecraft:block.stone.step"};
+
+    private static void vendadoChaseFields(FieldProfile p, int ticks) {
+        p.runProp = "estado";
+        p.runVal = 2;                             // CORRER
+        p.chaseSound = "stalker.vendado_chase";
+        p.chaseTicks = ticks;
+        p.speed = 0.3;
+        p.catchDist = 1.6;
+        p.distBar = true;
+        p.nearBarDist = 10;
+        p.nearBar = "\u00a7c\u26a0EST\u00c1 MUY CERCA DE TI\u26a0";
+        p.nearBarEn = "\u00a7c\u26a0IT IS VERY CLOSE TO YOU\u26a0";
+        p.randSounds = VENDADO_AMB;
+        p.randFirst = 0.35;
+        p.leaveProp = "estado";
+        p.leaveVal = 3;                           // HUNDIR
+        p.leaveTicks = 80;
+        p.leaveSound = "stalker.vendado_huesos";
+        p.yawOffset = 0f;
+        p.smoke = true;
+    }
+
+    /** Persecucion comun del vendado (J() P52185): vendado_chase, barra de distancia, vel 0.3, mata a 1.6, al final se hunde. */
+    public static FieldProfile vendadoChase(int ticks) {
+        return VENDADO_CHASE.computeIfAbsent(ticks, k -> {
+            FieldProfile p = new FieldProfile();
+            p.natural = false;
+            p.stayTicks = 0;
+            vendadoChaseFields(p, k);
+            return p;
+        });
+    }
+
+    static {
+        FieldProfile p = new FieldProfile();   // VENDADO GRITON (P52243): a 24-32 bl; sale 40 t; mirarlo 3 s o acercarte a 12 -> grita y te persigue 40 s
+        p.natural = false;                     // lo elige VendadoEvent (una variante al azar)
+        p.dist = spread(24, 32);
+        p.spawnAround = true;
+        p.stayTicks = 3600 + 40;
+        p.introTicks = 40;
+        p.introProp = "estado";
+        p.introVal = 6;                        // SALIR
+        p.introSound = "stalker.vendado_huesos";
+        p.gazeTicks = 60;
+        p.gazeCos = 0.85;
+        p.gazeHeights = new double[]{1.8};
+        p.gazeDecay = 2;
+        p.triggerDist = 12;
+        p.waitAmb = "minecraft:ambient.cave";
+        p.waitAmbEvery = 120;
+        Step gr = step(50, 50, "estado", 1, "stalker.vendado_huesos", null, null, null);
+        gr.crackAt = new int[]{1};
+        gr.crackSnd = new String[]{"stalker.js_golpe"};
+        gr.shake = 0.8f;
+        gr.shakeTicks = 48;
+        gr.nausea = 120;
+        gr.slow = 30;
+        gr.slowAmp = 2;
+        p.steps.add(gr);
+        vendadoChaseFields(p, 800);
+        p.natMinTicks = min(8);
+        p.natMaxTicks = min(15);
+        ALL.put("vendado_griton", p);
+
+        p = new FieldProfile();                // DOCTOR NOWHERE afuera (P52881): tras "sal afuera", a 18-26 bl; a 5 bl se dobla y te persigue 65.6 s
+        p.natural = false;                     // lo saca DoctorEvent (si sales en los 3 min)
+        p.dist = spread(18, 26);
+        p.spawnAround = true;
+        p.overworldOnly = true;
+        p.stayTicks = 1200;
+        p.leaveFar = 80;
+        p.waitSound = "stalker.doctor_espera";
+        p.triggerDist = 5;
+        Step db = step(34, 34, "fase", 1, "stalker.vendado_huesos", null, null, null);
+        db.crackAt = new int[]{1};
+        db.crackSnd = new String[]{"stalker.js_golpe"};
+        db.shake = 0.8f;
+        db.shakeTicks = 32;
+        p.steps.add(db);
+        p.runVal = 2;
+        p.chaseSound = "stalker.smiler_chase";    // se repite cada 308 t
+        p.chaseSoundRepeat = 308;
+        p.chaseSound2 = "stalker.vendado_chase";
+        p.chaseSound2At = 1;
+        p.chaseTicks = 1312;
+        p.speed = 0.3;
+        p.catchDist = 1.7;
+        p.title = "\u00a74\u00a7lVEN AQU\u00cd";
+        p.titleEn = "\u00a74\u00a7lCOME HERE";
+        p.titleEvery = 600;
+        p.leaveProp = "fase";
+        p.leaveVal = 3;
+        p.leaveTicks = 40;
+        p.yawOffset = 0f;
+        p.smoke = true;
+        p.natMinTicks = min(15);
+        p.natMaxTicks = min(30);
+        ALL.put("doctor_nowhere", p);
     }
 }

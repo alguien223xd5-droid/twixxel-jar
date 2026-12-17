@@ -34,7 +34,9 @@ public class StalkerCommands {
             "stalker_hole", "stalker_agujero", "stalker_hello3", "hello_noche", "hello_cama", "stalker_bed", "stalker_luz", "stalker_redlight", "stalker_life", "stalker_run_pasillo", "stalker_puertas", "stalker_vigilante", "stalker_goat_door", "stalker_goat_jester", "pelea_spotted", "pelea_run", "goat_run",
             "sueno", "sueno_1", "sueno_2", "sueno_3", "sueno_4", "stalker_goat_puerta", "stalker_craneo", "stalker_trepador", "stalker_maebi", "stalker_lc", "stalker_goat_real2", "stalker_run_salafuera",
             "stalker_goat_ventana2", "stalker_smiler_ventana", "stalker_vida_ventana", "stalker_envuelto", "stalker_watcher", "stalker_watcher2", "stalker_cuernos", "the_locust",
-            "creador", "boiled", "criatura_sangre", "criatura_amarilla", "estrella_ojo", "stalker_screamer2", "stalker_atras", "stalker_crack1", "stalker_crack2");
+            "creador", "boiled", "criatura_sangre", "criatura_amarilla", "estrella_ojo", "stalker_screamer2", "stalker_atras", "stalker_crack1", "stalker_crack2",
+            "vendado", "vendado_griton", "vendado_parpadeo", "vendado_atras", "vendado_colgado", "vendado_imitador", "vendado_ventana", "stalker_glass_crack_vd",
+            "doctor_nowhere_ventana", "doctor_nowhere");
 
     @SubscribeEvent
     public void register(RegisterCommandsEvent event) {
@@ -151,6 +153,10 @@ public class StalkerCommands {
                 : type.equals("stalker_run_salafuera") ? SalAfueraEvent.startFor(player)
                 : type.equals("stalker_maebi") ? MaebiEvent.startFor(player)
                 : type.equals("stalker_goat_puerta") ? GoatPuertaEvent.startFor(player)
+                : type.equals("vendado") ? VendadoEvent.startRandom(player, false)
+                : type.startsWith("vendado_") ? VendadoEvent.start(player, type)
+                : type.equals("stalker_glass_crack_vd") ? VendadoEvent.start(player, "vendado_ventana")
+                : type.equals("doctor_nowhere_ventana") ? DoctorEvent.startWindow(player)
                 : com.twixxel.stalker.entity.ScareProfile.ALL.containsKey(type) ? SpawnHelper.spawnScare(player, type, type.equals("stalker_hello3"))
                 : type.equals("hello_noche") || type.equals("hello_cama") ? helloPhase(player, type)
                 : SpawnHelper.isSpecial(type) ? SpawnHelper.spawnSpecial(player, type)

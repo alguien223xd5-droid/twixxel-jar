@@ -80,7 +80,9 @@ public final class CfgList {
         {"atras", "El stalker de atras", "The stalker behind"},
         {"crack1", "Crack 1", "Crack 1"},
         {"crack2", "Crack 2", "Crack 2"},
-        {"locust", "The Locust (overworld)", "The Locust (overworld)"}
+        {"locust", "The Locust (overworld)", "The Locust (overworld)"},
+        {"vendado", "El Vendado (6 variantes)", "The Blindfolded (6 variants)"},
+        {"doctor", "Doctor Nowhere", "Doctor Nowhere"}
     };
 
     private CfgList() {
