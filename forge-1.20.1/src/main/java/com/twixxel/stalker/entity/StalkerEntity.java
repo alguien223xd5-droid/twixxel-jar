@@ -1423,6 +1423,9 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         this.glass = g;
     }
 
+    /** Tanda 74: si no es null, al llegar al followUp de su ScareProfile se llama esto en vez de soltar al perseguidor. */
+    public java.util.function.Consumer<ServerPlayer> onFollow;
+
     public boolean locksDoors() {
         return scare != null && scare.lockDoors;
     }
@@ -1924,11 +1927,16 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         }
         if (sc.followUp != null && !followed && sT >= sc.followAt) {
             followed = true;
+            if (onFollow != null) {                                  // Tanda 74: un evento (Don't Cry) decide que pasa despues
+                onFollow.accept(p);
+                onFollow = null;
+            } else {
             Vec3 at = sc.followOut ? new Vec3(winX + winNX * 1.6, winY - 1.0, winZ + winNZ * 1.6) : new Vec3(winX - winNX * 1.2, winY, winZ - winNZ * 1.2);
             if (sc.askVida) {
                 StalkerEntity v = com.twixxel.stalker.event.SpawnHelper.spawnChaseAtE(p, sc.followUp, at, false);
                 if (v != null) v.vidaStartChase(p);
             } else com.twixxel.stalker.event.SpawnHelper.spawnChaseAt(p, sc.followUp, at);
+            }
         }
         if (sc.postAt > 0 && !postDone && sT >= sc.postAt) {
             postDone = true;

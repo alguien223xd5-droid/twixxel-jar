@@ -64,9 +64,10 @@ public final class StalkerConfig {
     }
 
     /** 7.6.6: claves cortas del menu para ids largos (como las del addon). */
-    private static final Map<String, String> ALIAS = Map.of("criatura_sangre", "sangre", "criatura_amarilla", "amarilla",
-            "estrella_ojo", "estrella", "the_locust", "locust", "peek1", "peek", "peek2", "peek", "peek3", "peek",
-            "run_escondidas", "escondidas", "run_poste_asoma", "asomado2");   // Tanda 73: claves del addon
+    private static final Map<String, String> ALIAS = Map.ofEntries(Map.entry("criatura_sangre", "sangre"), Map.entry("criatura_amarilla", "amarilla"),
+            Map.entry("estrella_ojo", "estrella"), Map.entry("the_locust", "locust"), Map.entry("peek1", "peek"), Map.entry("peek2", "peek"), Map.entry("peek3", "peek"),
+            Map.entry("run_escondidas", "escondidas"), Map.entry("run_poste_asoma", "asomado2"),   // Tanda 73: claves del addon
+            Map.entry("dontcry", "dontcry_door"));                                                 // Tanda 74
 
     /** Minutos configurados para un stalker (id de entidad o clave corta); 0 = normal. */
     public static int minutes(String id) {
