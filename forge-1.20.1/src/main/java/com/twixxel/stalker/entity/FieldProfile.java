@@ -125,6 +125,12 @@ public final class FieldProfile {
     public String[] randSounds = {};       // sonidos sueltos en la persecucion (vendado W(): el 1.o con randFirst, si no uno de los demas)
     public double randFirst = 0;
     public int randMin = 60, randMax = 160;
+    // 7.6.6 (Tanda 80): aura negra y temblor en la animacion previa (RUN P66771, gritante P67283)
+    public int auraFrom = -1, auraTo = 0;  // aura cada 2 ticks entre estos ticks de la animacion previa
+    public double auraAlto = 6;            // twxAltos: el aura sale a 0.45 de esta altura
+    public int auraShakeAt = -1, auraShakeTicks = 28;
+    public float auraShakeAmp = 0.3f;
+    public String auraSfx;                 // sonido (tsin_run_sfx) al empezar el aura
 
     private static Step step(int ticks, int ticksEn, String prop, int val, String sound, String soundEn, String text, String textEn) {
         Step t = new Step();
@@ -439,15 +445,13 @@ public final class FieldProfile {
         p.stayTicks = 0;
         p.waitSound = "stalker.hello";
         p.triggerDist = 5;
-        p.preTicks = 52;
+        p.preTicks = 24;           // 7.6.6 (twxHB_*): se dobla 24 t y "baila" con hello_hueso (721 t) en vez de la musica de antes
         p.preProp = "fase";
-        p.preVal = 1;
-        p.chaseSound = "stalker.hello_chase";
-        p.chaseSoundRepeat = 887;
-        p.runSound = "stalker.hello_run";
-        p.runSoundEvery = 140;
+        p.preVal = 3;
+        p.preSound = "stalker.hello_hueso";
+        p.stopSounds = new String[]{"stalker.hello_hueso"};
         p.text = "§c§lRUN";
-        p.chaseTicks = 1200;
+        p.chaseTicks = 697;
         p.catchDist = 1.3;
         p.runVal = 2;
         p.natMinTicks = 9000;
@@ -489,6 +493,9 @@ public final class FieldProfile {
         p.preProp = "fase";
         p.preVal = 1;
         p.preSound = "stalker.run_crack";
+        p.auraFrom = 24;           // 7.6.6: aura negra y temblor los ultimos 24 t antes de perseguir
+        p.auraTo = 48;
+        p.auraShakeAt = 24;
         p.chaseSound = "stalker.run";
         p.chaseTicks = 1920;
         p.runVal = 2;
@@ -558,6 +565,12 @@ public final class FieldProfile {
         p.preTicks = 48;
         p.preProp = "fase";
         p.preVal = 1;
+        p.auraFrom = 25;           // 7.6.6: aura negra solo mientras grita (59-106 de 114 t en el addon)
+        p.auraTo = 45;
+        p.auraAlto = 4.5;
+        p.auraShakeAt = 25;
+        p.auraShakeTicks = 48;
+        p.auraSfx = "twixxel.tsin_run_sfx";
         p.chaseSound = "stalker.screamer_chase1";
         p.chaseSound2 = "stalker.screamer_chase2";
         p.chaseSound2At = 127;

@@ -79,6 +79,7 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
     private UUID victimId;
     private boolean countdown = false;      // cuenta regresiva (evento natural)
     private boolean loadedFromDisk = false;
+    private boolean humoHecho = false;      // Tanda 80: ya salio el humo de aparicion
     private String musicEvent = null;
     private boolean started = false;
     private Vec3 lastPos = Vec3.ZERO;
@@ -390,6 +391,8 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         if (nav != null) nav.finish();
         if (!level().isClientSide && musicEvent != null) stopMusic();
         if (!level().isClientSide) {
+            if (humoHecho && (reason == RemovalReason.DISCARDED || reason == RemovalReason.KILLED) && !(loadedFromDisk && tickCount < 3))
+                com.twixxel.stalker.event.Humo.vanish(this);         // 7.6.6: humo negro al desaparecer
             if (crack != null && crack.isAlive()) crack.discard();
             if (goatEnt != null && goatEnt.isAlive()) goatEnt.discard();
             if (mironHead != null && mironHead.isAlive()) mironHead.discard();
@@ -430,6 +433,13 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         super.tick();
         tickMachines();
         if (!level().isClientSide) {
+            if (!humoHecho) {                                    // 7.6.6: humo negro al aparecer (y 10 % de oscuridad)
+                if (loadedFromDisk) humoHecho = true;
+                else if (!isInvisible()) {
+                    humoHecho = true;
+                    com.twixxel.stalker.event.Humo.appear(this);
+                }
+            }
             if (Math.hypot(getX() - xo, getZ() - zo) > 0.03) lastMoveTick = tickCount;
             if (stunUntil != 0) {
                 if (isStunned()) {                        // se tapa los ojos: no se mueve y no te atrapa
@@ -532,6 +542,7 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         if (profile != null) {
             stopSoundAll(profile.chaseSound);
             stopSoundAll(profile.runSound);
+            for (String s : profile.stopSounds) stopSoundAll(s);
         }
     }
 
@@ -1080,6 +1091,10 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
             }
             case 1:     // animacion previa quieto
                 faceTowards(p, pr.yawOffset);
+                if (pr.auraFrom >= 0 && phaseTick >= pr.auraFrom && phaseTick < pr.auraTo && phaseTick % 2 == 0)
+                    com.twixxel.stalker.event.Humo.aura(this, pr.auraAlto);          // 7.6.6: aura negra antes de perseguir
+                if (phaseTick == pr.auraShakeAt) com.twixxel.stalker.event.Humo.shakeNear(this, 40, pr.auraShakeAmp, pr.auraShakeTicks);
+                if (pr.auraSfx != null && phaseTick == pr.auraFrom) com.twixxel.stalker.event.Humo.soundNear(this, 48, pr.auraSfx, 1.2f);
                 if (phaseTick >= pr.preTicks) startFieldChase(p);
                 return;
             case 3: {   // hey: habla, luego se va y deja oscuridad
