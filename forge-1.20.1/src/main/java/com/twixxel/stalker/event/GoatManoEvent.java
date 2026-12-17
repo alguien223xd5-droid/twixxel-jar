@@ -329,7 +329,7 @@ public final class GoatManoEvent {
             }
             return;
         }
-        if (server.getTickCount() % 5 != 0) return;
+        if (server.getTickCount() % 5 != 0 || !com.twixxel.stalker.Config.NATURAL_SPAWNS.get()) return;
         try {
             vigila(server);
         } catch (Exception ex) {

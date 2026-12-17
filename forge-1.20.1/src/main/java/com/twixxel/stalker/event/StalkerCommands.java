@@ -40,7 +40,7 @@ public class StalkerCommands {
             "stalker_peek3", "stalker_observado", "vigilante6", "silent_door", "silent_door2",
             "stalker_boybath", "stalker_boybath_ventana", "run_poste_asoma", "stalker_alcantarilla2", "stalker_run_escondidas", "stalker_hole_goat", "stalker_ice",
             "stalker_run_toca", "stalker_run_puerta2", "dontcry", "stalker_run_mano", "stalker_sueno2",
-            "goat_mano", "goat_bed", "cabra_closet_huevo");
+            "goat_mano", "goat_bed", "cabra_closet_huevo", "cabra_tejado_huevo");
 
     @SubscribeEvent
     public void register(RegisterCommandsEvent event) {
@@ -179,6 +179,7 @@ public class StalkerCommands {
                 : type.equals("goat_mano") ? GoatManoEvent.command(player)
                 : type.equals("goat_bed") || type.equals("goat_cama_huevo") ? GoatBedEvent.command(player)
                 : type.equals("cabra_closet_huevo") ? ClosetGoatEvent.command(player)
+                : type.equals("cabra_tejado_huevo") ? RoofGoatEvent.start(player)
                 : type.equals("stalker_boybath_ventana") ? BoyBathEvent.startWindow(player, false)
                 : com.twixxel.stalker.entity.ScareProfile.ALL.containsKey(type) ? SpawnHelper.spawnScare(player, type, type.equals("stalker_hello3"))
                 : type.equals("hello_noche") || type.equals("hello_cama") ? helloPhase(player, type)

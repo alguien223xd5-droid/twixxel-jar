@@ -94,7 +94,7 @@ public final class ClosetGoatEvent {
                 return true;
             }
             if (!forzar) {
-                if (p.isCreative() || RND.nextDouble() >= 0.1 || CommonEvents.anyBusy()) return false;
+                if (p.isCreative() || !com.twixxel.stalker.Config.NATURAL_SPAWNS.get() || RND.nextDouble() >= 0.1 || CommonEvents.anyBusy()) return false;
             }
             forzar = false;
             return inicia(p, l, base, f);

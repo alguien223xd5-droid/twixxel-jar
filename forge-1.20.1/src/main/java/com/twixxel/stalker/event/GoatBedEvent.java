@@ -360,7 +360,7 @@ public final class GoatBedEvent {
             bar(p, txt(4));
             return;
         }
-        if (rolledNight == night || p.isCreative()) return;
+        if (rolledNight == night || p.isCreative() || !com.twixxel.stalker.Config.NATURAL_SPAWNS.get()) return;
         rolledNight = night;
         if (RND.nextDouble() >= PROB || CommonEvents.anyBusy()) return;
         cancel(ev);

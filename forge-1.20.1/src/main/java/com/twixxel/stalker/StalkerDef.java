@@ -117,8 +117,12 @@ public class StalkerDef {
         }
         for (Map.Entry<String, String> e : geos.entrySet())
             geoLoc.put(e.getKey(), new ResourceLocation(TwixxelMod.MODID, "geo/" + e.getValue() + ".geo.json"));
-        for (Map.Entry<String, String> e : texs.entrySet())
-            texLoc.put(e.getKey(), new ResourceLocation(TwixxelMod.MODID, "textures/entity/" + e.getValue().toLowerCase() + ".png"));
+        for (Map.Entry<String, String> e : texs.entrySet()) {
+            String v = e.getValue().toLowerCase();
+            int c = v.indexOf(':');                     // "minecraft:block/destroy_stage_0" = textura de vanilla (tejado_grieta)
+            texLoc.put(e.getKey(), c > 0 ? new ResourceLocation(v.substring(0, c), "textures/" + v.substring(c + 1) + ".png")
+                    : new ResourceLocation(TwixxelMod.MODID, "textures/entity/" + v + ".png"));
+        }
         animLoc = new ResourceLocation(TwixxelMod.MODID, "animations/" + id + ".animation.json");
     }
 }

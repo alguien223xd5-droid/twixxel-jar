@@ -98,7 +98,8 @@ public final class CfgList {
         {"run_puerta2", "Run de la puerta 2", "Run of the door 2"},
         {"dontcry_door", "Don't Cry (puerta doble)", "Don't Cry (double door)"},
         {"run_mano", "Run que mete la mano", "Run that reaches in"},
-        {"sueno2", "Stalker de los Sue\u00f1os 2", "Dream Stalker 2"}
+        {"sueno2", "Stalker de los Sue\u00f1os 2", "Dream Stalker 2"},
+        {"cabra_tejado", "La cabra del tejado (minutos dentro de casa)", "The Roof Goat (minutes inside the house)"}   // Tanda 75
     };
 
     private CfgList() {
