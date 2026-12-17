@@ -221,7 +221,18 @@ public class CommonEvents {
 
     /** Eventos de la Tanda 74 (G6) en marcha o buscando sitio. */
     private static boolean g6Busy() {
-        return RunTocaEvent.active() || RunPuerta2Event.active() || DoubleDoors.busy() || DontCryEvent.active() || RunManoEvent.active() || Sueno2Event.active();
+        return RunTocaEvent.active() || RunPuerta2Event.active() || DoubleDoors.busy() || DontCryEvent.active() || RunManoEvent.active() || Sueno2Event.active()
+                || g7Busy();
+    }
+
+    /** Eventos de la Tanda 75 (G7, la cabra) en marcha (algunos sin titere: textos de la cama, armario esperando...). */
+    private static boolean g7Busy() {
+        return GoatManoEvent.active();
+    }
+
+    /** Hay algun stalker o evento en marcha (xt() del addon, para los eventos que no pasan por el programador). */
+    public static boolean anyBusy() {
+        return !StalkerEntity.ACTIVE.isEmpty() || g5Busy();
     }
 
     public static int[] specialRange(String id) {
