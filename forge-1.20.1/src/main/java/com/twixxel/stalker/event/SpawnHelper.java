@@ -642,6 +642,7 @@ public final class SpawnHelper {
         return id.equals("stalker_arriba") || id.equals("stalker_vida") || id.equals("stalker_door2")
                 || id.equals("stalker_hole") || id.equals("stalker_agujero")
                 || id.equals("stalker_observado") || id.equals("vigilante6") || id.equals("silent_door") || id.equals("silent_door2")
+                || id.equals("stalker_boybath") || id.equals("stalker_boybath_ventana")
                 || com.twixxel.stalker.entity.PeekProfile.ALL.containsKey(id);
     }
 
@@ -665,6 +666,10 @@ public final class SpawnHelper {
                 return SilentDoorEvent.start(player, false, true);
             case "silent_door2":
                 return SilentDoorEvent.start(player, true, true);
+            case "stalker_boybath":              // 7.6.6 Tanda 73 (G5)
+                return BoyBathEvent.start(player, true);
+            case "stalker_boybath_ventana":
+                return BoyBathEvent.startWindow(player, true);
             default:
                 return spawnPeek(player, id);
         }

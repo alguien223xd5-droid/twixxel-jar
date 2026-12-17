@@ -104,7 +104,7 @@ public class CommonEvents {
             nextDoor = nextBipedal = nextEvil = -1;
         }
 
-        if (!StalkerEntity.ACTIVE.isEmpty()) {
+        if (!StalkerEntity.ACTIVE.isEmpty() || g5Busy()) {
             wasBusy = true;
             return;
         }
@@ -183,6 +183,13 @@ public class CommonEvents {
         SPECIAL.put("vigilante6", new int[]{1200, 6000});              // 7.6.6: 1-5 min
         SPECIAL.put("silent_door", new int[]{12000, 24000});           // 7.6.6: 10-20 min
         SPECIAL.put("silent_door2", new int[]{12000, 18000});          // 7.6.6: 10-15 min
+        SPECIAL.put("stalker_boybath", new int[]{14400, 21600});       // 7.6.6 (G5): 12-18 min
+        SPECIAL.put("stalker_boybath_ventana", new int[]{18000, 30000}); // 15-25 min (dentro, ventana 2x2)
+    }
+
+    /** Eventos de la Tanda 73 que pueden estar en marcha sin titere (esperando a que mires la ventana...). */
+    private static boolean g5Busy() {
+        return BoyBathEvent.active();
     }
 
     public static int[] specialRange(String id) {

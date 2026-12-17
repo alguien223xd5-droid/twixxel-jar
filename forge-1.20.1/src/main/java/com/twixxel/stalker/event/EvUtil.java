@@ -102,4 +102,62 @@ final class EvUtil {
     static boolean ok(ServerPlayer p) {
         return p != null && p.isAlive() && !p.isSpectator() && !p.hasDisconnected();
     }
+
+    // ---- Tanda 73 (G5) ----
+
+    /** Bloque con colision y sin liquido (suelo donde pararse). */
+    static boolean solid(ServerLevel l, double x, double y, double z) {
+        BlockPos q = BlockPos.containing(x, y, z);
+        BlockState s = l.getBlockState(q);
+        return !s.isAir() && s.getFluidState().isEmpty() && !s.getCollisionShape(l, q).isEmpty();
+    }
+
+    /** ii() del addon: altura donde pararse en (x,z), probando 0..up hacia arriba y luego -1..-down; null si no hay. */
+    static Integer stand(ServerLevel l, double x, double z, double y, int down, int up) {
+        int by = (int) Math.floor(y);
+        for (int f = 0; f <= up; f++) if (standAt(l, x, by + f, z)) return by + f;
+        for (int f = -1; f >= -down; f--) if (standAt(l, x, by + f, z)) return by + f;
+        return null;
+    }
+
+    /** Ct() del addon: altura donde pararse cerca de y (0, 1, -1, 2, -2 ... -5). */
+    static Integer ground(ServerLevel l, double x, double z, double y) {
+        int by = (int) Math.floor(y);
+        for (int f : new int[]{0, 1, -1, 2, -2, 3, -3, 4, -4, -5}) if (standAt(l, x, by + f, z)) return by + f;
+        return null;
+    }
+
+    static boolean standAt(ServerLevel l, double x, int y, double z) {
+        return solid(l, x, y - 1, z) && free(l, x, y, z) && free(l, x, y + 1, z);
+    }
+
+    /** Linea de vista (bloques visuales) entre dos puntos. */
+    static boolean sight(ServerLevel l, Vec3 a, Vec3 b, net.minecraft.world.entity.Entity ctx) {
+        return Houses.sight(l, a, b, ctx);
+    }
+
+    /** Sonido en una posicion (lo oyen los que estan cerca). id "stalker.*"/"twixxel.*" o un SoundEvent de vanilla. */
+    static void at(ServerLevel l, Vec3 pos, String id, float vol, float pitch) {
+        SoundEvent s = se(id);
+        if (s != null) l.playSound(null, pos.x, pos.y, pos.z, s, SoundSource.HOSTILE, vol, pitch);
+    }
+
+    static void at(ServerLevel l, Vec3 pos, SoundEvent s, float vol, float pitch) {
+        if (s != null) l.playSound(null, pos.x, pos.y, pos.z, s, SoundSource.HOSTILE, vol, pitch);
+    }
+
+    /** Sonido a todos los jugadores de ese nivel a menos de r bloques (horizontal) de pos. */
+    static void near(ServerLevel l, Vec3 pos, double r, String id, float vol, float pitch) {
+        for (ServerPlayer q : l.players()) if (ok(q) && Math.hypot(q.getX() - pos.x, q.getZ() - pos.z) <= r) play(q, id, vol, pitch);
+    }
+
+    /** Humo negro (twixxel:humo_negro_vendado del addon): humo de vanilla en columna. */
+    static void smoke(ServerLevel l, Vec3 pos, int n) {
+        l.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, pos.x, pos.y + n * 0.25, pos.z, n * 6, 0.3, n * 0.25, 0.3, 0.02);
+    }
+
+    /** Rompe bloques (gn() del addon) sin soltar items. */
+    static void breakAll(ServerLevel l, java.util.List<BlockPos> list) {
+        for (BlockPos b : list) if (!l.getBlockState(b).isAir()) l.destroyBlock(b, false);
+    }
 }

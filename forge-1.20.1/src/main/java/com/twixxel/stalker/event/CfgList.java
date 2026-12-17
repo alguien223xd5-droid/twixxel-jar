@@ -86,7 +86,9 @@ public final class CfgList {
         {"observado", "Te sientes observado", "You feel watched"},
         {"vigilante6", "vigilante 6", "watcher 6"},
         {"silent_door", "Silent Door (puerta con ventana 1x2)", "Silent Door (door with a 1x2 window)"},
-        {"silent_door2", "Silent Door 2 (dejame entrar)", "Silent Door 2 (let me in)"}
+        {"silent_door2", "Silent Door 2 (dejame entrar)", "Silent Door 2 (let me in)"},
+        {"boybath", "Boy Bath (el ni\u00f1o de la ba\u00f1era)", "Boy Bath"},
+        {"boybath_ventana", "Boy Bath (ventana 2x2)", "Boy Bath (2x2 window)"}
     };
 
     private CfgList() {
