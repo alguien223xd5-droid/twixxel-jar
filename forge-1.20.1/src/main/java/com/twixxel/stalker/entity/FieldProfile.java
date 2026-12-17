@@ -131,6 +131,7 @@ public final class FieldProfile {
     public int auraShakeAt = -1, auraShakeTicks = 28;
     public float auraShakeAmp = 0.3f;
     public String auraSfx;                 // sonido (tsin_run_sfx) al empezar el aura
+    public boolean goat766 = false;        // cabra 7.6.6: "ven aqui" a 5 bl y persecucion de la mirada (StalkerEntity.goatWait)
 
     private static Step step(int ticks, int ticksEn, String prop, int val, String sound, String soundEn, String text, String textEn) {
         Step t = new Step();
@@ -382,10 +383,13 @@ public final class FieldProfile {
         p.natural = false;         // 20 min despues de que el 1o desaparezca
         ALL.put("stalker_watcher2", p);
 
-        p = new FieldProfile();   // cabra: a 15 bloques te persigue 60 s
+        p = new FieldProfile();   // cabra: 7.6.6 -> a 5 bloques "ven aqui" (habla o truena) y te persigue; mirarla 3 s = persecucion de la mirada
         p.dist = range(28, 16, 2);
         p.waitSound = "stalker.goat";
-        p.triggerDist = 15;
+        p.goat766 = true;
+        p.title = "\u00a74\u00a7lCORRE";
+        p.titleEn = "\u00a74\u00a7lRUN";
+        p.stopSounds = new String[]{"stalker.solocorre_musica", "stalker.goat_ven_aqui", "stalker.goat_ven_aqui_en", "twixxel.tsin_voz_es", "twixxel.tsin_voz_en"};
         p.chaseSound = "stalker.goat_chase";
         p.chaseSoundRepeat = 1200;
         p.chaseTicks = 1200;

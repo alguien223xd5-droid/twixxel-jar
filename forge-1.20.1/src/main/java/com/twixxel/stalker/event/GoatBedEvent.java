@@ -311,7 +311,8 @@ public final class GoatBedEvent {
             st = null;
             g.discard();
             GoatManoEvent.eo(l, pos);
-            SpawnHelper.spawnChaseAtE(p, "stalker_goat", pos, false);
+            StalkerEntity gc = SpawnHelper.spawnChaseAtE(p, "stalker_goat", pos, false);
+            if (gc != null) gc.setGoatTsin(p);                     // Tanda 80: persecucion "tsin" (wc(g, pl, {tsin}))
         }
     }
 

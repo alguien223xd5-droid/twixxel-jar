@@ -684,6 +684,7 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         if (nav == null) nav = new ChaseNav(this);
         double spd = com.twixxel.stalker.Config.CHASE_SPEED.get() / 20.0;
         if (profile != null && profile.speed > 0) spd *= profile.speed / 0.2806;     // 7.6.6: velocidad propia relativa a la base del addon
+        if (gMirada) spd *= 2;                                                        // 7.6.6: la cabra de la mirada corre al doble
         int mov = nav.tickChase(v, spd, profile != null ? profile.yawOffset : 0f);
         double catchD = profile != null ? profile.catchDist : 1.8;
         nav.watchdog(v, Math.hypot(v.getX() - getX(), v.getZ() - getZ()), catchD);
@@ -863,7 +864,7 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         for (String s : profile.stopSounds) stopSoundAll(s);
         ServerPlayer v = victim();
         if (v != null && phase != 0) {
-            if (profile.distBar || profile.textEvery > 0) v.connection.send(new ClientboundSetActionBarTextPacket(Component.empty()));
+            if (profile.distBar || profile.textEvery > 0 || gTsin || gMirada) v.connection.send(new ClientboundSetActionBarTextPacket(Component.literal(" ")));
             if (profile.title != null) com.twixxel.stalker.event.Net.title(v, "", 0);
             if (profile.clearDarkEnd && !com.twixxel.stalker.event.JumpScare.active(v.getUUID())) v.removeEffect(MobEffects.DARKNESS);
         }
@@ -1017,6 +1018,10 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
                     faceTowards(p, pr.yawOffset);
                     return;
                 }
+                if (pr.goat766 && gMode > 0) {                  // 7.6.6: cabra "ven aqui" en marcha (no se va por tiempo)
+                    goatWait(p);
+                    return;
+                }
                 if (pr.waitAmb != null && pr.waitAmbEvery > 0 && phaseTick % pr.waitAmbEvery == 0 && random.nextBoolean()) {
                     SoundEvent wa = soundAny(pr.waitAmb);
                     if (wa != null) p.playNotifySound(wa, SoundSource.HOSTILE, 1f, 0.6f);
@@ -1032,6 +1037,10 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
                     return;
                 }
                 faceTowards(p, pr.yawOffset);
+                if (pr.goat766) {                               // 7.6.6: la cabra a 5 bl "ven aqui", mirarla 3 s = persecucion de la mirada
+                    goatWait(p);
+                    return;
+                }
                 if (pr.waitRepeat > 0 && tickCount % pr.waitRepeat == 1) {
                     playTo(p, pr.waitSound);
                     if (pr.waitText != null) p.connection.send(new ClientboundSetActionBarTextPacket(Component.literal(pr.waitText)));
@@ -1124,6 +1133,212 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         }
     }
 
+    // ------------------------------------------------------------------ CABRA 7.6.6 (Tanda 80)
+    // $7/F7/twxGS_* (P3232, P66634): a 5 bl "ven aqui"; si te quedas cerca habla ("Por favor no corras... Soy amigable")
+    // y luego RUN/CORRE con aura negra y persecucion "tsin"; si te alejas o pasan 8 s truena los huesos y persigue.
+    // twxGM_* (P58217): mirarla 3 s = persecucion de la mirada (solocorre_musica, quieta si la miran, al doble, 708 t).
+    private int gMode = 0, gT = 0, gGaze = 0, gMiss = 0;     // gMode: 0 espera, 1 ven, 2 habla, 3 run (tsin), 4 huesos
+    private double gD0 = 0;
+    private String gTxt = "";
+    private boolean gTsin = false, gMirada = false;
+    private static final int[] GS_T_ES = {2, 22, 31, 49, 58, 75, 140}, GS_T_EN = {3, 10, 15, 22, 31, 39, 51, 140};
+    private static final String[] GS_ES = {"Por favor", "Por favor no", "Por favor no corras", "Soy", "Soy amigable", "Soy amigable.", "\u00bfConf\u00edas?"};
+    private static final String[] GS_EN = {"Please", "Please do", "Please do not", "Please do not run", "I'm", "I'm friendly", "I'm friendly.", "Trust it?"};
+    private static final String GS_BAR = "\u00a7r\u00a7l\u00a7k\u00a70|||\u00a7r";
+    private static final int[] GH_CRACK = {20, 30, 44, 54};
+
+    public boolean isGoatTsin() {
+        return gTsin;
+    }
+
+    /** La cabra persigue en modo "tsin" (barra CORRE/RUN parpadeando, sin titulo). */
+    public void setGoatTsin(ServerPlayer v) {
+        gTsin = true;
+        if (v != null) com.twixxel.stalker.event.Net.title(v, "", 0);
+    }
+
+    public boolean isGoatMirada() {
+        return gMirada;
+    }
+
+    private void bar(ServerPlayer p, String txt) {
+        p.connection.send(new ClientboundSetActionBarTextPacket(Component.literal(txt)));
+    }
+
+    private void goatWait(ServerPlayer p) {
+        boolean es = com.twixxel.stalker.event.Lang.es();
+        double d = distanceTo(p);
+        if (gMode > 0) faceTowards(p, profile.yawOffset);
+        switch (gMode) {
+            case 0: {
+                if (d <= 5) {                                   // $7: "Goat: ven aqui"
+                    gMode = 1;
+                    gT = 0;
+                    victimId = p.getUUID();
+                    stopMusic();
+                    SoundEvent se = soundOf(es ? "stalker.goat_ven_aqui" : "stalker.goat_ven_aqui_en");
+                    for (Player q : level().players()) {
+                        if (!(q instanceof ServerPlayer sp) || Math.hypot(sp.getX() - getX(), sp.getZ() - getZ()) > 32) continue;
+                        sp.sendSystemMessage(Component.literal(es ? "\u00a7cGoat: ven aqu\u00ed" : "\u00a7cGoat: come here"));
+                    }
+                    if (se != null) level().playSound(null, getX(), getY() + 1.6, getZ(), se, SoundSource.HOSTILE, 2f, 1f);
+                    return;
+                }
+                ServerPlayer w = null;                          // twxGM: alguien la mira
+                for (Player q : level().players())
+                    if (q instanceof ServerPlayer sp && sp.isAlive() && !sp.isSpectator() && goatMira(sp)) {
+                        w = sp;
+                        break;
+                    }
+                if (w != null) {
+                    gGaze++;
+                    gMiss = 0;
+                } else if (++gMiss > 10) gGaze = 0;
+                if (w != null && gGaze >= 60) {
+                    victimId = w.getUUID();
+                    stopMusic();
+                    gMirada = true;
+                    startFieldChase(w);
+                    stopSoundAll(profile.chaseSound);
+                    playAll("stalker.solocorre_musica");
+                    com.twixxel.stalker.event.Net.title(w, "", 0);
+                    bar(w, goatT1());
+                }
+                return;
+            }
+            case 1: {                                           // ven: espera a ver que haces
+                gT++;
+                if (gT >= 20 && d <= 4.5) {
+                    gMode = 2;
+                    gT = 0;
+                    gD0 = d;
+                    gTxt = "";
+                    setProp("fase", 16);
+                    stopSoundAll("stalker.goat_ven_aqui");
+                    stopSoundAll("stalker.goat_ven_aqui_en");
+                    SoundEvent se = soundOf(es ? "twixxel.tsin_voz_es" : "twixxel.tsin_voz_en");
+                    if (se != null) p.playNotifySound(se, SoundSource.MASTER, 1.3f, 1f);
+                } else if (gT >= 160 || d >= 9) {
+                    gMode = 4;
+                    gT = 0;
+                    setProp("fase", 15);
+                }
+                return;
+            }
+            case 2: {                                           // habla (fase 16, senas)
+                int[] tt = es ? GS_T_ES : GS_T_EN;
+                String[] tx = es ? GS_ES : GS_EN;
+                boolean nuevo = false;
+                for (int i = 0; i < tt.length; i++)
+                    if (tt[i] == gT) {
+                        gTxt = tx[i];
+                        nuevo = true;
+                    }
+                if (nuevo || (!gTxt.isEmpty() && gT % 40 == 0)) bar(p, "\u00a7c\u00a7l" + gTxt);
+                if (gT == 2 || gT == 49) com.twixxel.stalker.event.Net.shake(p, 0.2f, 10);
+                if ((gT >= 20 && d >= gD0 + 5) || gT >= 340) {
+                    gMode = 3;
+                    gT = 0;
+                    setProp("fase", 15);
+                    stopSoundAll("twixxel.tsin_voz_es");
+                    stopSoundAll("twixxel.tsin_voz_en");
+                    SoundEvent se = soundOf("twixxel.tsin_run_sfx");
+                    if (se != null) p.playNotifySound(se, SoundSource.MASTER, 1.2f, 1f);
+                    com.twixxel.stalker.event.Net.shake(p, 0.3f, 68);
+                    p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 70, 1, false, false));
+                    p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100, 0, false, false));
+                    return;
+                }
+                gT++;
+                return;
+            }
+            case 3: {                                           // RUN/CORRE que crece + aura negra
+                if (gT % 9 == 0 && gT <= 54) {
+                    int k = gT / 9;
+                    String w = es ? "CORRE" + "E".repeat(k) : "RUN" + "N".repeat(k);
+                    bar(p, (gT % 18 != 0 ? "\u00a7l\u00a74" : "\u00a7l\u00a7c") + w);
+                }
+                if (gT % 2 == 0) com.twixxel.stalker.event.Humo.aura(this, 4.5);
+                if (++gT >= 64) {
+                    gMode = 0;
+                    setProp("fase", 0);
+                    gTsin = true;
+                    startFieldChase(p);
+                }
+                return;
+            }
+            default: {                                          // 4: huesos (F7) y persecucion normal
+                gT++;
+                for (int i = 0; i < GH_CRACK.length; i++)
+                    if (gT == GH_CRACK[i]) {
+                        playAt("stalker.run_crack_" + (1 + i % 3), 4f, 0.9f + random.nextFloat() * 0.2f);
+                        com.twixxel.stalker.event.Net.shake(p, 0.15f, 3);
+                    }
+                if (gT >= 84) {
+                    gMode = 0;
+                    setProp("fase", 0);
+                    startFieldChase(p);
+                }
+            }
+        }
+    }
+
+    private static String goatT1() {
+        return com.twixxel.stalker.event.Lang.es() ? "\u00a7cNo tienes un lugar a d\u00f3nde ir..." : "\u00a7cYou have nowhere to go...";
+    }
+
+    /** twxGM_Mira: el jugador mira a la cabra (rayo a su altura, a 64 bl, sin bloques en medio). */
+    public boolean goatMira(ServerPlayer t) {
+        if (t.level() != level()) return false;
+        Vec3 n = t.getEyePosition(), o = t.getLookAngle();
+        double a = getX() - n.x, i = getZ() - n.z, c = Math.hypot(a, i);
+        if (c > 64 || c < 0.2) return false;
+        double s = a / c, l = i / c, f = o.x * s + o.z * l;
+        if (f <= 0.05) return false;
+        Vec3 d = n.add(o.scale(c / f));
+        double y = (d.x - getX()) * -l + (d.z - getZ()) * s, m = d.y - getY();
+        if (Math.abs(y) > 3.2 || m < -0.5 || m > 6.9) {
+            boolean x = false;
+            for (double z : new double[]{5.9, 5.2, 4.4, 3.4, 2.2, 1}) {
+                double k = getX() - n.x, w = getY() + z - n.y, b = getZ() - n.z, A = Math.sqrt(k * k + w * w + b * b);
+                if (A > 1e-4 && (o.x * k + o.y * w + o.z * b) / A > 0.985) {
+                    x = true;
+                    break;
+                }
+            }
+            if (!x) return false;
+        }
+        double len = Math.max(0.1, d.distanceTo(n) - 0.4);
+        return level().clip(new net.minecraft.world.level.ClipContext(n, n.add(o.scale(len)), net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, t)).getType() == net.minecraft.world.phys.HitResult.Type.MISS;
+    }
+
+    /** Persecucion de la mirada: true = este tick ya esta manejado. */
+    private boolean goatMiradaTick(ServerPlayer v) {
+        if (phaseTick >= 708) {
+            finishField();
+            return true;
+        }
+        if (phaseTick % 10 == 0) bar(v, goatT1());
+        if (phaseTick % 4 == 0 && com.twixxel.stalker.event.GoatMirada.tryWindow(this, v)) return true;
+        for (Player q : level().players()) {
+            if (q instanceof ServerPlayer sp && sp.isAlive() && !sp.isSpectator() && goatMira(sp)) {     // quieta mientras la miran
+                getNavigation().stop();
+                setDeltaMovement(0, getDeltaMovement().y, 0);
+                faceTowards(v, profile.yawOffset);
+                lastPos = position();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Persecucion "tsin": barra con CORRE/RUN parpadeando entre barras negras. */
+    private void goatTsinBar(ServerPlayer v) {
+        String w = com.twixxel.stalker.event.Lang.es() ? "CORRE" : "RUN";
+        bar(v, phaseTick % 2 == 1 ? GS_BAR + " \u00a7l\u00a74" + w + " " + GS_BAR : GS_BAR + " \u00a7c" + w + " " + GS_BAR);
+    }
+
     private void startFieldChase(ServerPlayer p) {
         phase = 2;
         phaseTick = 0;
@@ -1132,7 +1347,7 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         if (profile.chaseSound != null) playAll(profile.chaseSound);
         if (profile.runSound != null) playTo(p, profile.runSound);
         if (profile.text != null) p.connection.send(new ClientboundSetActionBarTextPacket(Component.literal(chaseText())));
-        if (profile.title != null) com.twixxel.stalker.event.Net.title(p, chaseTitle(), profile.titleEvery > 0 ? 70 : 30);
+        if (profile.title != null && !gTsin && !gMirada) com.twixxel.stalker.event.Net.title(p, chaseTitle(), profile.titleEvery > 0 ? 70 : 30);
         lastPos = position();
         stuck = 0;
         crawlT = -100000;
@@ -1159,7 +1374,7 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         } else if (pr.textEvery > 0 && pr.text != null && phaseTick % pr.textEvery == 0) {
             v.connection.send(new ClientboundSetActionBarTextPacket(Component.literal(chaseText())));
         }
-        if (pr.title != null && phaseTick % (pr.titleEvery > 0 ? pr.titleEvery : 20) == 0) com.twixxel.stalker.event.Net.title(v, chaseTitle(), pr.titleEvery > 0 ? 70 : 30);
+        if (pr.title != null && !gTsin && !gMirada && phaseTick % (pr.titleEvery > 0 ? pr.titleEvery : 20) == 0) com.twixxel.stalker.event.Net.title(v, chaseTitle(), pr.titleEvery > 0 ? 70 : 30);
         if (pr.randSounds.length > 1) {               // vendado W(): crujidos y ruidos sueltos
             if (randT < 0) randT = 50 + random.nextInt(71);
             if (--randT <= 0) {
@@ -1362,6 +1577,8 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
             redlightChase();
             return;
         }
+        if (gMirada && goatMiradaTick(v)) return;
+        if (gTsin) goatTsinBar(v);
         if (pr.windowScene && mironWindow(v)) return;
         if (phaseTick % 10 == 0 && def.props.containsKey("alto")) updateAlto();
         chaseExtras(v);
