@@ -1,0 +1,233 @@
+{
+ "pistola": {
+  "pre": "",
+  "es": [
+   {
+    "t": "1. La pistola",
+    "img": "pistola",
+    "b": "§lQué es:§r una pistola negra que §caturde a los stalkers§r.\n\n§lCómo se hace:§r en la mesa de crafteo pon §e4 lingotes de hierro§r así:\n\n  §7[H][H][H]\n  [H][  ][  ]§r\n\n(la forma de una pistola).",
+    "img2": "receta_pistola"
+   },
+   {
+    "t": "2. Las balas",
+    "img": "bala",
+    "b": "Las balas también se craftean:\n\n• §e1 pepita de hierro§r = §a1 bala§r\n• §e2 lingotes de hierro§r (uno encima del otro) = §a20 balas§r",
+    "img2": "receta_bala10",
+    "extra": "receta_bala"
+   },
+   {
+    "t": "3. Cargar y recargar",
+    "img": "contador",
+    "b": "¡No tienes que hacer nada! Si tienes balas en el inventario, §ase ponen solas§r en la pistola.\n\n• Caben §e6 balas§r por cargador.\n• Al gastar las 6 recarga sola (con animación).\n• Abajo verás el contador: §fcargador / reserva§r, por ejemplo §f6 / 10§r."
+   },
+   {
+    "t": "4. Disparar",
+    "img": "mano",
+    "b": "Ten la pistola en la mano y §eapunta con la cruz§r del centro.\n\n• Toca / clic derecho para §cdisparar§r.\n• Se ve en tu mano apuntando hacia adelante.\n• Si no tienes balas, no dispara."
+   },
+   {
+    "t": "5. Contra los stalkers",
+    "img": "aturdir",
+    "b": "Cada balazo hace que el stalker §cgrite§r.\n\n§e4 balazos§r = queda §laturdido 5 segundos§r (como con la linterna).\n\n§4¡Cuidado!§r Después de esos 5 segundos te vuelve a seguir. ¡Usa ese tiempo para huir!"
+   },
+   {
+    "t": "6. Otros mobs y consejos",
+    "img": "pistola",
+    "b": "Los animales y monstruos normales reciben §c5 de daño§r por balazo.\n\n§lConsejos:§r\n• Lleva siempre pepitas o lingotes.\n• No gastes balas de lejos: apunta bien.\n• Linterna + pistola = más tiempo para escapar."
+   }
+  ],
+  "en": [
+   {
+    "t": "1. The pistol",
+    "img": "pistola",
+    "b": "§lWhat it is:§r a black pistol that §cstuns stalkers§r.\n\n§lHow to craft:§r put §e4 iron ingots§r in a crafting table like this:\n\n  §7[I][I][I]\n  [I][  ][  ]§r\n\n(the shape of a pistol).",
+    "img2": "receta_pistola"
+   },
+   {
+    "t": "2. Bullets",
+    "img": "bala",
+    "b": "Bullets are crafted too:\n\n• §e1 iron nugget§r = §a1 bullet§r\n• §e2 iron ingots§r (one on top of the other) = §a20 bullets§r",
+    "img2": "receta_bala10",
+    "extra": "receta_bala"
+   },
+   {
+    "t": "3. Loading and reloading",
+    "img": "contador",
+    "b": "You don't have to do anything! If you have bullets in your inventory, they §ago in by themselves§r.\n\n• §e6 bullets§r per magazine.\n• After 6 shots it reloads by itself (with animation).\n• At the bottom you see: §fmagazine / reserve§r, e.g. §f6 / 10§r."
+   },
+   {
+    "t": "4. Shooting",
+    "img": "mano",
+    "b": "Hold the pistol and §eaim with the crosshair§r.\n\n• Tap / right click to §cshoot§r.\n• It shows in your hand pointing forward.\n• No bullets, no shot."
+   },
+   {
+    "t": "5. Against stalkers",
+    "img": "aturdir",
+    "b": "Every shot makes the stalker §cscream§r.\n\n§e4 shots§r = §lstunned for 5 seconds§r (like the flashlight).\n\n§4Careful!§r After those 5 seconds it chases you again. Use that time to run!"
+   },
+   {
+    "t": "6. Other mobs and tips",
+    "img": "pistola",
+    "b": "Normal animals and monsters take §c5 damage§r per shot.\n\n§lTips:§r\n• Always carry nuggets or ingots.\n• Don't waste bullets far away: aim well.\n• Flashlight + pistol = more time to escape."
+   }
+  ],
+  "titulo": {
+   "es": "§l§4Manual de la pistola",
+   "en": "§l§4Pistol manual"
+  }
+ },
+ "mp5": {
+  "pre": "",
+  "es": [
+   {
+    "t": "1. La MP5",
+    "img": "mp5",
+    "b": "§lQué es:§r una metralleta negra que §caturde a los stalkers§r más rápido que la pistola.\n\n§lCómo se hace:§r en la mesa de crafteo pon §b2 diamantes§r, §c1 redstone§r y §f1 lingote de hierro§r así:\n\n  §7[§cR§7][§bD§7][§bD§7]\n  [§fH§7][  ][  ]§r\n\n(la forma de una pistola).",
+    "img2": "receta_mp5"
+   },
+   {
+    "t": "2. Las balas",
+    "img": "bala",
+    "b": "Usa §elas mismas balas§r que la pistola:\n\n• §e1 pepita de hierro§r = §a1 bala§r\n• §e2 lingotes de hierro§r (uno encima del otro) = §a20 balas§r",
+    "img2": "receta_bala10",
+    "extra": "receta_bala"
+   },
+   {
+    "t": "3. Cargar y recargar",
+    "img": "contador",
+    "b": "Si tienes balas en el inventario, §ase ponen solas§r.\n\n• Cada recarga mete §e20 balas§r.\n• Después de 20 tiros recarga sola (con animación).\n• Las demás balas se quedan en tu inventario.\n• Abajo verás el contador: §fcargador / reserva§r."
+   },
+   {
+    "t": "4. Disparar",
+    "img": "mano_mp5",
+    "b": "Ten la MP5 en la mano y §eapunta con la cruz§r del centro.\n\n• Cada toque dispara una §cráfaga de 4 balas§r.\n• Mantén apretado para seguir disparando.\n• Si no tienes balas, no dispara."
+   },
+   {
+    "t": "5. Contra los stalkers",
+    "img": "aturdir_mp5",
+    "b": "Cada balazo hace que el stalker §cgrite§r.\n\n§e2 balazos§r = queda §laturdido 5 segundos§r.\n\n§4¡Cuidado!§r Después de esos 5 segundos te vuelve a seguir. ¡Usa ese tiempo para huir!"
+   },
+   {
+    "t": "6. Otros mobs y consejos",
+    "img": "mp5",
+    "b": "Los animales y monstruos normales reciben §c10 de daño§r por balazo.\n\n§lConsejos:§r\n• La ráfaga gasta muchas balas: lleva lingotes.\n• Dispara ráfagas cortas.\n• Linterna + MP5 = más tiempo para escapar."
+   }
+  ],
+  "en": [
+   {
+    "t": "1. The MP5",
+    "img": "mp5",
+    "b": "§lWhat it is:§r a black submachine gun that §cstuns stalkers§r faster than the pistol.\n\n§lHow to craft:§r put §b2 diamonds§r, §c1 redstone§r and §f1 iron ingot§r like this:\n\n  §7[§cR§7][§bD§7][§bD§7]\n  [§fI§7][  ][  ]§r\n\n(the shape of a pistol).",
+    "img2": "receta_mp5"
+   },
+   {
+    "t": "2. Bullets",
+    "img": "bala",
+    "b": "It uses §ethe same bullets§r as the pistol:\n\n• §e1 iron nugget§r = §a1 bullet§r\n• §e2 iron ingots§r (one on top of the other) = §a20 bullets§r",
+    "img2": "receta_bala10",
+    "extra": "receta_bala"
+   },
+   {
+    "t": "3. Loading and reloading",
+    "img": "contador",
+    "b": "If you have bullets in your inventory, they §ago in by themselves§r.\n\n• Each reload loads §e20 bullets§r.\n• After 20 shots it reloads by itself.\n• The rest stay in your inventory.\n• At the bottom you see: §fmagazine / reserve§r."
+   },
+   {
+    "t": "4. Shooting",
+    "img": "mano_mp5",
+    "b": "Hold the MP5 and §eaim with the crosshair§r.\n\n• Each tap fires a §cburst of 4 bullets§r.\n• Hold to keep shooting.\n• No bullets, no shot."
+   },
+   {
+    "t": "5. Against stalkers",
+    "img": "aturdir_mp5",
+    "b": "Every shot makes the stalker §cscream§r.\n\n§e2 shots§r = §lstunned for 5 seconds§r.\n\n§4Careful!§r After those 5 seconds it chases you again. Use that time to run!"
+   },
+   {
+    "t": "6. Other mobs and tips",
+    "img": "mp5",
+    "b": "Normal animals and monsters take §c10 damage§r per shot.\n\n§lTips:§r\n• Bursts use lots of bullets: carry ingots.\n• Shoot short bursts.\n• Flashlight + MP5 = more time to escape."
+   }
+  ],
+  "titulo": {
+   "es": "§l§4Manual de la MP5",
+   "en": "§l§4MP5 manual"
+  }
+ },
+ "escopeta": {
+  "pre": "esc_",
+  "es": [
+   {
+    "t": "1. La escopeta",
+    "img": "escopeta",
+    "img2": "receta_escopeta",
+    "b": "§lQué es:§r una escopeta con modelo 3D que §caturde a los stalkers§r.\n\n§lCómo se hace:§r en la mesa de crafteo pon:\n\n  §7[Obsidiana][Obsidiana]\n  [Palo][Redstone]§r\n\n§e2 obsidianas, 1 palo y 1 redstone§r."
+   },
+   {
+    "t": "2. Las balas",
+    "img": "bala",
+    "img2": "receta_bala10",
+    "extra": "receta_bala",
+    "b": "Las balas de escopeta son rojas y se craftean:\n\n• §e1 pepita de oro§r = §a1 bala§r\n• §e2 lingotes de oro§r (uno encima del otro) = §a20 balas§r"
+   },
+   {
+    "t": "3. Cargar y recargar",
+    "img": "contador",
+    "b": "¡No tienes que hacer nada! Si tienes balas en el inventario §ase cargan solas§r.\n\n• Caben §e20 balas§r.\n• Al gastarlas recarga sola (con animación).\n• Abajo ves el contador: §ccargador / reserva§r."
+   },
+   {
+    "t": "4. Disparar",
+    "img": "disparar",
+    "b": "Ten la escopeta en la mano y §eapunta con la cruz§r del centro.\n\n• Toca / clic derecho para §cdisparar§r.\n• Dispara una vez por segundo.\n• Los mobs normales reciben §c20 de daño§r de 1 a 5 bloques y §c7§r desde 6 bloques o más."
+   },
+   {
+    "t": "5. Contra los stalkers",
+    "img": "aturdir",
+    "b": "• De §e1 a 5 bloques§r: §l1 balazo§r los aturde.\n• De §e6 a 10 bloques§r: hacen falta §l3 balazos§r.\n\nQuedan §laturdidos 5 segundos§r y sangran 2 segundos.\n\n§4¡Cuidado!§r Después te vuelven a seguir. ¡Huye!"
+   },
+   {
+    "t": "6. Sangre y marcas",
+    "img": "balazo",
+    "b": "Cada balazo les saca §4mucha sangre§r, deja §7una marca de balazo§r en su cuerpo y §4sangre en el suelo§r.\n\nLas marcas y la sangre se borran solas a los §e30 segundos§r."
+   }
+  ],
+  "en": [
+   {
+    "t": "1. The shotgun",
+    "img": "escopeta",
+    "img2": "receta_escopeta",
+    "b": "§lWhat it is:§r a 3D shotgun that §cstuns stalkers§r.\n\n§lHow to craft:§r in a crafting table put:\n\n  §7[Obsidian][Obsidian]\n  [Stick][Redstone]§r\n\n§e2 obsidian, 1 stick and 1 redstone§r."
+   },
+   {
+    "t": "2. Shells",
+    "img": "bala",
+    "img2": "receta_bala10",
+    "extra": "receta_bala",
+    "b": "Shotgun shells are red and are crafted:\n\n• §e1 gold nugget§r = §a1 shell§r\n• §e2 gold ingots§r (one on top of the other) = §a20 shells§r"
+   },
+   {
+    "t": "3. Loading and reloading",
+    "img": "contador",
+    "b": "You don't have to do anything! If you have shells in your inventory they §aload by themselves§r.\n\n• It holds §e20 shells§r.\n• When empty it reloads by itself (with animation).\n• At the bottom you see: §cmagazine / reserve§r."
+   },
+   {
+    "t": "4. Shooting",
+    "img": "disparar",
+    "b": "Hold the shotgun and §eaim with the crosshair§r.\n\n• Tap / right click to §cshoot§r.\n• It fires once per second.\n• Normal mobs take §c20 damage§r from 1 to 5 blocks and §c7§r from 6 blocks or more."
+   },
+   {
+    "t": "5. Against stalkers",
+    "img": "aturdir",
+    "b": "• From §e1 to 5 blocks§r: §l1 shot§r stuns them.\n• From §e6 to 10 blocks§r: you need §l3 shots§r.\n\nThey stay §lstunned for 5 seconds§r and bleed for 2 seconds.\n\n§4Careful!§r Then they chase you again. Run!"
+   },
+   {
+    "t": "6. Blood and bullet holes",
+    "img": "balazo",
+    "b": "Every shot makes them §4bleed a lot§r, leaves §7a bullet hole§r on their body and §4blood on the ground§r.\n\nThe holes and the blood disappear by themselves after §e30 seconds§r."
+   }
+  ],
+  "titulo": {
+   "es": "§l§4Manual de la escopeta",
+   "en": "§l§4Shotgun manual"
+  }
+ }
+}

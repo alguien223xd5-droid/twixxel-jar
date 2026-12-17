@@ -403,8 +403,15 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
     private int lastMoveTick = -999;
 
     public void stun(int ticks) {
-        stunUntil = tickCount + ticks;
+        boolean was = isStunned();
+        freezeFor(ticks);
         setProp("aturdido", 1);
+        if (!was && !level().isClientSide) com.twixxel.stalker.event.GunHandler.onStun(this);   // Tanda 79: sangra y cae al 3.er aturdimiento
+    }
+
+    /** Lo deja quieto n ticks sin la animacion de aturdido (la caida de las armas). */
+    public void freezeFor(int ticks) {
+        stunUntil = tickCount + ticks;
         getNavigation().stop();
         setDeltaMovement(0, getDeltaMovement().y, 0);
     }

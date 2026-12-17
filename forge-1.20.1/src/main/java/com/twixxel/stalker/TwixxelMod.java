@@ -90,6 +90,15 @@ public class TwixxelMod {
         PILA = ITEMS.register("pila", com.twixxel.stalker.item.PilaItem::new);
         ITEMS.register("celular", com.twixxel.stalker.item.CelularItem::new);
         ITEMS.register("verity_peluche", com.twixxel.stalker.item.VerityItem::new);
+        // Tanda 79 (G11): armas de la 7.6.6
+        ITEMS.register("pistola", () -> new com.twixxel.stalker.item.GunItem(com.twixxel.stalker.item.GunItem.PISTOLA));
+        ITEMS.register("mp5", () -> new com.twixxel.stalker.item.GunItem(com.twixxel.stalker.item.GunItem.MP5));
+        ITEMS.register("escopeta", () -> new com.twixxel.stalker.item.GunItem(com.twixxel.stalker.item.GunItem.ESCOPETA));
+        ITEMS.register("bala", () -> new Item(new Item.Properties()));
+        ITEMS.register("bala_escopeta", () -> new Item(new Item.Properties()));
+        ITEMS.register("manual_pistola", () -> new com.twixxel.stalker.item.ManualItem("pistola"));
+        ITEMS.register("manual_mp5", () -> new com.twixxel.stalker.item.ManualItem("mp5"));
+        ITEMS.register("manual_escopeta", () -> new com.twixxel.stalker.item.ManualItem("escopeta"));
         for (String w : WOODS) {
             RegistryObject<net.minecraft.world.level.block.Block> blk = BLOCKS.register("armario_" + w, com.twixxel.stalker.block.ArmarioBlock::new);
             ITEMS.register("armario_" + w, () -> new net.minecraft.world.item.BlockItem(blk.get(), new Item.Properties()));
@@ -174,6 +183,7 @@ public class TwixxelMod {
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.RoofGoatEvent());
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.GoreFight.Events());   // Tanda 76 (G8)
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.PagaOMuere.Events());  // Tanda 78 (G10)
+        MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.GunHandler());          // Tanda 79 (G11)
     }
 
     private static void loadDefs() {

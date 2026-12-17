@@ -193,6 +193,23 @@ public final class JumpScare {
         return "run";
     }
 
+    /** bN() del addon (7.6.6): grito de su jumpscare = el primer "snd" de la escena que no sea crujido/golpe/latido/respiracion/caida. */
+    public static String screamOf(String defId) {
+        try {
+            JsonObject sc = scenes().getAsJsonObject(modelOf(defId));
+            if (sc == null || !sc.has("ev")) return null;
+            for (var el : sc.getAsJsonArray("ev")) {
+                JsonArray e = el.getAsJsonArray();
+                if (e.size() > 2 && "snd".equals(e.get(1).getAsString())) {
+                    String id = e.get(2).getAsString();
+                    if (!id.matches(".*(crack|golpe|latido|respira|caida).*")) return id;
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return null;
+    }
+
     /** Camara suave (modo calma): promedio de la camara en +-6 ticks. */
     private static double[] smooth(JsonArray cam, double t) {
         double[] out = new double[5];
