@@ -327,6 +327,91 @@ public final class Net {
         }
     }
 
+    /** Tanda 78: servidor -> cliente: popups de paga o muere (mismo codigo que el titulo del addon: twxp~R05a~P03 / twxq~S05n~Y03y; "" = quitar). */
+    public static final class Popup {
+        final String tok;
+
+        Popup(String tok) {
+            this.tok = tok;
+        }
+
+        static void enc(Popup m, FriendlyByteBuf b) {
+            b.writeUtf(m.tok);
+        }
+
+        static Popup dec(FriendlyByteBuf b) {
+            return new Popup(b.readUtf());
+        }
+
+        static void handle(Popup m, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                    () -> () -> com.twixxel.stalker.client.PopupClient.set(m.tok)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Tanda 78: servidor -> cliente: un popup se cerro (destello twx_glitch en su sitio). */
+    public static final class PopupGlitch {
+        final boolean v2;
+        final int s;
+        final char k;
+
+        PopupGlitch(boolean v2, int s, char k) {
+            this.v2 = v2;
+            this.s = s;
+            this.k = k;
+        }
+
+        static void enc(PopupGlitch m, FriendlyByteBuf b) {
+            b.writeBoolean(m.v2);
+            b.writeVarInt(m.s);
+            b.writeChar(m.k);
+        }
+
+        static PopupGlitch dec(FriendlyByteBuf b) {
+            return new PopupGlitch(b.readBoolean(), b.readVarInt(), b.readChar());
+        }
+
+        static void handle(PopupGlitch m, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                    () -> () -> com.twixxel.stalker.client.PopupClient.glitch(m.v2, m.s, m.k)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Tanda 78: cliente -> servidor: clic en un popup (pay = el de pagar; si no, el sitio del rojo). */
+    public static final class PopupHit {
+        final boolean pay;
+        final int s;
+
+        public PopupHit(boolean pay, int s) {
+            this.pay = pay;
+            this.s = s;
+        }
+
+        static void enc(PopupHit m, FriendlyByteBuf b) {
+            b.writeBoolean(m.pay);
+            b.writeVarInt(m.s);
+        }
+
+        static PopupHit dec(FriendlyByteBuf b) {
+            return new PopupHit(b.readBoolean(), b.readVarInt());
+        }
+
+        static void handle(PopupHit m, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> PagaOMuere.hit(ctx.get().getSender(), m.pay, m.s));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    public static void popup(ServerPlayer p, String tok) {
+        CH.send(PacketDistributor.PLAYER.with(() -> p), new Popup(tok));
+    }
+
+    public static void popupGlitch(ServerPlayer p, boolean v2, int s, char k) {
+        CH.send(PacketDistributor.PLAYER.with(() -> p), new PopupGlitch(v2, s, k));
+    }
+
     public static void view(ServerPlayer p, float fov, int cam) {
         CH.send(PacketDistributor.PLAYER.with(() -> p), new View(fov, cam));
     }
@@ -363,6 +448,12 @@ public final class Net {
                 java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CH.registerMessage(9, View.class, View::enc, View::dec, View::handle,
                 java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CH.registerMessage(10, Popup.class, Popup::enc, Popup::dec, Popup::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CH.registerMessage(11, PopupGlitch.class, PopupGlitch::enc, PopupGlitch::dec, PopupGlitch::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CH.registerMessage(12, PopupHit.class, PopupHit::enc, PopupHit::dec, PopupHit::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CH.registerMessage(0, OpenChoice.class, OpenChoice::enc, OpenChoice::dec, OpenChoice::handle,
                 java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }

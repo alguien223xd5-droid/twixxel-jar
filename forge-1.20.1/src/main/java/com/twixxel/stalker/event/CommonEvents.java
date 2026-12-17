@@ -206,6 +206,8 @@ public class CommonEvents {
         SPECIAL.put("stalker_sueno2", new int[]{36000, 36020});        // 30 min
         SPECIAL.put("pelea_desc", new int[]{108000, 108020});          // 7.6.6 (G8): 90 min (rotacion fija del addon)
         SPECIAL.put("pelea_gritante", new int[]{108000, 108020});      // 7.6.6 (G9): 90 min (huevo de la rotacion)
+        SPECIAL.put("paga_o_muere", new int[]{144000, 144000});        // 7.6.6 (G10): 120 min fijos
+        SPECIAL.put("paga_o_muere2", new int[]{216000, 216000});       // 180 min fijos
     }
 
     private static final Map<String, Integer> RETRY = new java.util.concurrent.ConcurrentHashMap<>();
@@ -240,7 +242,7 @@ public class CommonEvents {
 
     /** Peleas de la Tanda 77 (G9): RUN/HELLO contra la gritante, ansiedad, Creador/Vendado y Locust/Boiled van en GoreFight; la gritante y la alianza en PeleaEvent. */
     private static boolean g9Busy() {
-        return PeleaEvent.active();
+        return PeleaEvent.active() || PagaOMuere.active();         // + Tanda 78 (G10): paga o muere
     }
 
     /** Hay algun stalker o evento en marcha (xt() del addon, para los eventos que no pasan por el programador). */

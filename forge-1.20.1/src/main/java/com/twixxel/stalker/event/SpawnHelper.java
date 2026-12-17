@@ -644,7 +644,7 @@ public final class SpawnHelper {
                 || id.equals("stalker_observado") || id.equals("vigilante6") || id.equals("silent_door") || id.equals("silent_door2")
                 || id.equals("stalker_boybath") || id.equals("stalker_boybath_ventana") || id.equals("run_poste_asoma") || id.equals("stalker_alcantarilla2") || id.equals("stalker_run_escondidas") || id.equals("stalker_hole_goat") || id.equals("stalker_ice")
                 || id.equals("stalker_run_toca") || id.equals("stalker_run_puerta2") || id.equals("dontcry") || id.equals("stalker_run_mano") || id.equals("stalker_sueno2")
-                || id.equals("pelea_desc") || id.equals("pelea_gritante")
+                || id.equals("pelea_desc") || id.equals("pelea_gritante") || id.equals("paga_o_muere") || id.equals("paga_o_muere2")
                 || com.twixxel.stalker.entity.PeekProfile.ALL.containsKey(id);
     }
 
@@ -696,6 +696,10 @@ public final class SpawnHelper {
                 return PeleaDesc.natural(player);
             case "pelea_gritante":               // 7.6.6 Tanda 77 (G9)
                 return PeleaEvent.naturalGritante(player);
+            case "paga_o_muere":                 // 7.6.6 Tanda 78 (G10)
+                return PagaOMuere.start(player, false, true);
+            case "paga_o_muere2":
+                return PagaOMuere.start(player, true, true);
             default:
                 return spawnPeek(player, id);
         }

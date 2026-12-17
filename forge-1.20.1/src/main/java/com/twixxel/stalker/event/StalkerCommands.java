@@ -41,7 +41,8 @@ public class StalkerCommands {
             "stalker_boybath", "stalker_boybath_ventana", "run_poste_asoma", "stalker_alcantarilla2", "stalker_run_escondidas", "stalker_hole_goat", "stalker_ice",
             "stalker_run_toca", "stalker_run_puerta2", "dontcry", "stalker_run_mano", "stalker_sueno2",
             "goat_mano", "goat_bed", "cabra_closet_huevo", "cabra_tejado_huevo", "pelea_desc", "pelea_sufrimiento",
-            "pelea_rg", "pelea_hello", "pelea_ansiedad", "pelea_gritante", "pelea_alianza", "pcv_creador", "locust_boiled");
+            "pelea_rg", "pelea_hello", "pelea_ansiedad", "pelea_gritante", "pelea_alianza", "pcv_creador", "locust_boiled",
+            "paga_o_muere", "paga_o_muere2", "sueno_6");
 
     @SubscribeEvent
     public void register(RegisterCommandsEvent event) {
@@ -155,6 +156,9 @@ public class StalkerCommands {
                 : type.equals("sueno_2") ? SuenoEvent.startFor(player, 2)
                 : type.equals("sueno_3") ? SuenoEvent.startFor(player, 3)
                 : type.equals("sueno_4") ? SuenoEvent.startFor(player, 4)
+                : type.equals("sueno_6") || type.equals("tele6") ? SuenoEvent.startFor(player, 6)      // Tanda 78 (G10)
+                : type.equals("paga_o_muere") ? PagaOMuere.start(player, false, false)
+                : type.equals("paga_o_muere2") ? PagaOMuere.start(player, true, false)
                 : type.equals("stalker_run_salafuera") ? SalAfueraEvent.startFor(player)
                 : type.equals("stalker_maebi") ? MaebiEvent.startFor(player)
                 : type.equals("stalker_goat_puerta") ? GoatPuertaEvent.startFor(player)
