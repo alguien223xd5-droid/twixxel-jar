@@ -407,7 +407,7 @@
  "stalker.wb_shatter": {
   "sounds": [
    {
-    "name": "twixxel:stalker/wb_shatter",
+    "name": "twixxel:stalker/vidrio_roto",
     "volume": 1.0
    }
   ]
@@ -464,29 +464,12 @@
    }
   ]
  },
- "stalker.observer_chase": {
-  "sounds": [
-   {
-    "name": "twixxel:stalker/observer_chase",
-    "volume": 1.0,
-    "stream": true
-   }
-  ]
- },
  "stalker.hole_music": {
   "sounds": [
    {
     "name": "twixxel:stalker/hole_music",
     "volume": 1.0,
     "stream": true
-   }
-  ]
- },
- "stalker.wb_break_seq": {
-  "sounds": [
-   {
-    "name": "twixxel:stalker/wb_break_seq",
-    "volume": 1.0
    }
   ]
  },
@@ -570,7 +553,7 @@
  "stalker.vida_chase": {
   "sounds": [
    {
-    "name": "twixxel:stalker/screamer_chase2",
+    "name": "twixxel:stalker/vida_chase_nueva",
     "volume": 1.0,
     "stream": true
    }
@@ -859,14 +842,6 @@
    }
   ]
  },
- "stalker.js_observer": {
-  "sounds": [
-   {
-    "name": "twixxel:stalker/js/observer",
-    "volume": 1.0
-   }
-  ]
- },
  "stalker.js_quad_red": {
   "sounds": [
    {
@@ -968,8 +943,9 @@
  "stalker.bed_saliendo": {
   "sounds": [
    {
-    "name": "twixxel:stalker/bed_saliendo",
-    "volume": 1.0
+    "name": "twixxel:stalker/bed_saliendo_es",
+    "volume": 1.0,
+    "stream": true
    }
   ]
  },
@@ -2035,6 +2011,831 @@
   "sounds": [
    {
     "name": "twixxel:mascota6/toque",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.locust_theme": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/locust_theme",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.sec_voz": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/sec_voz",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.sec_voz_es": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/sec_voz_es",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.sec_nodebiste": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/sec_nodebiste",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.sec_nodebiste_es": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/sec_nodebiste_es",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.sec_cuenta": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/sec_cuenta",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.sec_cuenta_es": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/sec_cuenta_es",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.boybath_aparece": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/boybath_aparece",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.boybath_chase": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/boybath_chase",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.smiler_look": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/smiler_look",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.gritante_grito": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/gritante_grito",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.boybath_grito": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/boybath_grito",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.esc_voz": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/esc_voz",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.esc_voz_es": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/esc_voz_es",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.ice_sale": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/ice_sale",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.vendado_huesos": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/vendado_huesos",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.vendado_chase": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/vendado_chase",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.doctor_espera": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/doctor_espera",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.sueno6_video": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/sueno6_video",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.run_nomires": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/run_nomires",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.creador_chase": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/creador_chase",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.boiled_aparece": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/boiled_aparece",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.boiled_chase": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/boiled_chase",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.locust_chase": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/locust_chase",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.run_acercate": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/run_acercate",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.run_tedije_acercaras": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/run_tedije_acercaras",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.run_ven_humano": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/run_ven_humano",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.run_no_debiste_acercarte": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/run_no_debiste_acercarte",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.run_no_debiste_acercarte_en": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/run_no_debiste_acercarte_en",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.run_tedije_acercaras_en": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/run_tedije_acercaras_en",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.run_acercate_en": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/run_acercate_en",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.run_ven_humano_en": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/run_ven_humano_en",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.goat_ven_aqui": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/goat_ven_aqui",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.goat_ven_aqui_en": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/goat_ven_aqui_en",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.run_toca_puerta": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/run_toca_puerta",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.run_te_estoy_viendo": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/run_te_estoy_viendo",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.run_te_estoy_viendo_en": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/run_te_estoy_viendo_en",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.run_hueso_agacha": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/run_hueso_agacha",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.sangre_aparece": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/sangre_aparece",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.sangre_chase": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/sangre_chase",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.sangre_voz": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/sangre_voz",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.sangre_voz_en": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/sangre_voz_en",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.amarilla_aparece": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/amarilla_aparece",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.amarilla_chase": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/amarilla_chase",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.screamer_despierta": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/screamer_despierta",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.atras_musica": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/atras_musica",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.atras_pasos": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/atras_pasos",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.paga_virus": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/paga_virus",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.paga_glitch": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/paga_glitch",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.vidrio_roto": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/vidrio_roto",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.hello_baile": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/hello_baile",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.gritante2_chase": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/gritante2_chase",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.estrella_musica": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/estrella_musica",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.estrella_voz_es": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/estrella_voz_es",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.estrella_voz_en": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/estrella_voz_en",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.hello_hueso": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/hello_hueso",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.run_poste_grito": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/run_poste_grito",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.closet_voz_es": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/closet_voz_es",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.closet_voz_en": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/closet_voz_en",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.closet_puerta": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/closet_puerta",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.closet_grace": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/closet_grace",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.spotted_hueso": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/spotted_hueso",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.silent_door": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/silent_door",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.tejado_voz_es": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/tejado_voz_es",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.tejado_voz_en": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/tejado_voz_en",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.amb_tsin_look": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/ambiente/tsin_look",
+    "volume": 0.8,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.paga_virus2": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/paga_virus2",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "twixxel.alc2_music": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/alcantarilla2_musica",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "twixxel.v6_music": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/alcantarilla2_musica",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "twixxel.sd2_voz_es": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/sd2_voz_es",
+    "volume": 1.0
+   }
+  ]
+ },
+ "twixxel.sd2_voz_en": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/sd2_voz_en",
+    "volume": 1.0
+   }
+  ]
+ },
+ "twixxel.evil_cuenta": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/evil_cuenta",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "twixxel.evil_jeopardy": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/evil_jeopardy",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "twixxel.tsin_voz_es": {
+  "sounds": [
+   {
+    "name": "twixxel:shadow_tsin/voz_es",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "twixxel.tsin_voz_en": {
+  "sounds": [
+   {
+    "name": "twixxel:shadow_tsin/voz_en",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "twixxel.tsin_run_sfx": {
+  "sounds": [
+   {
+    "name": "twixxel:shadow_tsin/run_sfx",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.goatcama_voz_es": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/goatcama_voz_es",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.goatcama_voz_en": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/goatcama_voz_en",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.goat_aparece": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/goat_aparece",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "twixxel.goatm_42": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/goatm/m42",
+    "volume": 1.0
+   }
+  ]
+ },
+ "twixxel.goatm_43": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/goatm/m43",
+    "volume": 1.0
+   }
+  ]
+ },
+ "twixxel.goatm_44": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/goatm/m44",
+    "volume": 1.0
+   }
+  ]
+ },
+ "twixxel.goatm_45": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/goatm/m45",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.dontcry_knock": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/dontcry/knock",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.dontcry_door_open": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/dontcry/door_open",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.dontcry_saw": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/dontcry/dontcrysaw",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.dontcry_run": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/dontcry/dontcry_run",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.dontcry_grace": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/dontcry/grace",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.dontcry_run_pos": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/dontcry/dontcry_run",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.spotted_nomiedo_es": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/spotted_nomiedo_es",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.spotted_nomiedo_en": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/spotted_nomiedo_en",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.spotted_alejas_es": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/spotted_alejas_es",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.spotted_alejas_en": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/spotted_alejas_en",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.vida_perdona_es": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/vida_perdona_es",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.vida_perdona_en": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/vida_perdona_en",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.observer_chase": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/observer_chase",
+    "volume": 1.0,
+    "stream": true
+   }
+  ]
+ },
+ "stalker.wb_break_seq": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/wb_break_seq",
+    "volume": 1.0
+   }
+  ]
+ },
+ "stalker.js_observer": {
+  "sounds": [
+   {
+    "name": "twixxel:stalker/js/observer",
     "volume": 1.0
    }
   ]

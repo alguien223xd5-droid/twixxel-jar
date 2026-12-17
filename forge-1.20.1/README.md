@@ -318,3 +318,8 @@ Entidades: 114 definiciones (45 nuevas, `stalker_observer` se conserva aunque 5.
 ## Tanda 67
 - Mascotas que "cambiaban" al agarrarlas: la correspondencia mascota -> item -> mascota esta bien (mascota2 -> pet2 -> mascota2, etc.). Lo probable: el menu de la mascota son botones en el chat y los viejos seguian funcionando, asi que un "[Agarrar]" de un menu anterior agarraba a OTRA mascota (por ejemplo Mascot 1). Ahora solo sirve el ultimo menu que abriste (un boton viejo avisa "Ese menu ya no sirve") y el boton dice el nombre: "[Agarrar a PET 2]".
 - Aproximacion: no se pudo probar en el juego; si sigue pasando usando el ultimo menu, avisa con los pasos exactos.
+
+## Tanda 68 — addon nuevo: Sunny's Inspiration 7.6.6
+- Recursos de la 7.6.6 convertidos con `tools/convert_addon.py` (arreglado para los `render_controllers` con condicion de addons nuevos): 208 entidades (96 nuevas), 182 modelos, 334 sonidos, animaciones y texturas actualizadas. Las 96 nuevas ya existen en el mod (con su huevo) pero todavia SIN su comportamiento: se portan en las siguientes tandas.
+- Se conservan `mascota7` y `stalker_observer` (no estan en la 7.6.6 pero el mod las usa), los 12 modelos que usa el codigo (jumpscares, cama, observer...) y los textos/sonidos que se habian agregado a mano (armarios, peluche de la Verity, etc.).
+- Avisos: falta `twx_pm2_red.png` (paga_o_muere2) y `tejado_grieta` usa las grietas de bloque de vanilla (destroy_stage_0..9); se resuelven al portar esos eventos.

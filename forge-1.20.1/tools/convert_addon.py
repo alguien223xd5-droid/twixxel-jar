@@ -228,7 +228,10 @@ def convert_entities(geo_names, anim_idx, ctl_idx, rc_idx):
         texs = {k: (v.split("textures/entity/", 1)[1] if "textures/entity/" in v else v.split("/")[-1]).lower()
                 for k, v in cl.get("textures", {}).items()}
 
-        rc = rc_idx.get((cl.get("render_controllers") or [""])[0], {})
+        rc0 = (cl.get("render_controllers") or [""])[0]
+        if isinstance(rc0, dict):          # addons nuevos: {"controller.render.x": "condicion"}
+            rc0 = next(iter(rc0), "")
+        rc = rc_idx.get(rc0, {})
         arrays = {}
         for kind in rc.get("arrays", {}).values():
             arrays.update(kind)

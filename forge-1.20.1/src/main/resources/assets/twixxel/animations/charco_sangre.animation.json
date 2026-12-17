@@ -1,0 +1,1 @@
+{"format_version": "1.8.0", "animations": {"animation.twx_charco.tam": {"loop": true, "bones": {"plano": {"scale": "0.6 + query.twx_tam * 0.1"}}}}}

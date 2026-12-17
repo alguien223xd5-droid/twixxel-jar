@@ -1,0 +1,1 @@
+{"format_version": "1.8.0", "animations": {"animation.twx_dontcry.aturdido": {"loop": true, "bones": {"body": {"rotation": [0, 0, "math.sin(query.life_time * 1400) * 8"]}}}}}
