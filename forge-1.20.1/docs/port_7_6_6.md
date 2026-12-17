@@ -163,7 +163,7 @@ Usan los mismos ayudantes (`Sr` = posición en el eje de la pelea, `Te` = sonido
 - **Parecido:** nada directo. En Java conviene una **pantalla o overlay del cliente** (como `CelularClient`/`HudClient`) con botones, en vez de entidades delante de la cámara. Falta `twx_pm2_red.png`.
 - `tele6` (`qe===6` `L12:98010`, P43980–45100): **sueño 6** (etapa siguiente al 4; `LL(t)` da 4→6). Pradera de pasto con barreras, una tele `tele6` por soñador (prop `frame` con el video), VHS (`vhs_item`), video `sueno6_video` de 600 t, niebla `sueno_fog6`; dura como máximo 5 min y luego despiertas. **Parecido:** `SuenoEvent` (añadir la etapa 6).
 
-**Estado:** en curso (Tanda 78). Hecho: texturas del HUD (`textures/gui/popup/`, `twx_pm2_red` de la entidad), partVis `twx_invis` de los popups, `PagaOMuere` (servidor) + `PopupClient` (HUD y pantalla con cursor) + `Net.Popup/PopupGlitch/PopupHit`, programador y comandos. Falta: sueño 6 (`tele6`), compilar.
+**Estado:** en curso (Tanda 78). Hecho (paga o muere compilo en verde, run 50001724171): texturas del HUD, partVis `twx_invis`, `PagaOMuere` + `PopupClient` + paquetes, programador y comandos; sueño 6 (`tele6`) escrito en `SuenoEvent`/`SuenoClient`. Falta: compilar el sueño 6, README.
 
 ### 2.11 Armas (2)
 - `marca_balazo`: marca de bala pegada al stalker al que disparaste. Lo sigue y mira al tirador; como máximo N marcas.

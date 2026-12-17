@@ -24,7 +24,10 @@ public final class SuenoClient {
         if (!inDream() || ev.getMode() != FogRenderer.FogMode.FOG_TERRAIN) return;
         var mc = Minecraft.getInstance();
         double x = mc.player == null ? 0 : mc.player.getX();
-        if (x > 7500) {                       // sueño 4 (pueblo): niebla muy cerrada
+        if (x > 10500) {                      // sueño 6 (pradera): sueno_fog6 = 30..130
+            ev.setNearPlaneDistance(30f);
+            ev.setFarPlaneDistance(130f);
+        } else if (x > 7500) {                // sueño 4 (pueblo): niebla muy cerrada
             ev.setNearPlaneDistance(6f);
             ev.setFarPlaneDistance(38f);
         } else if (x > 4500) {                // sueño 3: de 55 % a 100 % de la distancia de render
@@ -42,8 +45,10 @@ public final class SuenoClient {
     @SubscribeEvent
     public static void color(ViewportEvent.ComputeFogColor ev) {
         if (!inDream()) return;
-        ev.setRed(0xc9 / 255f);
-        ev.setGreen(0xd6 / 255f);
-        ev.setBlue(0xe6 / 255f);
+        var mc = Minecraft.getInstance();
+        boolean six = mc.player != null && mc.player.getX() > 10500;   // sueño 6: #a9b2bd
+        ev.setRed((six ? 0xa9 : 0xc9) / 255f);
+        ev.setGreen((six ? 0xb2 : 0xd6) / 255f);
+        ev.setBlue((six ? 0xbd : 0xe6) / 255f);
     }
 }

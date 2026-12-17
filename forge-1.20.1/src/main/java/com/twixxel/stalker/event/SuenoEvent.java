@@ -51,17 +51,23 @@ import java.util.UUID;
  * Un sueño por etapa (1 -> 2 -> 3). Se prueba con /twixxel event sueno_1 | sueno_2 | sueno_3 | sueno_4.
  * - Sueño 4 (el ultimo): pueblo de 841 casas viejas que se repite al alejarte 100 bloques del centro; 4 minutos y despiertas. Hay un
  *   stalker RUN (skin del sueño) por cada jugador que sueña; si te atrapa, susto y despiertas.
+ * - Sueño 6 (7.6.6, `qe===6` P43980-45100; despues del 4 viene el 6, no hay 5): pradera de pasto alto con barreras (100 bl de
+ *   radio), un bloque negro en el centro, una tele `tele6` por soñador y VHS. Cada uno mete su VHS en una tele libre: video de
+ *   600 t (100 cuadros, `zot` del addon) con `sueno6_video` y despiertas. Sin meterlo, a los 5 min despiertas igual.
+ *   /twixxel event sueno_6.
  */
 public final class SuenoEvent {
     public static final ResourceKey<Level> DIM = ResourceKey.create(Registries.DIMENSION, new ResourceLocation("twixxel", "sueno"));
     private static final String K_ETAPA = "twx_sueno_etapa", K_NIGHT = "twx_sueno_night", K_BACK = "twx_sueno_back", TAG = "twx_sueno_ent";
-    private static final int Y = 64, MAX_ETAPA = 4, SUE2_FRAMES = 124, BUDGET = 9000, N4 = 29, P4 = 10, MIN4 = 4 * 60 * 20, WRAP4 = 100;
+    private static final int Y = 64, MAX_ETAPA = 6, SUE2_FRAMES = 124, BUDGET = 9000, N4 = 29, P4 = 10, MIN4 = 4 * 60 * 20, WRAP4 = 100;
 
     private static final class Sess {
         UUID pid;
         int n, t;
         String phase = "load";
         boolean hasTape, padded;
+        int dt;                         // sueño 6: ticks soñando sin video (maximo 5 min)
+        StalkerEntity tv6;              // sueño 6: la tele que esta usando
         ServerLevel backLevel;
         Vec3 back;
         float backYaw, backPitch;
@@ -93,11 +99,11 @@ public final class SuenoEvent {
     static final int LEN = 120, SEA = 40;       // sueño 3: el pasillo mide 120 bloques
 
     static int cx(int n) {
-        return n == 4 ? 9000 : n == 3 ? 6000 : n == 2 ? 3000 : 0;
+        return n == 6 ? 12000 : n == 4 ? 9000 : n == 3 ? 6000 : n == 2 ? 3000 : 0;
     }
 
     static int half(int n) {
-        return n == 3 ? 65 : n == 4 ? 150 : n == 2 ? 150 : 180;
+        return n == 6 ? 100 : n == 3 ? 65 : n == 4 ? 150 : n == 2 ? 150 : 180;
     }
 
     static Vec3 spawn(int n) {
@@ -112,11 +118,19 @@ public final class SuenoEvent {
     }
 
     static Vec3 tapePos(int n, int i) {
+        if (n == 6) return new Vec3(cx(6) + 5 - (i / 4) * 0.9, Y, 1.8 + (i % 4) * 0.9);
         if (n == 3) return new Vec3(cx(3) + 0.5 - (i / 4) * 0.9, Y, 1.0 + (i % 4) * 0.9);
         return new Vec3(hx(n) + 6.6 - (i % 4) * 0.9, Y, hz() + 2.6 - (i / 4) * 0.9);
     }
 
+    /** Sueño 6: teles en fila a x+6.5, alternando a los lados de z (OL del addon). */
+    static Vec3 tv6Pos(int i) {
+        int e = i % 2 == 0 ? 1 : -1, k = (i + 1) / 2;
+        return new Vec3(cx(6) + 6.5, Y, 0.5 + e * k * 1.6);
+    }
+
     static net.minecraft.world.phys.AABB area(int n) {
+        if (n == 6) return new net.minecraft.world.phys.AABB(cx(6) - 102, Y - 2, -102, cx(6) + 102, Y + 16, 102);
         if (n == 4) return new net.minecraft.world.phys.AABB(cx(4) - 160, Y - 2, -160, cx(4) + 160, Y + 20, 160);
         if (n == 3) return new net.minecraft.world.phys.AABB(cx(3) - LEN / 2.0 - 3, Y - 2, -3, cx(3) + LEN / 2.0 + 3, Y + 8, 9);
         return new net.minecraft.world.phys.AABB(hx(n) - 2, Y - 2, hz() - 2, hx(n) + 14, Y + 6, hz() + 12);
@@ -131,11 +145,11 @@ public final class SuenoEvent {
     }
 
     private static String audio(int n) {
-        return n == 3 ? "stalker.tele3_video" : n == 2 ? "stalker.vhs_video" : "stalker.missalan";
+        return n == 6 ? "stalker.sueno6_video" : n == 3 ? "stalker.tele3_video" : n == 2 ? "stalker.vhs_video" : "stalker.missalan";
     }
 
     private static int audioTicks(int n) {
-        return n == 3 ? 527 : n == 2 ? 250 : 430;
+        return n == 6 ? 600 : n == 3 ? 527 : n == 2 ? 250 : 430;
     }
 
     private static boolean es() {
@@ -242,7 +256,25 @@ public final class SuenoEvent {
         return L;
     }
 
+    /** Sueño 6 (kot del addon): pradera de pasto alto, barreras, bloque negro en el centro y hueco sin pasto para las teles. */
+    private static List<Op> meadowOps() {
+        List<Op> L = new ArrayList<>();
+        int X = cx(6), Z = 0, H = half(6);
+        fill(L, X - H, Y - 3, Z - H, X + H, Y - 2, Z + H, Blocks.DIRT.defaultBlockState());
+        fill(L, X - H, Y - 1, Z - H, X + H, Y - 1, Z + H, Blocks.GRASS_BLOCK.defaultBlockState());
+        fill(L, X - H, Y, Z - H, X + H, Y, Z + H, Blocks.GRASS.defaultBlockState());
+        BlockState bar = Blocks.BARRIER.defaultBlockState();
+        fill(L, X - H - 1, Y - 3, Z - H - 1, X + H + 1, Y + 14, Z - H - 1, bar);
+        fill(L, X - H - 1, Y - 3, Z + H + 1, X + H + 1, Y + 14, Z + H + 1, bar);
+        fill(L, X - H - 1, Y - 3, Z - H - 1, X - H - 1, Y + 14, Z + H + 1, bar);
+        fill(L, X + H + 1, Y - 3, Z - H - 1, X + H + 1, Y + 14, Z + H + 1, bar);
+        L.add(new Op(X + 3, Y, Z - 2, X + 7, Y, Z + 2, Blocks.AIR.defaultBlockState()));
+        L.add(new Op(X - 1, Y, Z - 2, X, Y + 6, Z + 1, Blocks.BLACK_CONCRETE.defaultBlockState()));   // ultimo: marca "terminado"
+        return L;
+    }
+
     private static List<Op> buildOps(int n) {
+        if (n == 6) return meadowOps();
         if (n == 4) return villageOps();
         if (n == 3) return corridorOps();
         List<Op> L = new ArrayList<>();
@@ -308,6 +340,14 @@ public final class SuenoEvent {
 
     private static boolean built(ServerLevel l, int n) {
         if (BUILT.getOrDefault(n, false)) return true;
+        if (n == 6) {
+            BlockPos mp = new BlockPos(cx(6), Y + 6, 1);
+            if (l.hasChunkAt(mp) && l.getBlockState(mp).is(Blocks.BLACK_CONCRETE)) {
+                BUILT.put(n, true);
+                return true;
+            }
+            return false;
+        }
         BlockPos dp = n == 4 ? new BlockPos(cx(4) - 145 + (N4 - 1) * P4 + 3, Y + 1, -145 + (N4 - 1) * P4 + 1)
                 : n == 3 ? new BlockPos(cx(3) + LEN / 2, Y, 0) : new BlockPos(hx(n), Y + 1, hz() + 4);
         if (l.hasChunkAt(dp) && (n == 4 ? l.getBlockState(dp).is(Blocks.TORCH) : n == 3 ? l.getBlockState(dp).is(Blocks.STONE) : l.getBlockState(dp).getBlock() instanceof DoorBlock)) {
@@ -373,7 +413,8 @@ public final class SuenoEvent {
     private static void ensureEnts(ServerLevel l, int n) {
         if (n == 4) return;                                  // el pueblo no tiene tele ni cassette
         if (n == 3 && W3 != 0) return;                       // ya se metio el VHS
-        tv(l, n);
+        if (n == 6) tvs6(l);
+        else tv(l, n);
         List<StalkerEntity> have = tapes(l, n);
         int need = dreamers(n, true);
         String id = n >= 2 ? "vhs" : "cassette";
@@ -381,6 +422,65 @@ public final class SuenoEvent {
             StalkerEntity c = SpawnHelper.createScripted(l, id, tapePos(n, i), 0f);
             if (c != null) c.addTag(TAG);
         }
+    }
+
+    // ---------------------------------------------------------------- sueño 6: una tele por soñador
+    private static final List<StalkerEntity> TVS6 = new ArrayList<>();      // por sitio (OL(i) del addon); null = libre
+    private static final Map<StalkerEntity, UUID> PLAY6 = new HashMap<>();
+
+    private static void tvs6(ServerLevel l) {
+        int need = 0;
+        for (Sess s : SES.values()) if (s.n == 6 && (s.phase.equals("dream") || s.phase.equals("tape"))) need++;
+        need = Math.max(1, need);
+        for (int i = 0; i < TVS6.size(); i++) if (TVS6.get(i) != null && !TVS6.get(i).isAlive()) TVS6.set(i, null);
+        int have = 0;
+        for (StalkerEntity t : TVS6) if (t != null) have++;
+        for (int i = 0; have < need && i < 64; i++) {
+            if (i < TVS6.size() && TVS6.get(i) != null) continue;
+            StalkerEntity t = SpawnHelper.createScripted(l, "tele6", tv6Pos(i), 90f);
+            if (t == null) break;
+            t.addTag(TAG);
+            while (TVS6.size() <= i) TVS6.add(null);
+            TVS6.set(i, t);
+            have++;
+        }
+    }
+
+    /** zot del addon: cuadro del video (1-100) segun el tick: arranca rapido, se arrastra con parpadeo y acaba rapido. */
+    static int frame6(int t) {
+        int e = t / 2;
+        if (e < 40) return 1 + e;
+        if (t >= 600 - 40) return Math.min(100, 81 + (t - 560) / 2);
+        int n = (t - 80) / 30, o = Math.min(39, (int) Math.floor((t - 80) / (double) (600 - 120) * 40));
+        return 41 + Math.max(0, Math.min(39, o + n % 2));
+    }
+
+    private static void insert6(ServerPlayer p, Sess s, StalkerEntity tv) {
+        if (!tv.getDefId().equals("tele6")) return;
+        if (PLAY6.containsKey(tv)) {
+            bar(p, es() ? "\u00a77Esta ya se esta reproduciendo... usa otra tele" : "\u00a77This one is already playing... use another TV");
+            return;
+        }
+        if (!s.hasTape) {
+            bar(p, es() ? "\u00a77Le falta un VHS..." : "\u00a77It needs a VHS...");
+            return;
+        }
+        s.hasTape = false;
+        PLAY6.put(tv, s.pid);
+        tv.setProp("frame", 1);
+        s.tv6 = tv;
+        p.playNotifySound(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.MASTER, 1f, .6f);
+        var se = BedHide.se(audio(6));
+        if (se != null) p.playNotifySound(se, SoundSource.MASTER, 1f, 1f);
+        s.phase = "tape";
+        s.t = 0;
+    }
+
+    private static void free6(Sess s) {
+        if (s.tv6 == null) return;
+        PLAY6.remove(s.tv6);
+        if (s.tv6.isAlive()) s.tv6.setProp("frame", 0);
+        s.tv6 = null;
     }
 
     private static final List<StalkerEntity> RUNS4 = new ArrayList<>();
@@ -391,6 +491,11 @@ public final class SuenoEvent {
             for (StalkerEntity r : RUNS4) if (r.isAlive()) r.discard();
             RUNS4.clear();
             return;
+        }
+        if (n == 6) {
+            for (StalkerEntity t : TVS6) if (t != null && t.isAlive()) t.discard();
+            TVS6.clear();
+            PLAY6.clear();
         }
         for (StalkerEntity e : tapes(l, n)) e.discard();
         StalkerEntity t = TV.remove(n);
@@ -410,8 +515,9 @@ public final class SuenoEvent {
     public static boolean startFor(ServerPlayer p, int force) {
         if (SES.containsKey(p.getUUID())) return false;
         int et = etapa(p);
-        int n = force > 0 ? force : et + 1;
-        if (n < 1 || n > MAX_ETAPA) return false;
+        if (force <= 0 && et >= MAX_ETAPA) return false;
+        int n = force > 0 ? force : et >= 4 ? 6 : et + 1;                    // LL() del addon: despues del 4 viene el 6
+        if (n < 1 || n > MAX_ETAPA || n == 5) return false;
         if (BedHide.isHidden(p.getUUID())) return false;
         MinecraftServer server = p.getServer();
         ServerLevel dl = server == null ? null : server.getLevel(DIM);
@@ -444,6 +550,7 @@ public final class SuenoEvent {
     private static void end(UUID pid, boolean back) {
         Sess s = SES.remove(pid);
         if (s == null) return;
+        free6(s);
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(pid);
         if (p != null) {
@@ -501,6 +608,10 @@ public final class SuenoEvent {
             p.playNotifySound(net.minecraft.sounds.SoundEvents.ITEM_PICKUP, SoundSource.MASTER, .8f, .8f);
             bar(p, s.n == 2 ? (es() ? "§7Recogiste el VHS" : "§7You picked up the VHS") : (es() ? "§7Recogiste el cassette" : "§7You picked up the cassette"));
         } else if (id.startsWith("tele")) {
+            if (s.n == 6) {
+                insert6(p, s, e);
+                return;
+            }
             if (s.n == 3) {
                 insert3(p, s, e);
                 return;
@@ -861,10 +972,25 @@ public final class SuenoEvent {
                     } else if (s.n == 3) {
                         if (p.getY() < Y - 3 || p.getY() > Y + 6 || p.getZ() < -0.5 || p.getZ() > 5.5 || Math.abs(p.getX() - cx(3)) > LEN / 2.0 + 2) tpSpawn(p, dl, sp);
                     } else if (p.getY() < Y - 8 || Math.abs(p.getX() - cx(s.n)) > H + 3 || Math.abs(p.getZ()) > H + 3) tpSpawn(p, dl, sp);
+                    if (s.n == 6) {                                         // como mucho 5 min soñando (xot del addon)
+                        s.dt++;
+                        if (s.dt == 6000 - 24) p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0, false, false));
+                        if (s.dt >= 6000) {
+                            s.phase = "wake";
+                            s.t = 10;
+                            continue;
+                        }
+                    }
                     if (s.t % 40 == 0) ensureEnts(dl, s.n);
                 }
                 case "tape" -> {
-                    StalkerEntity t = tv(dl, s.n);
+                    if (s.n == 6) {
+                        if (s.tv6 != null && s.tv6.isAlive()) {
+                            int f = frame6(s.t);
+                            if (f != (int) s.tv6.getProp("frame")) s.tv6.setProp("frame", f);
+                        }
+                    }
+                    StalkerEntity t = s.n == 6 ? null : tv(dl, s.n);
                     if (s.n == 2 && t != null) {
                         int f = Math.min(SUE2_FRAMES, 1 + s.t / 2);
                         if (f != (int) t.getProp("frame")) t.setProp("frame", f);
@@ -872,6 +998,7 @@ public final class SuenoEvent {
                     if (s.t == 1) setEtapa(p, s.n);
                     if (s.t == audioTicks(s.n) - 24) p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0, false, false));
                     if (s.t >= audioTicks(s.n)) {
+                        free6(s);
                         s.phase = "wake";
                         s.t = 10;
                     }
