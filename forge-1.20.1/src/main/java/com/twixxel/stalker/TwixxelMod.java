@@ -166,6 +166,7 @@ public class TwixxelMod {
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.RunTocaEvent());
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.RunPuerta2Event());
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.DontCryEvent());
+        MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.RunManoEvent());
     }
 
     private static void loadDefs() {

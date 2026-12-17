@@ -96,7 +96,8 @@ public final class CfgList {
         {"asomado2", "RUN del poste (asomado 2, gigante)", "Pole RUN (peeking 2, giant)"},
         {"run_toca", "Run que toca la puerta", "Run knocking on the door"},
         {"run_puerta2", "Run de la puerta 2", "Run of the door 2"},
-        {"dontcry_door", "Don't Cry (puerta doble)", "Don't Cry (double door)"}
+        {"dontcry_door", "Don't Cry (puerta doble)", "Don't Cry (double door)"},
+        {"run_mano", "Run que mete la mano", "Run that reaches in"}
     };
 
     private CfgList() {
