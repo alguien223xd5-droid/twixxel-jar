@@ -3,7 +3,7 @@ package com.twixxel.stalker.entity;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Stalkers que se esconden tras un arbol o una pared y se asoman a vigilarte (peeker, peek1/2, run_asoma, goat_asoma). */
+/** Stalkers que se esconden tras un arbol o una pared y se asoman a vigilarte (peeker, peek1/2/3, run_asoma, goat_asoma). */
 public final class PeekProfile {
     public enum Style {PEEKER, SINGLE, STATIC, GRIP}
 
@@ -79,7 +79,7 @@ public final class PeekProfile {
         p.natMaxTicks = 6000;
         ALL.put("stalker_peeker", p);
 
-        for (int i = 1; i <= 2; i++) {          // peek1 / peek2: imagenes quietas tras un arbol
+        for (int i = 1; i <= 3; i++) {          // peek1 / peek2 / peek3 (7.6.6): imagenes quietas tras un arbol
             p = new PeekProfile();
             p.style = Style.STATIC;
             p.treeOnly = true;
@@ -89,7 +89,7 @@ public final class PeekProfile {
             p.slide = 0.62;
             p.inTicks = 24;
             p.headLat = 0;
-            p.headUp = i == 1 ? 2.1 : 2.9;
+            p.headUp = i == 1 ? 2.1 : i == 2 ? 2.9 : 2.1;       // peek3: rj[2]=2.1 del addon (escala 1)
             p.near = 3.5;
             p.dark = 60;
             p.lookCos = 0.975;

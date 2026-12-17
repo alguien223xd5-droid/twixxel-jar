@@ -641,6 +641,7 @@ public final class SpawnHelper {
     public static boolean isSpecial(String id) {
         return id.equals("stalker_arriba") || id.equals("stalker_vida") || id.equals("stalker_door2")
                 || id.equals("stalker_hole") || id.equals("stalker_agujero")
+                || id.equals("stalker_observado") || id.equals("vigilante6") || id.equals("silent_door") || id.equals("silent_door2")
                 || com.twixxel.stalker.entity.PeekProfile.ALL.containsKey(id);
     }
 
@@ -656,6 +657,14 @@ public final class SpawnHelper {
                 return spawnHole(player);
             case "stalker_agujero":
                 return spawnAgujero(player);
+            case "stalker_observado":            // 7.6.6 (aparicion natural: comprueba creativo/overworld)
+                return ObservadoEvent.start(player, null, true);
+            case "vigilante6":
+                return Vigilante6Event.start(player, true);
+            case "silent_door":
+                return SilentDoorEvent.start(player, false, true);
+            case "silent_door2":
+                return SilentDoorEvent.start(player, true, true);
             default:
                 return spawnPeek(player, id);
         }

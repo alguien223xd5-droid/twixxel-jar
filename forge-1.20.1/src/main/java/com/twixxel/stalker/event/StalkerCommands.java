@@ -36,7 +36,8 @@ public class StalkerCommands {
             "stalker_goat_ventana2", "stalker_smiler_ventana", "stalker_vida_ventana", "stalker_envuelto", "stalker_watcher", "stalker_watcher2", "stalker_cuernos", "the_locust",
             "creador", "boiled", "criatura_sangre", "criatura_amarilla", "estrella_ojo", "stalker_screamer2", "stalker_atras", "stalker_crack1", "stalker_crack2",
             "vendado", "vendado_griton", "vendado_parpadeo", "vendado_atras", "vendado_colgado", "vendado_imitador", "vendado_ventana", "stalker_glass_crack_vd",
-            "doctor_nowhere_ventana", "doctor_nowhere");
+            "doctor_nowhere_ventana", "doctor_nowhere",
+            "stalker_peek3", "stalker_observado", "vigilante6", "silent_door", "silent_door2");
 
     @SubscribeEvent
     public void register(RegisterCommandsEvent event) {
@@ -157,6 +158,10 @@ public class StalkerCommands {
                 : type.startsWith("vendado_") ? VendadoEvent.start(player, type)
                 : type.equals("stalker_glass_crack_vd") ? VendadoEvent.start(player, "vendado_ventana")
                 : type.equals("doctor_nowhere_ventana") ? DoctorEvent.startWindow(player)
+                : type.equals("stalker_observado") ? ObservadoEvent.start(player, null, false)
+                : type.equals("vigilante6") ? Vigilante6Event.start(player, false)
+                : type.equals("silent_door") ? SilentDoorEvent.start(player, false, false)
+                : type.equals("silent_door2") ? SilentDoorEvent.start(player, true, false)
                 : com.twixxel.stalker.entity.ScareProfile.ALL.containsKey(type) ? SpawnHelper.spawnScare(player, type, type.equals("stalker_hello3"))
                 : type.equals("hello_noche") || type.equals("hello_cama") ? helloPhase(player, type)
                 : SpawnHelper.isSpecial(type) ? SpawnHelper.spawnSpecial(player, type)

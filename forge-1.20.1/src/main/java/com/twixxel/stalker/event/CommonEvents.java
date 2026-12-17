@@ -168,6 +168,7 @@ public class CommonEvents {
         SPECIAL.put("stalker_peeker", new int[]{6000, 6000});
         SPECIAL.put("stalker_peek1", new int[]{1200, 6000});
         SPECIAL.put("stalker_peek2", new int[]{1200, 6000});
+        SPECIAL.put("stalker_peek3", new int[]{1200, 6000});           // 7.6.6
         SPECIAL.put("stalker_run_asoma", new int[]{1200, 6000});
         SPECIAL.put("stalker_goat_asoma", new int[]{1200, 6000});
         SPECIAL.put("stalker_spotted_asoma", new int[]{1200, 6000});
@@ -178,6 +179,10 @@ public class CommonEvents {
         SPECIAL.put("stalker_door2", new int[]{36000, 42000});
         SPECIAL.put("stalker_hole", new int[]{6000, 6000});
         SPECIAL.put("stalker_agujero", new int[]{4800, 9600});
+        SPECIAL.put("stalker_observado", new int[]{6000, 6000});       // 7.6.6: 5 min fijos
+        SPECIAL.put("vigilante6", new int[]{1200, 6000});              // 7.6.6: 1-5 min
+        SPECIAL.put("silent_door", new int[]{12000, 24000});           // 7.6.6: 10-20 min
+        SPECIAL.put("silent_door2", new int[]{12000, 18000});          // 7.6.6: 10-15 min
     }
 
     public static int[] specialRange(String id) {

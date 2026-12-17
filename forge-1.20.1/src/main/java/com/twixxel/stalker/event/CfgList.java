@@ -82,7 +82,11 @@ public final class CfgList {
         {"crack2", "Crack 2", "Crack 2"},
         {"locust", "The Locust (overworld)", "The Locust (overworld)"},
         {"vendado", "El Vendado (6 variantes)", "The Blindfolded (6 variants)"},
-        {"doctor", "Doctor Nowhere", "Doctor Nowhere"}
+        {"doctor", "Doctor Nowhere", "Doctor Nowhere"},
+        {"observado", "Te sientes observado", "You feel watched"},
+        {"vigilante6", "vigilante 6", "watcher 6"},
+        {"silent_door", "Silent Door (puerta con ventana 1x2)", "Silent Door (door with a 1x2 window)"},
+        {"silent_door2", "Silent Door 2 (dejame entrar)", "Silent Door 2 (let me in)"}
     };
 
     private CfgList() {
