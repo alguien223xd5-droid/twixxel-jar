@@ -49,6 +49,7 @@ public final class PeleaEvent {
     private static final class Actor {
         StalkerEntity e;
         double s, h;
+        boolean flip, grit;            // 7.6.6: mira al otro lado si sale a la derecha; grit = gritante (prop pelea)
     }
 
     private static final class Move {
@@ -98,7 +99,8 @@ public final class PeleaEvent {
 
     /** Pone la cabra en A (a nivel del suelo) y arma la pelea para dentro de 2 s. */
     public static boolean queue(ServerPlayer player, Vec3 a, String mode) {
-        if (active() || !tl().has(mode)) return false;
+        if (active() || GoreFight.active() || !tl().has(mode)) return false;
+        if (mode.equals("trio") && Math.random() < 0.5 && tl().has("alianza")) mode = "alianza";   // 7.6.6: 50 % alianza
         ServerLevel l = player.serverLevel();
         double vx = player.getX() - a.x, vz = player.getZ() - a.z, vl = Math.max(1e-4, Math.hypot(vx, vz));
         float yaw = (float) (Math.atan2(-vx / vl, vz / vl) * 180 / Math.PI - 90);
@@ -145,10 +147,11 @@ public final class PeleaEvent {
         Actor ac = p.actors.get(a);
         if (ac == null || ac.e == null || !ac.e.isAlive()) return;
         Vec3 v = w(p, ac.s, ac.h, depthOf(a));
+        float yaw = p.yaw + (ac.flip ? 180 : 0);
         ac.e.setPos(v.x, v.y, v.z);
-        ac.e.setYRot(p.yaw);
-        ac.e.setYHeadRot(p.yaw);
-        ac.e.setYBodyRot(p.yaw);
+        ac.e.setYRot(yaw);
+        ac.e.setYHeadRot(yaw);
+        ac.e.setYBodyRot(yaw);
     }
 
     private static List<ServerPlayer> players(P p) {
@@ -290,7 +293,8 @@ public final class PeleaEvent {
         switch (kind) {
             case "spawn": {
                 String a = e.get(2).getAsString();
-                String id = a.equals("S") ? "pelea_spotted" : "pelea_run";
+                boolean grit = a.equals("S") && p.mode.equals("gritante");          // 7.6.6: la gritante de verdad
+                String id = a.equals("S") ? (grit ? "stalker_screamer" : "pelea_spotted") : "pelea_run";
                 Vec3 v = w(p, e.get(3).getAsDouble(), 0, depthOf(a));
                 StalkerEntity ent = SpawnHelper.createScripted(p.level, id, v, p.yaw);
                 if (ent == null) return;
@@ -298,15 +302,21 @@ public final class PeleaEvent {
                 Actor ac = new Actor();
                 ac.e = ent;
                 ac.s = e.get(3).getAsDouble();
+                ac.flip = ac.s > 0;
+                ac.grit = grit;
                 p.actors.put(a, ac);
-                ent.setProp("fase", 0);
+                if (grit) ent.setProp("pelea", 1);
+                else ent.setProp("fase", 0);
                 place(p, a);
                 explosion(p.level, v, 3);
                 return;
             }
             case "fase": {
                 Actor ac = p.actors.get(e.get(2).getAsString());
-                if (ac != null && ac.e.isAlive()) ac.e.setProp("fase", e.get(3).getAsDouble());
+                if (ac != null && ac.e.isAlive()) {
+                    if (ac.grit) ac.e.setProp("pelea", Math.min(6, e.get(3).getAsDouble() + 1));
+                    else ac.e.setProp("fase", e.get(3).getAsDouble());
+                }
                 return;
             }
             case "move": {
@@ -338,6 +348,9 @@ public final class PeleaEvent {
                 }
                 return;
             }
+            case "fin":                                                          // 7.6.6 (alianza)
+                p.finAt = p.t;
+                return;
             case "fin_en":
                 p.finAt = p.t + voiceTicks() + e.get(2).getAsInt();
                 return;
@@ -350,6 +363,10 @@ public final class PeleaEvent {
     }
 
     private static void end(P p, boolean ok) {
+        if (ok && p.mode.equals("alianza")) {
+            alianzaFin(p);
+            return;
+        }
         if (cur == p) cur = null;
         for (Map.Entry<String, Actor> en : p.actors.entrySet()) {
             Actor ac = en.getValue();
@@ -372,12 +389,81 @@ public final class PeleaEvent {
         }
     }
 
+    /**
+     * FY() del addon (7.6.6): en la alianza la cabra muere; el spotted y el RUN de verdad salen donde estaban y te persiguen
+     * (el RUN con su crack). La cabra no vuelve.
+     */
+    private static void alianzaFin(P p) {
+        if (cur == p) cur = null;
+        Map<String, Vec3> pos = new HashMap<>();
+        for (String k : new String[]{"S", "N"}) {
+            Actor ac = p.actors.get(k);
+            if (ac == null || ac.e == null || !ac.e.isAlive()) continue;
+            pos.put(k, ac.e.position());
+            ac.e.discard();
+        }
+        Actor g = p.actors.get("G");
+        if (g != null && g.e != null && g.e.isAlive()) {
+            explosion(p.level, g.e.position().add(0, .4, 0), 1);
+            g.e.discard();
+        }
+        ServerPlayer v = ServerLifecycleHooks.getCurrentServer().getPlayerList().getPlayer(p.viewer);
+        if (v == null || !v.isAlive() || v.level() != p.level) return;
+        if (pos.containsKey("S")) SpawnHelper.spawnChaseAt(v, "stalker_spotted", pos.get("S"));
+        if (pos.containsKey("N")) SpawnHelper.spawnChaseAt(v, "stalker_run", pos.get("N"), true);
+    }
+
+    /** Huevo pelea_gritante / rotacion (cada 90 min): la cabra contra la gritante a 12-16 bl (overworld, supervivencia). */
+    public static boolean naturalGritante(ServerPlayer p) {
+        if (active() || GoreFight.active() || DuoFight.active() || p.isCreative() || p.isSpectator()
+                || p.level().dimension() != net.minecraft.world.level.Level.OVERWORLD) return false;
+        Vec3 at = PeleaDesc.around(p);
+        return at != null && queue(p, at, "gritante");
+    }
+
+    /** P48536 del addon: si la gritante te persigue y hay una cabra (de verdad) a 24 bl o menos de ella, se pelean. */
+    private static void autoGritante(MinecraftServer server) {
+        if (active() || GoreFight.active() || DuoFight.active()) return;
+        for (StalkerEntity sc : StalkerEntity.ACTIVE) {
+            if (!sc.isAlive() || sc.isScripted() || !"stalker_screamer".equals(sc.getDefId()) || !(sc.level() instanceof ServerLevel l)) continue;
+            int ph = sc.fieldPhase();
+            if (ph != 1 && ph != 2) continue;
+            StalkerEntity goat = null;
+            double bd = 24;
+            for (StalkerEntity g : StalkerEntity.ACTIVE) {
+                if (!g.isAlive() || g.isScripted() || g.level() != l || !"stalker_goat".equals(g.getDefId())) continue;
+                double d = Math.hypot(g.getX() - sc.getX(), g.getZ() - sc.getZ());
+                if (d <= bd) {
+                    bd = d;
+                    goat = g;
+                }
+            }
+            if (goat == null) continue;
+            ServerPlayer pl = GoreFight.nearestAny(l, goat.position());
+            if (pl == null) continue;
+            Integer y = SpawnHelper.groundY(l, goat.getX(), goat.getZ(), goat.getY());
+            Vec3 at = new Vec3(goat.getX(), y != null ? y : goat.getY(), goat.getZ());
+            GoreFight.quita(sc);
+            GoreFight.quita(goat);
+            GoreFight.limpia(l, "stalker.screamer_chase", "stalker.screamer_grito", "stalker.goat_chase");
+            queue(pl, at, "gritante");
+            return;
+        }
+    }
+
     @SubscribeEvent
     public void onTick(TickEvent.ServerTickEvent ev) {
         if (ev.phase != TickEvent.Phase.END) return;
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (server == null) return;
         long now = server.getTickCount();
+        if (now % 20 == 0) {
+            try {
+                autoGritante(server);
+            } catch (Exception ex) {
+                TwixxelMod.LOGGER.error("[twixxel] pelea gritante: error", ex);
+            }
+        }
         if (returnAt >= 0 && now >= returnAt) {
             returnAt = -1;
             ServerPlayer b = server.getPlayerList().getPlayer(returnPlayer);
@@ -460,8 +546,9 @@ public final class PeleaEvent {
     public void onJoin(EntityJoinLevelEvent ev) {
         if (ev.getLevel().isClientSide || !(ev.getEntity() instanceof StalkerEntity se) || se.isScripted()) return;
         String id = se.getDefId();
-        if (!id.equals("pelea_spotted") && !id.equals("pelea_run")) return;
+        if (!id.equals("pelea_spotted") && !id.equals("pelea_run") && !id.equals("pelea_gritante")) return;
         ev.setCanceled(true);
+        if (ev.loadedFromDisk()) return;                     // titeres guardados al cerrar el mundo: no arrancan otra pelea
         ServerPlayer near = null;
         double bd = 1e9;
         for (ServerPlayer q : ((ServerLevel) ev.getLevel()).players()) {
@@ -473,7 +560,7 @@ public final class PeleaEvent {
         }
         if (near == null || active()) return;
         final ServerPlayer pl = near;
-        final String mode = id.equals("pelea_spotted") ? "duelo" : "trio";
+        final String mode = id.equals("pelea_spotted") ? "duelo" : id.equals("pelea_gritante") ? "gritante" : "trio";
         ServerLifecycleHooks.getCurrentServer().execute(() -> startNear(pl, mode));
     }
 }
