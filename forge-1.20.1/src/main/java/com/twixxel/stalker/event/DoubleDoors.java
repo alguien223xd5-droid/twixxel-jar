@@ -43,7 +43,7 @@ public final class DoubleDoors {
 
     private static final List<Job> JOBS = new ArrayList<>();
 
-    private DoubleDoors() {
+    public DoubleDoors() {          // instancia solo para el bus de eventos
     }
 
     /** Hay alguna busqueda en curso? */

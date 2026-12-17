@@ -94,7 +94,8 @@ public final class CfgList {
         {"escondidas", "Stalker RUN escondidas", "Stalker RUN hide and seek"},
         {"alcantarilla2", "RUN de la alcantarilla 2", "sewer RUN 2"},
         {"asomado2", "RUN del poste (asomado 2, gigante)", "Pole RUN (peeking 2, giant)"},
-        {"run_toca", "Run que toca la puerta", "Run knocking on the door"}
+        {"run_toca", "Run que toca la puerta", "Run knocking on the door"},
+        {"run_puerta2", "Run de la puerta 2", "Run of the door 2"}
     };
 
     private CfgList() {

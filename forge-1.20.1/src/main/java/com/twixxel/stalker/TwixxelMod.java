@@ -164,6 +164,7 @@ public class TwixxelMod {
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.IceEvent());
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.DoubleDoors());     // Tanda 74 (G6)
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.RunTocaEvent());
+        MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.RunPuerta2Event());
     }
 
     private static void loadDefs() {
