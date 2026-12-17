@@ -193,6 +193,8 @@ Usan los mismos ayudantes (`Sr` = posición en el eje de la pelea, `Te` = sonido
 - **The Locust**: ahora también sale **en el overworld** (clave `locust`, 30–45 min, rotación): espera, a 5 bl se dobla (fase 5), persigue 566 t a 0.28 con `locust_chase`, y te mata a 2.2 con su OJS (P54443–54540).
 - **Global**: humo negro al aparecer y desaparecer, 10 % de oscuridad "no quiere amigar", `twixxel:anim` para evil/sangre/estrella, armas que aturden y matan stalkers.
 
+**Estado G12 (Tanda 80):** en curso. Hecho: nada aun. Falta: partVis pendientes, humo/auras, HELLO baile, cabra (ven aqui/tsin/huesos/mirada/ventana), spotted, evil jeopardy, secuestro de mascotas, mitad.
+
 ---
 
 ## 4. Propuesta de tandas (grupos)
