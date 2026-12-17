@@ -38,7 +38,7 @@ public class StalkerCommands {
             "vendado", "vendado_griton", "vendado_parpadeo", "vendado_atras", "vendado_colgado", "vendado_imitador", "vendado_ventana", "stalker_glass_crack_vd",
             "doctor_nowhere_ventana", "doctor_nowhere",
             "stalker_peek3", "stalker_observado", "vigilante6", "silent_door", "silent_door2",
-            "stalker_boybath", "stalker_boybath_ventana", "stalker_alcantarilla2", "stalker_run_escondidas", "stalker_hole_goat", "stalker_ice");
+            "stalker_boybath", "stalker_boybath_ventana", "run_poste_asoma", "stalker_alcantarilla2", "stalker_run_escondidas", "stalker_hole_goat", "stalker_ice");
 
     @SubscribeEvent
     public void register(RegisterCommandsEvent event) {
@@ -164,6 +164,7 @@ public class StalkerCommands {
                 : type.equals("silent_door") ? SilentDoorEvent.start(player, false, false)
                 : type.equals("silent_door2") ? SilentDoorEvent.start(player, true, false)
                 : type.equals("stalker_boybath") ? BoyBathEvent.start(player, false)
+                : type.equals("run_poste_asoma") ? RunPosteEvent.start(player, null, false)
                 : type.equals("stalker_alcantarilla2") ? Alcantarilla2Event.start(player, false)
                 : type.equals("stalker_run_escondidas") ? EscondidasEvent.start(player, false)
                 : type.equals("stalker_hole_goat") ? HoleGoatEvent.start(player, false)

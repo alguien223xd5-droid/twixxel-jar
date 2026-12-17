@@ -92,7 +92,8 @@ public final class CfgList {
         {"ice", "Ice Run Cleker (debajo del hielo)", "Ice Run Cleker (under the ice)"},
         {"hole_goat", "Stalker de la escalera (cabra)", "Ladder stalker (goat)"},
         {"escondidas", "Stalker RUN escondidas", "Stalker RUN hide and seek"},
-        {"alcantarilla2", "RUN de la alcantarilla 2", "sewer RUN 2"}
+        {"alcantarilla2", "RUN de la alcantarilla 2", "sewer RUN 2"},
+        {"asomado2", "RUN del poste (asomado 2, gigante)", "Pole RUN (peeking 2, giant)"}
     };
 
     private CfgList() {
