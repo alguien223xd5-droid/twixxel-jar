@@ -663,11 +663,13 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
     /** Persecucion con el pathfinding del addon (A* con escaleras, trepar paredes, parkour, gateo, nadar, trampillas). */
     private void navChase(net.minecraft.world.entity.player.Player v) {
         if (nav == null) nav = new ChaseNav(this);
-        int mov = nav.tickChase(v, com.twixxel.stalker.Config.CHASE_SPEED.get() / 20.0, profile != null ? profile.yawOffset : 0f);
+        double spd = com.twixxel.stalker.Config.CHASE_SPEED.get() / 20.0;
+        if (profile != null && profile.speed > 0) spd *= profile.speed / 0.2806;     // 7.6.6: velocidad propia relativa a la base del addon
+        int mov = nav.tickChase(v, spd, profile != null ? profile.yawOffset : 0f);
         double catchD = profile != null ? profile.catchDist : 1.8;
         nav.watchdog(v, Math.hypot(v.getX() - getX(), v.getZ() - getZ()), catchD);
         if (def.props.containsKey("mov")) setProp("mov", mov);
-        if ("stalker_run".equals(def.id) && profile != null && mov != lastMov) {
+        if (("stalker_run".equals(def.id) || "stalker_atras".equals(def.id)) && profile != null && mov != lastMov) {
             if (mov == 1) setProp("fase", 7);
             else if (mov == 2) setProp("fase", 6);
             else setProp(profile.runProp == null ? "fase" : profile.runProp, profile.runVal);
@@ -777,6 +779,12 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         if (st.prop != null) setProp(st.prop, st.val);
         String snd = !es && st.soundEn != null ? st.soundEn : st.sound;
         if (snd != null) playAll(snd);
+        if (st.dark > 0) p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, st.dark, 0, false, false));
+        if (st.shake > 0) com.twixxel.stalker.event.Net.shake(p, st.shake, st.shakeTicks);
+        String ch = !es && st.chatEn != null ? st.chatEn : st.chat;
+        if (ch != null)
+            for (ServerPlayer q : ((net.minecraft.server.level.ServerLevel) level()).players())
+                if (q.distanceTo(this) < 64 || q == p) q.sendSystemMessage(Component.literal(ch));
     }
 
     private void stepTick(ServerPlayer p) {
@@ -789,7 +797,13 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         if (tx != null && stepTick % 10 == 1)
             for (ServerPlayer q : ((net.minecraft.server.level.ServerLevel) level()).players())
                 if (q.distanceTo(this) < 96) q.connection.send(new ClientboundSetActionBarTextPacket(Component.literal(tx)));
-        for (int i = 0; i < st.crackAt.length; i++) if (stepTick == st.crackAt[i]) playAll(st.crackSnd[i]);
+        for (int i = 0; i < st.crackAt.length; i++) {
+            if (stepTick != st.crackAt[i]) continue;
+            playAll(st.crackSnd[i]);
+            if (st.crackShake > 0) com.twixxel.stalker.event.Net.shake(p, st.crackShake, 3);
+        }
+        String ti = !es && st.titleEn != null ? st.titleEn : st.title;
+        if (ti != null && stepTick % 20 == 1) com.twixxel.stalker.event.Net.title(p, ti, 30);
         int len = !es && st.ticksEn > 0 ? st.ticksEn : st.ticks;
         if (stepTick < len) return;
         if (tx != null) for (ServerPlayer q : ((net.minecraft.server.level.ServerLevel) level()).players()) q.connection.send(new ClientboundSetActionBarTextPacket(Component.empty()));
@@ -824,7 +838,69 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         }
         stopSoundAll(profile.chaseSound);
         stopSoundAll(profile.runSound);
+        stopSoundAll(profile.chaseSound2);
+        for (String s : profile.stopSounds) stopSoundAll(s);
+        ServerPlayer v = victim();
+        if (v != null && phase != 0) {
+            if (profile.distBar || profile.textEvery > 0) v.connection.send(new ClientboundSetActionBarTextPacket(Component.empty()));
+            if (profile.title != null) com.twixxel.stalker.event.Net.title(v, "", 0);
+            if (profile.clearDarkEnd && !com.twixxel.stalker.event.JumpScare.active(v.getUUID())) v.removeEffect(MobEffects.DARKNESS);
+        }
+        if (profile.smoke) smokePuff();
         discard();
+    }
+
+    /** Humo negro al desaparecer (twixxel:humo_negro_vendado del addon). */
+    private void smokePuff() {
+        if (level() instanceof net.minecraft.server.level.ServerLevel sl)
+            sl.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, getX(), getY() + getBbHeight() * 0.5, getZ(), 40, 0.3, getBbHeight() * 0.35, 0.3, 0.02);
+    }
+
+    /** Se acabo el tiempo: animacion "vete" (si tiene) y desaparece. */
+    private void startLeave() {
+        FieldProfile pr = profile;
+        phase = 7;
+        phaseTick = 0;
+        getNavigation().stop();
+        if (pr.leaveProp != null) setProp(pr.leaveProp, pr.leaveVal);
+        stopSoundAll(pr.chaseSound);
+        stopSoundAll(pr.chaseSound2);
+        ServerPlayer v = victim();
+        if (v != null) {
+            if (pr.distBar || pr.textEvery > 0) v.connection.send(new ClientboundSetActionBarTextPacket(Component.empty()));
+            if (pr.title != null) com.twixxel.stalker.event.Net.title(v, "", 0);
+            if (pr.clearDarkEnd) v.removeEffect(MobEffects.DARKNESS);
+        }
+    }
+
+    /** twixxel:anim (twxAnim2Tipos): 0 quieto, 1 corre, 2 escala, 3 gatea, 4 rompe, 5 arrastra. */
+    private void updateAnim() {
+        int rb = (int) getProp("rompe"), mv = (int) getProp("mov"), te = (int) getProp("techo");
+        int f = rb == 1 ? 4 : rb == 2 ? 5 : mv == 1 ? 2 : (mv == 2 || te == 2) ? 3
+                : (recentlyMoved(5) || (def.id.equals("criatura_sangre") && getProp("fase") == 2)) ? 1 : 0;
+        setProp("anim", f);
+    }
+
+    /** Altura libre como el addon (P40545): alto 0-9 y techo 0/1/2 (>=7 / 3-6 / <3); las entidades viejas (alto 0/1) siguen igual. */
+    private void updateAlto() {
+        StalkerDef.Prop ap = def.props.get("alto");
+        if (ap == null) return;
+        if (ap.max == null || ap.max < 9) {
+            setProp("alto", ceilingHeight() >= 3 ? 1 : 0);
+            return;
+        }
+        BlockPos b = BlockPos.containing(getX(), getY() + 0.5, getZ());
+        int c = 0;
+        for (int i = 0; i < 8; i++) {
+            BlockPos q = b.above(i);
+            if (!level().getBlockState(q).getCollisionShape(level(), q).isEmpty()) {
+                if (i == 0) c = 8;
+                break;
+            }
+            c++;
+        }
+        setProp("alto", c >= 8 ? 9 : c);
+        if (def.props.containsKey("techo")) setProp("techo", c >= 7 ? 0 : c >= 3 ? 1 : 2);
     }
 
     private void fieldTick() {
@@ -833,6 +909,10 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
             started = true;
             if (pr.waitSound != null && pr.waitRepeat == 0) {
                 playMusicToAll(pr.waitSound);
+            }
+            if (pr.floatY != 0) {                      // crack: flota sobre el suelo
+                setNoGravity(true);
+                setPos(getX(), getY() + pr.floatY, getZ());
             }
         }
         ServerPlayer p = phase == 0 ? nearestPlayer() : victim();
@@ -843,14 +923,22 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
             return;
         }
         phaseTick++;
+        if (def.props.containsKey("anim") && (def.id.equals("criatura_sangre") || def.id.equals("estrella_ojo"))) updateAnim();
+        if (phase == 0 && pr.spawnText != null && (phaseTick == 1 || phaseTick == 30 || phaseTick == 60))
+            p.connection.send(new ClientboundSetActionBarTextPacket(Component.literal(!com.twixxel.stalker.event.Lang.es() && pr.spawnTextEn != null ? pr.spawnTextEn : pr.spawnText)));
         if (pr.lightScare && tickCount % 4 == 0 && com.twixxel.stalker.event.SpawnHelper.nearLight((net.minecraft.server.level.ServerLevel) level(), p.blockPosition(), 2)) {
             lightAway(p);
             return;
         }
         switch (phase) {
             case 0: {   // espera
-                if (pr.stayTicks > 0 && tickCount > pr.stayTicks) {
+                if ((pr.stayTicks > 0 && tickCount > pr.stayTicks) || (pr.leaveFar > 0 && distanceTo(p) > pr.leaveFar)) {
                     stopMusic();
+                    if (pr.leaveProp != null || pr.smoke) {   // 7.6.6: animacion "vete" y humo
+                        if (victimId == null) victimId = p.getUUID();
+                        startLeave();
+                        return;
+                    }
                     discard();
                     return;
                 }
@@ -869,7 +957,7 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
                 }
                 boolean trig;
                 if (pr.gazeTicks > 0) {
-                    gaze = (pr.gazeHeights != null ? lookingBig(p) : looking(p, pr.gazeCos)) ? gaze + 1 : 0;
+                    gaze = (pr.gazeHeights != null ? lookingBig(p) : looking(p, pr.gazeCos)) ? gaze + 1 : (pr.gazeDecay > 0 ? Math.max(0, gaze - pr.gazeDecay) : 0);
                     trig = gaze >= pr.gazeTicks || (pr.triggerDist > 0 && distanceTo(p) <= pr.triggerDist);
                 } else if (pr.watchTicks > 0) {
                     trig = phaseTick >= pr.watchTicks || (pr.triggerDist > 0 && distanceTo(p) <= pr.triggerDist);
@@ -882,8 +970,9 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
                 if (pr.action == FieldProfile.Action.VANISH) {
                     int dark = pr.darkMin + (pr.darkMax > pr.darkMin ? random.nextInt(pr.darkMax - pr.darkMin + 1) : 0);
                     p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, dark, 0, false, false));
-                    p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, dark, 0, false, false));
+                    p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, pr.vanishBlind >= 0 ? pr.vanishBlind : dark, 0, false, false));
                     if (pr.vanishSound != null) playTo(p, pr.vanishSound);
+                    if (pr.smoke) smokePuff();
                     if (getDefId().equals("stalker_watcher")) com.twixxel.stalker.event.WatcherClock.arm2(p);
                     if (pr.followUp != null) com.twixxel.stalker.event.SpawnHelper.spawnChase(p, pr.followUp, true);
                     discard();
@@ -929,6 +1018,11 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
             case 6:     // pasos previos (hablar, tronar los huesos...)
                 stepTick(p);
                 return;
+            case 7:     // 7.6.6: se va (animacion "vete") y desaparece con humo
+                getNavigation().stop();
+                setDeltaMovement(0, getDeltaMovement().y, 0);
+                if (phaseTick >= pr.leaveTicks) finishField();
+                return;
             case 5:     // miron: asomado por la ventana
                 mironScene(p);
                 return;
@@ -945,8 +1039,42 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         if (profile.chaseSound != null) playAll(profile.chaseSound);
         if (profile.runSound != null) playTo(p, profile.runSound);
         if (profile.text != null) p.connection.send(new ClientboundSetActionBarTextPacket(Component.literal(chaseText())));
+        if (profile.title != null) com.twixxel.stalker.event.Net.title(p, chaseTitle(), 30);
         lastPos = position();
         stuck = 0;
+        crawlT = -100000;
+    }
+
+    private int crawlT = -100000;
+
+    private String chaseTitle() {
+        FieldProfile pr = profile;
+        return pr.titleEn != null && !com.twixxel.stalker.event.Lang.es() ? pr.titleEn : pr.title;
+    }
+
+    /** 7.6.6: barra de distancia, titulo, oscuridad periodica, pasos y gritos al gatear (perseguidores simples). */
+    private void chaseExtras(ServerPlayer v) {
+        FieldProfile pr = profile;
+        boolean es = com.twixxel.stalker.event.Lang.es();
+        if (pr.distBar && phaseTick % 10 == 0) {
+            int d = (int) Math.max(0, Math.round(distanceTo(v)));
+            String pre = !es && pr.distPreEn != null ? pr.distPreEn : pr.distPre;
+            String bar = (es ? "\u00a7fEst\u00e1 a " + d + " bloques de ti" : "\u00a7fIt is " + d + " blocks away from you");
+            v.connection.send(new ClientboundSetActionBarTextPacket(Component.literal(pre != null ? pre + bar : "\u00a7c" + bar)));
+        } else if (pr.textEvery > 0 && pr.text != null && phaseTick % pr.textEvery == 0) {
+            v.connection.send(new ClientboundSetActionBarTextPacket(Component.literal(chaseText())));
+        }
+        if (pr.title != null && phaseTick % 20 == 0) com.twixxel.stalker.event.Net.title(v, chaseTitle(), 30);
+        if (pr.darkEvery > 0 && phaseTick % pr.darkEvery == 0)
+            v.addEffect(new MobEffectInstance(MobEffects.DARKNESS, pr.darkLen, 0, false, false));
+        if (pr.footstep != null && pr.footstepEvery > 0 && phaseTick % pr.footstepEvery == 0) {
+            SoundEvent se = net.minecraftforge.registries.ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(pr.footstep));
+            if (se != null) level().playSound(null, getX(), getY(), getZ(), se, SoundSource.HOSTILE, 1.4f, 0.45f);
+        }
+        if (pr.crawlSound != null && (getProp("techo") >= 1 || getProp("mov") == 2) && phaseTick - crawlT >= pr.crawlEvery) {
+            crawlT = phaseTick;
+            playAll(pr.crawlSound);
+        }
     }
 
     private int rompeUntil = 0;
@@ -1119,6 +1247,10 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
                 v.addEffect(new MobEffectInstance(MobEffects.DARKNESS, pr.darkAfter, 0, false, false));
                 v.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, pr.darkAfter, 0, false, false));
             }
+            if (pr.leaveProp != null && pr.leaveTicks > 0) {   // 7.6.6: animacion "vete" antes de irse
+                startLeave();
+                return;
+            }
             finishField();
             return;
         }
@@ -1127,7 +1259,8 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
             return;
         }
         if (pr.windowScene && mironWindow(v)) return;
-        if (phaseTick % 10 == 0 && def.props.containsKey("alto")) setProp("alto", ceilingHeight() >= 3 ? 1 : 0);
+        if (phaseTick % 10 == 0 && def.props.containsKey("alto")) updateAlto();
+        chaseExtras(v);
         if (pr.darkDuring && phaseTick % 40 == 0) v.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0, false, false));
         if (pr.chaseSoundRepeat > 0 && phaseTick % pr.chaseSoundRepeat == 0) playAll(pr.chaseSound);
         if (pr.chaseSound2 != null && phaseTick == pr.chaseSound2At) playAll(pr.chaseSound2);
@@ -1363,7 +1496,7 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
         setNoGravity(false);
         noPhysics = false;
         setNoAi(false);
-        if (def.props.containsKey("alto")) setProp("alto", ceilingHeight() >= 3 ? 1 : 0);
+        if (def.props.containsKey("alto")) updateAlto();
         startFieldChase(p);
     }
 

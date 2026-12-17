@@ -70,7 +70,17 @@ public final class CfgList {
         {"escalera", "stalker de la escalera (minas)", "stairs stalker (mines)"},
         {"smiler_ventana", "tipo tímido (ventana 2x2)", "shy guy (2x2 window)"},
         {"envuelto_ventana", "el envuelto (ventana 1x2 o 2x2)", "the wrapped one (1x2 or 2x2 window)"},
-        {"envuelto_acerca", "el envuelto (se acerca, afuera)", "the wrapped one (comes closer, outside)"}
+        {"envuelto_acerca", "el envuelto (se acerca, afuera)", "the wrapped one (comes closer, outside)"},
+        {"creador", "El Creador", "The Creator"},
+        {"boiled", "The Boiled One", "The Boiled One"},
+        {"sangre", "La criatura de sangre", "The creature of blood"},
+        {"amarilla", "La criatura amarilla", "The yellow creature"},
+        {"estrella", "Estrella con ojo", "Star with an eye"},
+        {"screamer2", "La criatura gritante 2", "The Screaming Creature 2"},
+        {"atras", "El stalker de atras", "The stalker behind"},
+        {"crack1", "Crack 1", "Crack 1"},
+        {"crack2", "Crack 2", "Crack 2"},
+        {"locust", "The Locust (overworld)", "The Locust (overworld)"}
     };
 
     private CfgList() {

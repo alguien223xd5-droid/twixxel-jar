@@ -63,10 +63,15 @@ public final class StalkerConfig {
         return s.overworld().getDataStorage().computeIfAbsent(Data::load, Data::new, "twixxel_cfg");
     }
 
+    /** 7.6.6: claves cortas del menu para ids largos (como las del addon). */
+    private static final Map<String, String> ALIAS = Map.of("criatura_sangre", "sangre", "criatura_amarilla", "amarilla",
+            "estrella_ojo", "estrella", "the_locust", "locust");
+
     /** Minutos configurados para un stalker (id de entidad o clave corta); 0 = normal. */
     public static int minutes(String id) {
         if (id == null) return 0;
         String k = id.startsWith("stalker_") ? id.substring(8) : id;
+        k = ALIAS.getOrDefault(k, k);
         Integer v = MIN.get(k);
         return v == null ? 0 : Math.max(0, Math.min(CfgList.MAX_MIN, v));
     }

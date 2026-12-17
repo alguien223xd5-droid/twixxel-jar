@@ -223,6 +223,11 @@ public class CommonEvents {
                 nextField.put(e.getKey(), now + 200);       // no estas en una mina: revisa de nuevo en 10 s
                 continue;
             }
+            if ((p.overworldOnly && target.level().dimension() != net.minecraft.world.level.Level.OVERWORLD)
+                    || (p.outsideOnly && Houses.isInsideHouse(target))) {
+                nextField.put(e.getKey(), now + 200);       // 7.6.6: solo en el overworld / solo afuera
+                continue;
+            }
             if (e.getKey().equals("stalker_goat") && !PeleaEvent.active() && rnd.nextDouble() < PeleaEvent.CHANCE) {
                 // 20 %: la cabra aparece peleando con el spotted (y con el RUN un 30 % de las veces)
                 if (PeleaEvent.startNear(target, rnd.nextDouble() < 0.30 ? "trio" : "duelo", p.dist)) {
@@ -230,7 +235,10 @@ public class CommonEvents {
                     return true;
                 }
             }
-            if (p.spawnAround ? SpawnHelper.spawnAround(target, e.getKey(), p.dist[0]) : SpawnHelper.spawnGround(target, e.getKey(), p.dist)) {
+            boolean ok = p.spawnAround ? SpawnHelper.spawnAround(target, e.getKey(), p.dist[rnd.nextInt(p.dist.length)])
+                    : e.getKey().equals("stalker_atras") ? SpawnHelper.spawnBehind(target, e.getKey(), p.dist)    // los demas spawnBehind siguen como antes
+                    : SpawnHelper.spawnGround(target, e.getKey(), p.dist);
+            if (ok) {
                 if (e.getKey().equals("stalker_goat")) DuoFight.rollSpawn(now);     // 30 %: a los 3 s aparece el RUN y la cabra lo mata
                 nextField.put(e.getKey(), now + SpawnConfig.ticks(e.getKey(), p.natMinTicks, p.natMaxTicks, rnd));
                 return true;

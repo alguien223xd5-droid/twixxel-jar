@@ -33,7 +33,8 @@ public class StalkerCommands {
             "stalker_jester", "stalker_hello2", "stalker_grip", "stalker_vida", "stalker_door2", "stalker_miron", "stalker_tortura", "stalker_cueva",
             "stalker_hole", "stalker_agujero", "stalker_hello3", "hello_noche", "hello_cama", "stalker_bed", "stalker_luz", "stalker_redlight", "stalker_life", "stalker_run_pasillo", "stalker_puertas", "stalker_vigilante", "stalker_goat_door", "stalker_goat_jester", "pelea_spotted", "pelea_run", "goat_run",
             "sueno", "sueno_1", "sueno_2", "sueno_3", "sueno_4", "stalker_goat_puerta", "stalker_craneo", "stalker_trepador", "stalker_maebi", "stalker_lc", "stalker_goat_real2", "stalker_run_salafuera",
-            "stalker_goat_ventana2", "stalker_smiler_ventana", "stalker_vida_ventana", "stalker_envuelto", "stalker_watcher", "stalker_watcher2", "stalker_cuernos", "the_locust");
+            "stalker_goat_ventana2", "stalker_smiler_ventana", "stalker_vida_ventana", "stalker_envuelto", "stalker_watcher", "stalker_watcher2", "stalker_cuernos", "the_locust",
+            "creador", "boiled", "criatura_sangre", "criatura_amarilla", "estrella_ojo", "stalker_screamer2", "stalker_atras", "stalker_crack1", "stalker_crack2");
 
     @SubscribeEvent
     public void register(RegisterCommandsEvent event) {
@@ -154,7 +155,7 @@ public class StalkerCommands {
                 : type.equals("hello_noche") || type.equals("hello_cama") ? helloPhase(player, type)
                 : SpawnHelper.isSpecial(type) ? SpawnHelper.spawnSpecial(player, type)
                 : type.equals("stalker_door") ? SpawnHelper.spawnDoor(player)
-                : fp != null && fp.spawnAround ? SpawnHelper.spawnAround(player, type, fp.dist[0])
+                : fp != null && fp.spawnAround ? SpawnHelper.spawnAround(player, type, fp.dist[player.getRandom().nextInt(fp.dist.length)])
                 : fp != null && fp.spawnBehind ? SpawnHelper.spawnBehind(player, type, fp.dist)
                 : type.equals("bipedal") ? SpawnHelper.spawnBipedal(player)
                 : fp != null ? SpawnHelper.spawnGround(player, type, fp.dist)

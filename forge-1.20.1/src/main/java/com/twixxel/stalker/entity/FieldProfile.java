@@ -71,6 +71,12 @@ public final class FieldProfile {
         public String text, textEn;        // texto en pantalla (cada 10 ticks)
         public int[] crackAt = {};
         public String[] crackSnd = {};
+        public float crackShake = 0;       // temblor de camara con cada crujido
+        public int dark = 0;               // oscuridad al empezar el paso (ticks)
+        public float shake = 0;            // temblor al empezar el paso
+        public int shakeTicks = 0;
+        public String chat, chatEn;        // mensaje en el chat al empezar el paso
+        public String title, titleEn;      // titulo grande cada 20 ticks durante el paso
     }
 
     public java.util.List<Step> steps = new java.util.ArrayList<>();
@@ -80,6 +86,30 @@ public final class FieldProfile {
     public double gazeRange = 64;
     public double catchDy = 3;             // te alcanza aunque estes tantos bloques mas arriba
     public String textEn;                  // texto de la persecucion en ingles
+
+    // ---- 7.6.6 (Tanda 70): perseguidores simples (creador, boiled, sangre, amarilla, estrella, gritante 2, atras, crack, locust)
+    public double speed = 0;               // velocidad del addon en bloques/tick (0 = la de la config); 0.2806 = la config
+    public boolean distBar = false;        // barra "Esta a N bloques de ti" cada 10 ticks
+    public String distPre, distPreEn;      // texto antes de la distancia (creador: "NO DEBISTE SALUDAR..")
+    public String title, titleEn;          // titulo grande cada 20 ticks durante la persecucion
+    public int textEvery = 0;              // repite el texto de la persecucion cada N ticks
+    public int darkEvery = 0, darkLen = 0; // oscuridad cada N ticks durante la persecucion
+    public boolean clearDarkEnd = false;   // al terminar quita la oscuridad
+    public boolean outsideOnly = false;    // solo aparece si el jugador esta afuera (no en una casa)
+    public boolean overworldOnly = false;  // solo en el overworld
+    public double floatY = 0;              // flota N bloques sobre el suelo (sin gravedad): crack
+    public String[] stopSounds = {};       // sonidos que se cortan al terminar (los de los pasos previos)
+    public String spawnText, spawnTextEn;  // texto al aparecer (y a los 30 y 60 ticks)
+    public int gazeDecay = 0;              // al dejar de mirarlo la mirada baja N por tick (0 = vuelve a 0)
+    public int vanishBlind = -1;           // VANISH: ceguera (ticks); -1 = igual que la oscuridad
+    public String leaveProp;               // al irse (tiempo agotado): propiedad "vete"...
+    public int leaveVal, leaveTicks = 0;   // ...su valor y cuanto dura antes de desaparecer
+    public double leaveFar = 0;            // si te alejas mas de N bloques mientras espera, se va
+    public boolean smoke = false;          // humo negro al desaparecer
+    public String footstep;                // sonido vanilla de pasos durante la persecucion (locust: arana)
+    public int footstepEvery = 0;
+    public String crawlSound;              // grito al gatear o ir bajo techo (amarilla)
+    public int crawlEvery = 0;
 
     private static Step step(int ticks, int ticksEn, String prop, int val, String sound, String soundEn, String text, String textEn) {
         Step t = new Step();
@@ -212,18 +242,8 @@ public final class FieldProfile {
         p.darkDuring = true;
         ALL.put("stalker_maebi", p);
 
-        p = new FieldProfile();   // THE LOCUST (huevo): aparece quieto mirandote 2.5 s, grita y te persigue; el del sueño 3 lo maneja SuenoEvent
-        p.dist = new int[]{22, 20, 18, 16};
-        p.natural = false;
-        p.stayTicks = 1200;
-        p.triggerDist = 100;
-        p.steps.add(step(50, 50, "fase", 0, "stalker.goat_crawl_scream", "stalker.goat_crawl_scream", null, null));
-        p.runVal = 2;
-        p.runSound = "stalker.unknown_scream";
-        p.runSoundEvery = 140;
-        p.chaseTicks = 3600;
-        p.catchDist = 1.8;
-        ALL.put("the_locust", p);
+        // THE LOCUST: la 7.6.6 lo saca tambien en el overworld (y el huevo hace lo mismo); el del sueño 3 lo maneja SuenoEvent
+        ALL.put("the_locust", locust());
 
         p = new FieldProfile();   // "ESCAPA DE MI...": quieto mirandote; verle la cara 3 s -> se doblan todos los huesos (crujidos), voz + texto rojo y te persigue 59.5 s con su musica
         p.dist = new int[]{24, 22, 20, 18, 16};
@@ -635,5 +655,313 @@ public final class FieldProfile {
         p.darkAfter = 60;
         p.yawOffset = 0f;
         ALL.put("stalker_cueva_run", p);
+    }
+
+    // ------------------------------------------------------------------ 7.6.6: perseguidores simples (Tanda 70)
+
+    /** Alturas de mirada como Bs() del addon: la cabeza y el 80 % y 60 % del camino desde los pies. */
+    private static double[] eyes(double head) {
+        return new double[]{head, head * 0.8, head * 0.6};
+    }
+
+    private static int[] spread(int from, int to) {
+        int[] r = new int[to - from + 1];
+        for (int i = 0; i < r.length; i++) r[i] = from + i;
+        return r;
+    }
+
+    private static final String NO_VERME = "\u00a7cNo debiste verme", NO_VERME_EN = "\u00a7cYou shouldn't have seen me";
+
+    /** The Locust del overworld (P54443): espera, a 5 bloques se dobla y te persigue 566 t con su musica; mata con su OJS. */
+    private static FieldProfile locust() {
+        FieldProfile p = new FieldProfile();
+        p.dist = spread(25, 40);
+        p.spawnAround = true;
+        p.outsideOnly = true;
+        p.overworldOnly = true;
+        p.stayTicks = 7200;
+        p.leaveFar = 120;
+        p.waitSound = "stalker.creador_chase";     // el addon pone este audio al aparecer (Ie)
+        p.triggerDist = 5;
+        Step s = step(48, 48, "fase", 5, null, null, null, null);
+        s.crackAt = new int[]{4, 12, 20};
+        s.crackSnd = new String[]{"stalker.js_crack1", "stalker.js_crack2", "stalker.js_crack3"};
+        s.crackShake = 0.4f;
+        p.steps.add(s);
+        p.runVal = 2;
+        p.chaseSound = "stalker.locust_chase";
+        p.chaseSoundRepeat = 283;
+        p.chaseTicks = 566;
+        p.speed = 0.28;
+        p.catchDist = 2.2;
+        p.distBar = true;
+        p.footstep = "minecraft:entity.spider.step";
+        p.footstepEvery = 9;
+        p.leaveProp = "fase";
+        p.leaveVal = 3;
+        p.leaveTicks = 12;
+        p.yawOffset = 0f;
+        p.smoke = true;
+        p.natMinTicks = min(30);
+        p.natMaxTicks = min(45);
+        return p;
+    }
+
+    static {
+        FieldProfile p;
+
+        p = new FieldProfile();   // EL CREADOR (P53144): afuera, a 30-45 bl; mirarlo 2 s o acercarte a 5 -> "Hola", se dobla y te persigue 60 s
+        p.dist = spread(30, 45);
+        p.spawnAround = true;
+        p.outsideOnly = true;
+        p.overworldOnly = true;
+        p.stayTicks = 7200;
+        p.leaveFar = 120;
+        p.triggerDist = 5;
+        p.gazeTicks = 40;
+        p.gazeCos = 0.975;
+        p.gazeHeights = eyes(1.7);
+        p.gazeDecay = 2;
+        Step cr1 = step(50, 50, "fase", 1, "stalker.peek_hola", "stalker.peek_hi", null, null);
+        cr1.chat = "\u00a74<El Creador> Hola";
+        cr1.chatEn = "\u00a74<The Creator> Hello";
+        Step cr2 = step(34, 34, "fase", 2, "stalker.vendado_huesos", null, null, null);
+        cr2.dark = 1280;
+        cr2.shake = 0.6f;
+        cr2.shakeTicks = 24;
+        cr2.crackAt = new int[]{2, 12, 20};
+        cr2.crackSnd = new String[]{"stalker.js_crack1", "stalker.js_crack2", "stalker.js_crack3"};
+        p.steps.add(cr1);
+        p.steps.add(cr2);
+        p.runVal = 3;
+        p.chaseSound = "stalker.creador_chase";
+        p.chaseTicks = 1200;
+        p.speed = 0.3;
+        p.catchDist = 1.6;
+        p.distBar = true;
+        p.distPre = "\u00a74NO DEBISTE SALUDAR.. ";
+        p.distPreEn = "\u00a74YOU SHOULDN'T HAVE SAID HI.. ";
+        p.darkEvery = 200;
+        p.darkLen = 260;
+        p.clearDarkEnd = true;
+        p.leaveProp = "fase";
+        p.leaveVal = 4;
+        p.leaveTicks = 40;
+        p.yawOffset = 0f;
+        p.smoke = true;
+        p.natMinTicks = min(10);
+        p.natMaxTicks = min(20);
+        ALL.put("creador", p);
+
+        p = new FieldProfile();   // THE BOILED ONE (P53651): afuera, a 14-26 bl; a 2.5 bl truena (5 crujidos) y te persigue 32.5 s
+        p.dist = spread(14, 26);
+        p.spawnAround = true;
+        p.outsideOnly = true;
+        p.overworldOnly = true;
+        p.stayTicks = 7200;
+        p.leaveFar = 120;
+        p.waitSound = "stalker.boiled_aparece";
+        p.triggerDist = 2.5;
+        Step bo = step(52, 52, "fase", 1, null, null, null, null);
+        bo.crackAt = new int[]{3, 11, 19, 28, 35};
+        bo.crackSnd = new String[]{"stalker.js_crack1", "stalker.js_crack2", "stalker.js_crack3", "stalker.js_crack2", "stalker.js_crack1"};
+        bo.crackShake = 0.35f;
+        p.steps.add(bo);
+        p.runVal = 2;
+        p.chaseSound = "stalker.boiled_chase";
+        p.chaseTicks = 650;
+        p.speed = 0.32;
+        p.catchDist = 1.7;
+        p.distBar = true;
+        p.leaveProp = "fase";
+        p.leaveVal = 3;
+        p.leaveTicks = 40;
+        p.yawOffset = 0f;
+        p.smoke = true;
+        p.natMinTicks = min(30);
+        p.natMaxTicks = min(45);
+        ALL.put("boiled", p);
+
+        p = new FieldProfile();   // CRIATURA DE SANGRE (P55477): a 16-28 bl; mirarla 3 s o acercarte a 2.5 -> habla 6 s y te persigue 43 s
+        p.dist = spread(16, 28);
+        p.spawnAround = true;
+        p.overworldOnly = true;
+        p.stayTicks = 12000;
+        p.leaveFar = 140;
+        p.waitSound = "stalker.sangre_aparece";
+        p.triggerDist = 2.5;
+        p.gazeTicks = 60;
+        p.gazeCos = 0.975;
+        p.gazeHeights = new double[]{5.3, 2.6, 2.1, 1.6};
+        Step sa = step(120, 120, "fase", 1, "stalker.sangre_voz", "stalker.sangre_voz_en", null, null);
+        sa.chat = "\u00a74La criatura de sangre: \u00a7cla humanidad no sirve, corre lejos de m\u00ed";
+        sa.chatEn = "\u00a74The creature of blood: \u00a7chumanity is useless, run far away from me";
+        p.steps.add(sa);
+        p.runVal = 2;
+        p.chaseSound = "stalker.sangre_chase";
+        p.chaseTicks = 867;
+        p.speed = 0.28;
+        p.catchDist = 1.8;
+        p.distBar = true;
+        p.title = "\u00a74\u00a7lCORRE LEJOS DE M\u00cd";
+        p.titleEn = "\u00a74\u00a7lRUN FAR AWAY FROM ME";
+        p.yawOffset = 0f;
+        p.smoke = true;
+        p.natMinTicks = min(45);
+        p.natMaxTicks = min(45);
+        ALL.put("criatura_sangre", p);
+
+        p = new FieldProfile();   // CRIATURA AMARILLA (P55781): gigante; mirarla 5 s o acercarte a 5.5 -> truena 2.7 s y te persigue 43 s
+        p.dist = spread(16, 28);
+        p.spawnAround = true;
+        p.overworldOnly = true;
+        p.stayTicks = 12000;
+        p.leaveFar = 140;
+        p.waitSound = "stalker.amarilla_aparece";
+        p.triggerDist = 5.5;
+        p.gazeTicks = 100;
+        p.gazeCos = 0.975;
+        p.gazeHeights = new double[]{5.3, 2.6, 2.1, 1.6};
+        Step am = step(54, 54, "fase", 1, null, null, null, null);
+        am.crackAt = new int[]{6, 18, 30, 40};
+        am.crackSnd = new String[]{"stalker.run_crack_1", "stalker.run_crack_1", "stalker.run_crack_1", "stalker.run_crack_1"};
+        p.steps.add(am);
+        p.runVal = 2;
+        p.chaseSound = "stalker.amarilla_chase";
+        p.chaseTicks = 867;
+        p.speed = 0.281;
+        p.catchDist = 1.8;
+        p.distBar = true;
+        p.title = "\u00a74\u00a7lCORRE";
+        p.titleEn = "\u00a74\u00a7lRUN";
+        p.runSound = "stalker.hello_run";          // en espanol usa hello_run_es solo
+        p.runSoundEvery = 100;
+        p.crawlSound = "stalker.js_goat";
+        p.crawlEvery = 160;
+        p.yawOffset = 0f;
+        p.smoke = true;
+        p.natMinTicks = min(20);
+        p.natMaxTicks = min(35);
+        ALL.put("criatura_amarilla", p);
+
+        p = new FieldProfile();   // ESTRELLA CON OJO (P60301): mirarla 5 s o acercarte a 3 -> voz "No debiste verme" y te persigue 46 s a oscuras
+        p.dist = new int[]{20, 16, 24, 13, 28};
+        p.spawnAround = true;
+        p.overworldOnly = true;
+        p.stayTicks = 3600;
+        p.triggerDist = 3;
+        p.gazeTicks = 100;
+        p.gazeCos = 0.975;
+        p.gazeHeights = new double[]{3.1, 2.5, 1.9};
+        p.gazeDecay = 1;
+        Step eo = step(50, 50, "fase", 1, "stalker.estrella_voz_es", "stalker.estrella_voz_en", NO_VERME, NO_VERME_EN);
+        eo.dark = 120;
+        p.steps.add(eo);
+        p.runVal = 1;                               // el addon no cambia la fase al perseguir
+        p.chaseSound = "stalker.estrella_musica";
+        p.chaseTicks = 920;
+        p.speed = 0.2806;
+        p.catchDist = 1.9;
+        p.catchDy = 4;
+        p.text = NO_VERME;
+        p.textEn = NO_VERME_EN;
+        p.textEvery = 10;
+        p.darkEvery = 40;
+        p.darkLen = 80;
+        p.clearDarkEnd = true;
+        p.stopSounds = new String[]{"stalker.estrella_voz_es", "stalker.estrella_voz_en"};
+        p.yawOffset = 0f;
+        p.smoke = true;
+        p.natMinTicks = min(45);
+        p.natMaxTicks = min(45);
+        ALL.put("estrella_ojo", p);
+
+        p = new FieldProfile();   // CRIATURA GRITANTE 2 (P60034): "te sientes vigilado"; mirarla 1 s o acercarte a 4 -> grita y te persigue a oscuras
+        p.dist = new int[]{22, 18, 26, 14, 30};
+        p.spawnAround = true;
+        p.overworldOnly = true;
+        p.stayTicks = 2400;
+        p.spawnText = "\u00a7cTe sientes vigilado por alguien...";
+        p.spawnTextEn = "\u00a7cYou feel watched by someone...";
+        p.triggerDist = 4;
+        p.gazeTicks = 20;
+        p.gazeCos = 0.975;
+        p.gazeHeights = new double[]{3.6, 1.65, 1.3, 1.0};
+        p.gazeDecay = 2;
+        Step g1 = step(10, 10, "fase", 0, null, null, NO_VERME, NO_VERME_EN);
+        g1.dark = 10 + 386 * 2 + 40;
+        Step g2 = step(70, 70, "fase", 1, "stalker.gritante2_chase", null, NO_VERME, NO_VERME_EN);
+        p.steps.add(g1);
+        p.steps.add(g2);
+        p.runVal = 2;                               // acecho; corre segun la velocidad (como en el addon)
+        p.chaseSound2 = "stalker.gritante2_chase"; // el grito se repite a los 386 t de empezar
+        p.chaseSound2At = 386 - 70;
+        p.chaseTicks = 386 * 2 - 70;
+        p.speed = 0.2806;
+        p.catchDist = 1.7;
+        p.text = NO_VERME;
+        p.textEn = NO_VERME_EN;
+        p.textEvery = 10;
+        p.darkEvery = 40;
+        p.darkLen = 80;
+        p.clearDarkEnd = true;
+        p.stopSounds = new String[]{"stalker.gritante2_chase"};
+        p.smoke = true;
+        p.natMinTicks = min(45);
+        p.natMaxTicks = min(45);
+        ALL.put("stalker_screamer2", p);
+
+        p = new FieldProfile();   // EL STALKER DE ATRAS (P57813): musica y "CORRE"; al segundo aparece 10 bl detras y te persigue 25 s (motor del RUN)
+        p.dist = new int[]{10, 9, 11, 8, 12};
+        p.spawnBehind = true;
+        p.stayTicks = 0;
+        p.triggerDist = 1000;
+        Step at = step(20, 20, "fase", 0, "stalker.atras_musica", null, "\u00a7cCorrer no te servir\u00e1 de nada", "\u00a7cRunning won't help you");
+        at.dark = 514 + 40;
+        at.title = "\u00a74\u00a7lCORRE";
+        at.titleEn = "\u00a74\u00a7lRUN";
+        p.steps.add(at);
+        p.runVal = 2;
+        p.chaseTicks = 514 - 20;
+        p.catchDist = 2.0;
+        p.runSound = "stalker.atras_pasos";
+        p.runSoundEvery = 107;
+        p.text = "\u00a7cCorrer no te servir\u00e1 de nada";
+        p.textEn = "\u00a7cRunning won't help you";
+        p.textEvery = 20;
+        p.title = "\u00a74\u00a7lCORRE";
+        p.titleEn = "\u00a74\u00a7lRUN";
+        p.darkDuring = true;
+        p.clearDarkEnd = true;
+        p.stopSounds = new String[]{"stalker.atras_musica"};
+        p.yawOffset = 0f;
+        p.smoke = true;
+        p.natMinTicks = min(40);
+        p.natMaxTicks = min(45);
+        ALL.put("stalker_atras", p);
+
+        // CRACK 1 y 2 (P47119): aparecen a 6-11 bl flotando, suena un crujido; mirarlo 3 s o acercarte a 2 -> crujido, oscuridad 10 s y se va
+        for (String id : new String[]{"stalker_crack1", "stalker_crack2"}) {
+            p = new FieldProfile();
+            p.dist = spread(6, 11);
+            p.spawnAround = true;
+            p.floatY = 1;
+            p.stayTicks = 6000;
+            p.waitSound = "stalker.js_crack1";
+            p.action = Action.VANISH;
+            p.triggerDist = 2;
+            p.gazeTicks = 60;
+            p.gazeCos = 0.95;
+            p.gazeHeights = new double[]{1.75};
+            p.gazeRange = 48;
+            p.vanishSound = "stalker.js_crack2";
+            p.darkMin = 200;
+            p.darkMax = 200;
+            p.vanishBlind = 40;
+            p.smoke = true;
+            p.natMinTicks = id.endsWith("1") ? min(10) : min(15);
+            p.natMaxTicks = id.endsWith("1") ? min(15) : min(30);
+            ALL.put(id, p);
+        }
     }
 }
