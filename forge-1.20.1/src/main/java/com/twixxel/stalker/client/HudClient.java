@@ -46,6 +46,33 @@ public final class HudClient {
         }
     }
 
+    private static long fadeStart;
+    private static int fadeIn, fadeHold, fadeOut, fadeRgb;
+
+    /** Fundido a pantalla completa (camera fade del addon). Tiempos en segundos, color 0-255. */
+    public static void fade(float in, float hold, float out, int r, int g, int b) {
+        fadeStart = System.currentTimeMillis();
+        fadeIn = Math.max(0, (int) (in * 1000));
+        fadeHold = Math.max(0, (int) (hold * 1000));
+        fadeOut = Math.max(0, (int) (out * 1000));
+        fadeRgb = (r << 16) | (g << 8) | b;
+    }
+
+    private static void renderFade(GuiGraphics g, int w, int h, long now) {
+        if (fadeStart == 0) return;
+        long e = now - fadeStart;
+        float a;
+        if (e < fadeIn) a = e / (float) fadeIn;
+        else if (e < fadeIn + fadeHold) a = 1f;
+        else if (e < fadeIn + fadeHold + fadeOut) a = 1f - (e - fadeIn - fadeHold) / (float) fadeOut;
+        else {
+            fadeStart = 0;
+            return;
+        }
+        int al = Math.max(0, Math.min(255, (int) (a * 255)));
+        if (al > 0) g.fill(0, 0, w, h, (al << 24) | fadeRgb);
+    }
+
     public static void foto(String name) {
         foto = name == null || name.equals("off") ? "" : name;
     }
@@ -53,6 +80,7 @@ public final class HudClient {
     private static void render(GuiGraphics g, int w, int h) {
         Minecraft mc = Minecraft.getInstance();
         long now = System.currentTimeMillis();
+        renderFade(g, w, h, now);
         if (!foto.isEmpty()) {
             int iw = 512, ih = 380;
             double k = Math.min(w / (double) iw, h / (double) ih);
@@ -88,6 +116,7 @@ public final class HudClient {
             prevCam = null;
             title = "";
             foto = "";
+            fadeStart = 0;
         }
     }
 

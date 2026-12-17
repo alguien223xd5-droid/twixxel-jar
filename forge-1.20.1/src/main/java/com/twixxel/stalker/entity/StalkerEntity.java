@@ -446,7 +446,7 @@ public class StalkerEntity extends PathfinderMob implements GeoEntity, Molang.Co
 
     private void serverTick() {
         if (scripted) return;
-        if (loadedFromDisk && (def.id.startsWith("stalker_glass_") || def.id.equals("stalker_bedscene") || def.id.equals("stalker_life") || def.id.equals("stalker_run_pasillo") || def.id.equals("stalker_run_bedpeek") || def.id.equals("stalker_bed") || def.id.equals("stalker_puertas") || def.id.equals("stalker_puertas_cuerpo") || def.id.equals("stalker_puertas_mano") || def.id.equals("stalker_vigilante") || def.id.equals("stalker_goat_door"))) {
+        if (loadedFromDisk && (def.id.equals("jumpscare") || def.id.startsWith("js_") || def.id.startsWith("stalker_glass_") || def.id.equals("stalker_bedscene") || def.id.equals("stalker_life") || def.id.equals("stalker_run_pasillo") || def.id.equals("stalker_run_bedpeek") || def.id.equals("stalker_bed") || def.id.equals("stalker_puertas") || def.id.equals("stalker_puertas_cuerpo") || def.id.equals("stalker_puertas_mano") || def.id.equals("stalker_vigilante") || def.id.equals("stalker_goat_door"))) {
             discard();
             return;
         }

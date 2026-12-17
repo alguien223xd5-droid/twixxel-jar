@@ -64,7 +64,17 @@ public final class JumpScare {
         Ojs ojs;
         String ojsId;
         double ojsFree;
+        String model;
     }
+
+    /** Sonidos que se cortan un rato despues de la escena (campo "stop" de la escena; en el addon: stopsound a los 30 ticks). */
+    private static final class Stop {
+        UUID pid;
+        java.util.List<String> ids;
+        int left;
+    }
+
+    private static final List<Stop> STOPS = new ArrayList<>();
 
     private static final Map<UUID, St> ACTIVE = new HashMap<>();
 
@@ -126,11 +136,25 @@ public final class JumpScare {
         return com.twixxel.stalker.event.Lang.es();
     }
 
-    private static String modelOf(String id) {
+    /** Nombres de las escenas de jumpscares.json (para el comando de prueba). */
+    public static java.util.Set<String> sceneNames() {
+        return scenes().keySet();
+    }
+
+    /** Escena que usa cada stalker (igual que s3 del addon 7.6.6). Publico para que los eventos nuevos lo consulten. */
+    public static String modelOf(String id) {
         if (id == null) return "run";
+        // 7.6.6: escenas con titere propio (js_vendado, js_doctor...)
+        if (id.equals("estrella_ojo")) return "estrella";
+        if (id.startsWith("vendado_")) return "vendado";
+        if (id.startsWith("doctor_nowhere")) return "doctor";
+        if (id.equals("creador")) return "creador";
+        if (id.equals("boiled")) return "boiled";
+        if (id.equals("criatura_sangre")) return "sangre";
+        if (id.equals("criatura_amarilla")) return "amarilla";
         switch (id) {                                          // igual que jsModelOf del addon
             case "stalker_run_sueno": return "run_sueno";
-            case "stalker_evil": return "evil";
+            case "stalker_evil": return "run_evil";              // 7.6.6: antes era "evil"
             case "stalker_goatevil": return "goatevil";
             case "stalker_quad_red": return "quad_red";
             case "stalker_goat": return "goat";
@@ -234,10 +258,30 @@ public final class JumpScare {
         if (p == null || ACTIVE.containsKey(p.getUUID()) || !p.isAlive()) return;
         if (Linterna.blocksKill(p, defId)) return;              // un aturdido cerca: no te mata
         if (OJS.containsKey(defId) && killOjs(p, defId)) return;
+        startScene(p, modelOf(defId), defId);
+    }
+
+    /**
+     * Prueba / uso directo: arranca la escena por su nombre (vendado, boiled, run_evil...) o, si no es una escena, por el
+     * id del stalker (stalker_lc, creador...). Al terminar te mata igual que kill. Devuelve false si no existe.
+     */
+    public static boolean scene(ServerPlayer p, String name) {
+        if (p == null || ACTIVE.containsKey(p.getUUID()) || !p.isAlive()) return false;
+        if (scenes().has(name)) {
+            startScene(p, name, "comando");
+            return true;
+        }
+        if (!TwixxelMod.TYPES.containsKey(name)) return false;
+        kill(p, name);
+        return true;
+    }
+
+    private static void startScene(ServerPlayer p, String model, String defId) {
         JsonObject all = scenes();
-        String model = modelOf(defId);
-        JsonObject sc = all.has(model) ? all.getAsJsonObject(model) : all.getAsJsonObject("run");
-        TwixxelMod.LOGGER.info("JumpScare: mata {} -> escena '{}' (js={})", defId, all.has(model) ? model : "run", sc == null ? -1 : sc.get("n").getAsInt());
+        if (!all.has(model)) model = "run";
+        JsonObject sc = all.getAsJsonObject(model);
+        String entId = sc != null && sc.has("ent") ? sc.get("ent").getAsString() : "jumpscare";
+        TwixxelMod.LOGGER.info("JumpScare: mata {} -> escena '{}' ({}, js={})", defId, model, entId, sc == null ? -1 : sc.get("n").getAsInt());
         ServerLevel l = p.serverLevel();
         if (sc == null) {
             p.kill();
@@ -247,6 +291,7 @@ public final class JumpScare {
         s.pid = p.getUUID();
         s.level = l;
         s.sc = sc;
+        s.model = model;
         s.eye = p.getEyePosition();
         s.feet = p.position();
         s.yaw = p.getYRot();
@@ -260,7 +305,8 @@ public final class JumpScare {
         s.freeR = free(l, p, s.eye, new Vec3(s.rx, 0, s.rz), 3);
         s.freeL = free(l, p, s.eye, new Vec3(-s.rx, 0, -s.rz), 3);
         s.freeUp = free(l, p, s.eye, new Vec3(0, 1, 0), 3);
-        s.ent = SpawnHelper.createScripted(l, "jumpscare", s.eye, s.yaw);
+        s.ent = SpawnHelper.createScripted(l, entId, s.eye, s.yaw);    // titere: "jumpscare" o el propio (js_vendado...)
+        if (s.ent == null && !entId.equals("jumpscare")) s.ent = SpawnHelper.createScripted(l, "jumpscare", s.eye, s.yaw);
         if (s.ent == null) {
             p.kill();
             return;
@@ -517,11 +563,10 @@ public final class JumpScare {
                 s.shakeAmp = Math.min(4, e.get(2).getAsDouble()) * .06;
                 s.shakeUntil = s.t + (int) Math.round(e.get(3).getAsDouble() * 20);
                 return;
-            case "fade": {
-                int ticks = (int) Math.round((e.get(3).getAsDouble() + e.get(4).getAsDouble()) * 20) + 10;
-                p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, Math.max(10, ticks), 0, false, false));   // aproximacion: negro
+            case "fade":                                        // camera fade del addon: entrada, se queda, salida, color
+                Net.fade(p, e.get(2).getAsFloat(), e.get(3).getAsFloat(), e.get(4).getAsFloat(),
+                        e.size() > 5 ? e.get(5).getAsInt() : 0, e.size() > 6 ? e.get(6).getAsInt() : 0, e.size() > 7 ? e.get(7).getAsInt() : 0);
                 return;
-            }
             case "title":
                 Net.title(p, e.get(es() ? 2 : 3).getAsString(), 35);
                 return;
@@ -538,6 +583,15 @@ public final class JumpScare {
         }
         if (s.camSent) p.connection.send(new ClientboundSetCameraPacket(p));
         if (s.rig != null && s.rig.isAlive()) s.rig.discard();
+        if (s.sc != null && !"goatevil".equals(s.model) && !"vida".equals(s.model)) Net.fade(p, 0, 0, .3f, 0, 0, 0);   // como d3 del addon
+        if (s.sc != null && s.sc.has("stop")) {
+            Stop st = new Stop();
+            st.pid = p.getUUID();
+            st.ids = new ArrayList<>();
+            for (var el : s.sc.getAsJsonArray("stop")) st.ids.add(el.getAsString());
+            st.left = 30;
+            STOPS.add(st);
+        }
         restoreGear(p);
         p.setInvulnerable(s.wasInvulnerable);
         for (var ef : new net.minecraft.world.effect.MobEffect[]{MobEffects.INVISIBILITY, MobEffects.NIGHT_VISION, MobEffects.MOVEMENT_SLOWDOWN, MobEffects.JUMP, MobEffects.BLINDNESS})
@@ -553,9 +607,21 @@ public final class JumpScare {
 
     @SubscribeEvent
     public void onTick(TickEvent.ServerTickEvent ev) {
-        if (ev.phase != TickEvent.Phase.END || ACTIVE.isEmpty()) return;
+        if (ev.phase != TickEvent.Phase.END || (ACTIVE.isEmpty() && STOPS.isEmpty())) return;
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (server == null) return;
+        for (var it = STOPS.iterator(); it.hasNext(); ) {
+            Stop st = it.next();
+            if (--st.left > 0) continue;
+            it.remove();
+            ServerPlayer sp = server.getPlayerList().getPlayer(st.pid);
+            if (sp == null) continue;
+            for (String id : st.ids) {
+                var r = TwixxelMod.SOUND_EVENTS.get(TwixxelMod.loc(id));
+                SoundEvent se = r != null ? r.get() : BedHide.se(id);
+                if (se != null) sp.connection.send(new net.minecraft.network.protocol.game.ClientboundStopSoundPacket(se.getLocation(), null));
+            }
+        }
         for (St s : new ArrayList<>(ACTIVE.values())) {
             ServerPlayer p = server.getPlayerList().getPlayer(s.pid);
             if (p == null || !p.isAlive()) {

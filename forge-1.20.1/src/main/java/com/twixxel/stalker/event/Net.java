@@ -169,6 +169,44 @@ public final class Net {
         for (ServerPlayer p : l.players()) if (p.position().distanceTo(at) <= r) shake(p, amp, ticks);
     }
 
+    /** Servidor -> cliente: fundido de color a pantalla completa (camera fade del addon): entrada, quieto, salida (segundos), RGB 0-255. */
+    public static final class Fade {
+        final float in, hold, out;
+        final int r, g, b;
+
+        Fade(float in, float hold, float out, int r, int g, int b) {
+            this.in = in;
+            this.hold = hold;
+            this.out = out;
+            this.r = r;
+            this.g = g;
+            this.b = b;
+        }
+
+        static void enc(Fade m, FriendlyByteBuf b) {
+            b.writeFloat(m.in);
+            b.writeFloat(m.hold);
+            b.writeFloat(m.out);
+            b.writeByte(m.r);
+            b.writeByte(m.g);
+            b.writeByte(m.b);
+        }
+
+        static Fade dec(FriendlyByteBuf b) {
+            return new Fade(b.readFloat(), b.readFloat(), b.readFloat(), b.readUnsignedByte(), b.readUnsignedByte(), b.readUnsignedByte());
+        }
+
+        static void handle(Fade m, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                    () -> () -> com.twixxel.stalker.client.HudClient.fade(m.in, m.hold, m.out, m.r, m.g, m.b)));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    public static void fade(ServerPlayer p, float in, float hold, float out, int r, int g, int b) {
+        CH.send(PacketDistributor.PLAYER.with(() -> p), new Fade(in, hold, out, r & 255, g & 255, b & 255));
+    }
+
     /** Servidor -> cliente: texto grande rojo/multiplicado (twxc) o imagen a pantalla completa (twxf). */
     public static final class Hud {
         final boolean isFoto, calm;
@@ -287,6 +325,8 @@ public final class Net {
         CH.registerMessage(6, CelVideo.class, CelVideo::enc, CelVideo::dec, CelVideo::handle,
                 java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CH.registerMessage(7, Cam.class, Cam::enc, Cam::dec, Cam::handle,
+                java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CH.registerMessage(8, Fade.class, Fade::enc, Fade::dec, Fade::handle,
                 java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CH.registerMessage(0, OpenChoice.class, OpenChoice::enc, OpenChoice::dec, OpenChoice::handle,
                 java.util.Optional.of(NetworkDirection.PLAY_TO_CLIENT));

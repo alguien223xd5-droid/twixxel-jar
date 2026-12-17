@@ -21,6 +21,7 @@ import java.util.List;
 /**
  * /twixxel prop <entidades> <nombre> <valor>   -> cambia una propiedad "twixxel:*" (fase, lado, run, mov...)
  * /twixxel event <bipedal|stalker_evil|stalker_goatevil|stalker_quad_red> [jugador]
+ * /twixxel jumpscare <escena|id de stalker> [jugador]   -> prueba un jumpscare (te mata al final)
  */
 public class StalkerCommands {
     private static final List<String> EVENTS = List.of("bipedal", "stalker_evil", "stalker_goatevil", "stalker_quad_red",
@@ -65,7 +66,24 @@ public class StalkerCommands {
                                 .suggests((c, b) -> SharedSuggestionProvider.suggest(EVENTS, b))
                                 .executes(c -> runEvent(c, c.getSource().getPlayerOrException()))
                                 .then(Commands.argument("player", EntityArgument.player())
-                                        .executes(c -> runEvent(c, EntityArgument.getPlayer(c, "player")))))));
+                                        .executes(c -> runEvent(c, EntityArgument.getPlayer(c, "player"))))))
+                // prueba de jumpscares: escena (vendado, boiled, run_evil...) o id de stalker (creador, stalker_lc...); te mata al final
+                .then(Commands.literal("jumpscare")
+                        .then(Commands.argument("escena", StringArgumentType.word())
+                                .suggests((c, b) -> SharedSuggestionProvider.suggest(JumpScare.sceneNames(), b))
+                                .executes(c -> jumpscare(c, c.getSource().getPlayerOrException()))
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .executes(c -> jumpscare(c, EntityArgument.getPlayer(c, "player")))))));
+    }
+
+    private static int jumpscare(CommandContext<CommandSourceStack> ctx, ServerPlayer player) {
+        String name = StringArgumentType.getString(ctx, "escena");
+        if (!JumpScare.scene(player, name)) {
+            ctx.getSource().sendFailure(Component.literal("Jumpscare desconocido o ya en curso: " + name));
+            return 0;
+        }
+        ctx.getSource().sendSuccess(() -> Component.literal("Jumpscare: " + name + " -> " + player.getGameProfile().getName()), true);
+        return 1;
     }
 
     private static int opcion(CommandSourceStack src, boolean calma, boolean on) {
