@@ -84,6 +84,14 @@ public final class VendadoEvent {
         return false;
     }
 
+    /** Tanda 77: los vendados en el mundo (titeres del evento y los que persiguen), para la pelea con el Creador. */
+    public static List<StalkerEntity> entities() {
+        List<StalkerEntity> out = new ArrayList<>();
+        for (St s : LIST) if (s.e != null && s.e.isAlive()) out.add(s.e);
+        for (StalkerEntity s : StalkerEntity.ACTIVE) if (s.isAlive() && s.getDefId().startsWith("vendado_") && !out.contains(s)) out.add(s);
+        return out;
+    }
+
     private static int rint(int a, int b) {
         return a + RND.nextInt(b - a + 1);
     }

@@ -86,7 +86,7 @@ public final class CreadorVsVendado extends GoreFight {
         if (l == null) return;
         for (StalkerEntity M : StalkerEntity.ACTIVE) {
             if (!M.isAlive() || M.isScripted() || M.level() != l || !"creador".equals(M.getDefId()) || M.fieldPhase() == 7) continue;
-            for (StalkerEntity S : StalkerEntity.ACTIVE) {
+            for (StalkerEntity S : VendadoEvent.entities()) {
                 if (!S.isAlive() || S.level() != l || !VENDADOS.contains(S.getDefId()) || S.distanceTo(M) > 48) continue;
                 double x = (M.getX() + S.getX()) / 2, z = (M.getZ() + S.getZ()) / 2;
                 Vec3 c = new Vec3(x, suelo(l, x, Math.max(M.getY(), S.getY()), z), z);
