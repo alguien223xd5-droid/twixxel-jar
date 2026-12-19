@@ -336,7 +336,7 @@ public abstract class GoreFight {
     // ------------------------------------------------------------------ eventos
 
     /** Se registra en TwixxelMod: lleva las dos peleas, los huevos y la limpieza. */
-    public static final class Events {
+    public static final class GoreFightEvents {
         @SubscribeEvent
         public void onTick(TickEvent.ServerTickEvent ev) {
             if (ev.phase != TickEvent.Phase.END) return;

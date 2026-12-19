@@ -186,8 +186,8 @@ public class TwixxelMod {
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.GoatBedEvent());
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.ClosetGoatEvent());
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.RoofGoatEvent());
-        MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.GoreFight.Events());   // Tanda 76 (G8)
-        MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.PagaOMuere.Events());  // Tanda 78 (G10)
+        MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.GoreFight.GoreFightEvents());   // Tanda 76 (G8)
+        MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.PagaOMuere.PagaOMuereEvents());  // Tanda 78 (G10)
         MinecraftForge.EVENT_BUS.register(new com.twixxel.stalker.event.GunHandler());          // Tanda 79 (G11)
     }
 

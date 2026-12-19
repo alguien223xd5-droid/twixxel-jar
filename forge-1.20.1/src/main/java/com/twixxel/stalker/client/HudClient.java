@@ -117,7 +117,7 @@ public final class HudClient {
     }
 
     @Mod.EventBusSubscriber(modid = "twixxel", value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
-    public static final class ForgeEvents {
+    public static final class HudForgeEvents {
         @SubscribeEvent
         public static void gui(RenderGuiEvent.Post ev) {
             render(ev.getGuiGraphics(), ev.getWindow().getGuiScaledWidth(), ev.getWindow().getGuiScaledHeight());

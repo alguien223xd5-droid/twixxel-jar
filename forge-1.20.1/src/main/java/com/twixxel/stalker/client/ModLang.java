@@ -86,7 +86,7 @@ public final class ModLang {
     }
 
     @Mod.EventBusSubscriber(modid = "twixxel", value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
-    public static final class ModEvents {
+    public static final class LangModEvents {
         @SubscribeEvent
         public static void reload(RegisterClientReloadListenersEvent ev) {
             ev.registerReloadListener((ResourceManagerReloadListener) rm -> apply());
@@ -94,7 +94,7 @@ public final class ModLang {
     }
 
     @Mod.EventBusSubscriber(modid = "twixxel", value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
-    public static final class ForgeEvents {
+    public static final class LangForgeEvents {
         @SubscribeEvent
         public static void out(ClientPlayerNetworkEvent.LoggingOut ev) {
             ClientLang.reset();

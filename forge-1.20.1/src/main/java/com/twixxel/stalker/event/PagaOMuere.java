@@ -347,7 +347,7 @@ public final class PagaOMuere {
         else start(best, v2, false);
     }
 
-    public static final class Events {
+    public static final class PagaOMuereEvents {
         @SubscribeEvent
         public void onTick(TickEvent.ServerTickEvent ev) {
             if (ev.phase == TickEvent.Phase.END) tick();

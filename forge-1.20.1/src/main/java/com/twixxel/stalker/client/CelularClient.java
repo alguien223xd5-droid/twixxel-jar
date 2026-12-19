@@ -249,7 +249,7 @@ public final class CelularClient {
     // ---------- eventos ----------
 
     @Mod.EventBusSubscriber(modid = "twixxel", value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
-    public static final class ForgeEvents {
+    public static final class CelularForgeEvents {
         static {
             LOG.info("[twixxel] celular: eventos de dibujo registrados");   // si esta linea no sale, la clase no se registro
         }
