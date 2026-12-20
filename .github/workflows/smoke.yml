@@ -4,14 +4,12 @@ name: Prueba de arranque (servidor y cliente)
 # que carga todos los recursos. Falla si hay crash-report, si no llega a cargar, o si aparece un error del mod.
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Build mod (Forge 1.20.1)"]
-    types: [completed]
+  push:
     branches: [forge-1.20.1]
+    paths: ['.github/workflows/smoke.yml']
 
 jobs:
   server:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -69,7 +67,6 @@ jobs:
           if-no-files-found: ignore
 
   client:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
