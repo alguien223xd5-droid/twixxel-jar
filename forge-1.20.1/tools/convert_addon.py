@@ -79,7 +79,12 @@ def fix_molang(s):
         return s
     # propiedades -> query.twx_<prop>; variables de pre_animation (v.x) -> query.twxv_<x>
     # (el mod las registra y las actualiza en cada frame: ver MolangBridge.java)
-    s = re.sub(r"query\.property\('" + NS + r":([a-z_0-9]+)'\)", r"query.twx_\1", s)
+    s = re.sub(r"query\.property\(\s*'[a-z_0-9]+:([a-z_0-9]+)'\s*\)", r"query.twx_\1", s)
+    s = re.sub(r"\bq\.property\(\s*'[a-z_0-9]+:([a-z_0-9]+)'\s*\)", r"query.twx_\1", s)
+    # GeckoLib no tiene funciones de camara: las da el mod como variables (MolangBridge / StalkerRenderer)
+    s = re.sub(r"\b(?:query|q)\.rotation_to_camera\(\s*0\s*\)", "query.twx_cam_pitch", s)
+    s = re.sub(r"\b(?:query|q)\.rotation_to_camera\(\s*1\s*\)", "query.twx_cam_yaw", s)
+    s = re.sub(r"\b(?:query|q)\.body_y_rotation\b", "query.twx_body_yaw", s)
     s = re.sub(r"\bq\.", "query.", s)
     s = re.sub(r"\b(?:v|variable)\.([a-z_0-9]+)", r"query.twxv_\1", s)
     s = re.sub(r"\btrue\b", "1", s)

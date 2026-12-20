@@ -97,6 +97,8 @@ jobs:
           sleep 5
           echo "===== final del log ====="; tail -60 run/logs/latest.log 2>/dev/null || tail -80 client.log
           echo "===== errores del mod / GeckoLib ====="; grep -n -i -E 'twixxel|geckolib' run/logs/latest.log 2>/dev/null | grep -i -E 'error|exception|failed|crash|keyframe' | head -60 || true
+          echo "===== animaciones que GeckoLib no pudo leer ====="; grep -c 'Unable to parse animation' run/logs/latest.log 2>/dev/null || true
+          grep -h -A3 -E 'MolangException' client.log run/logs/latest.log 2>/dev/null | head -80 || true
           if ls run/crash-reports/*.txt >/dev/null 2>&1; then echo "CRASH REPORT:"; cat run/crash-reports/*.txt | head -150; exit 1; fi
           grep -q 'Reloading ResourceManager' run/logs/latest.log || { echo "El cliente no llego a cargar recursos"; tail -100 client.log; exit 1; }
       - name: Guardar logs del cliente
