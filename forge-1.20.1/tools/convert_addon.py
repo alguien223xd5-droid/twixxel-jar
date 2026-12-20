@@ -113,7 +113,18 @@ def convert_geo():
             ident = g["description"]["identifier"]
             name = ident.replace("geometry.", "", 1).lower()
             single = {"format_version": doc["format_version"], "minecraft:geometry": [g]}
-            jdump(os.path.join(out, name + ".geo.json"), single)
+            target = os.path.join(out, name + ".geo.json")
+            # GeckoLib 4.4.9 crashea al cargar poly_mesh (Array must have size 1): se conserva el modelo que ya
+            # habia (p. ej. twx_verityball con cubos; la malla real va aparte en verity_mesh.json) o se quita la malla
+            if any("poly_mesh" in b for b in g.get("bones", [])):
+                if os.path.exists(target):
+                    print("  poly_mesh: se conserva el modelo actual de", name)
+                    names.add(name)
+                    continue
+                for b in g.get("bones", []):
+                    b.pop("poly_mesh", None)
+                print("  poly_mesh quitado de", name)
+            jdump(target, single)
             names.add(name)
     print("modelos:", len(names))
     return names
