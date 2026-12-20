@@ -1,0 +1,3600 @@
+((1 - query.twxv_g)*query.twxv_c + query.twxv_g) * (1 + query.twxv_sal*0.12)
+(0) + ((((query.twxv_sc) * (1)) + (-1)) * (81.0))
+(0.6) * (query.twxv_sc)
+(10) * (query.twxv_sc)
+(2.4) * (query.twxv_sc)
+(2.5) * (query.twxv_sc)
+(4 * query.twxv_s) * (query.twxv_sc)
+(math.sin(query.anim_time * 1700)*(1-query.twxv_twx_calma)) * 9
+(math.sin(query.anim_time * 1800)*(1-query.twxv_twx_calma)) * 9
+(math.sin(query.anim_time * 1900)*(1-query.twxv_twx_calma)) * 0.35
+(math.sin(query.anim_time * 2200)*(1-query.twxv_twx_calma)) * 6
+(math.sin(query.anim_time * 2400)*(1-query.twxv_twx_calma)) * 9
+(math.sin(query.anim_time * 2700)*(1-query.twxv_twx_calma)) * 0.4
+(math.sin(query.anim_time * 3100)*(1-query.twxv_twx_calma)) * 0.5
+(math.sin(query.anim_time * 3600)*(1-query.twxv_twx_calma)) * 4
+(math.sin(query.anim_time*1500)*(1-query.twxv_twx_calma))*-2
+(math.sin(query.anim_time*1600)*(1-query.twxv_twx_calma))*2
+(math.sin(query.anim_time*1650)*(1-query.twxv_twx_calma))*-3
+(math.sin(query.anim_time*1700)*(1-query.twxv_twx_calma))*3
+(math.sin(query.anim_time*1800)*(1-query.twxv_twx_calma))*2
+(math.sin(query.anim_time*2000)*(1-query.twxv_twx_calma))*18
+(math.sin(query.anim_time*2000+90)*(1-query.twxv_twx_calma))*18
+(math.sin(query.anim_time*2400)*(1-query.twxv_twx_calma))*7
+(math.sin(query.anim_time*2600)*(1-query.twxv_twx_calma))*10
+(math.sin(query.anim_time*2600)*(1-query.twxv_twx_calma))*8
+(math.sin(query.anim_time*3000)*(1-query.twxv_twx_calma))*12
+(math.sin(query.anim_time*3200)*(1-query.twxv_twx_calma))*16
+(math.sin(query.life_time * 1300)*(1-query.twxv_twx_calma)) * 2.5
+(math.sin(query.life_time * 2100)*(1-query.twxv_twx_calma)) * 0.4
+(math.sin(query.life_time*150+40)*2.5) * (query.twx_quieta ? 0 : 1)
+(math.sin(query.life_time*160)*2.5) * (query.twx_quieta ? 0 : 1)
+(math.sin(query.life_time*200+70)*2) * (query.twx_quieta ? 0 : 1)
+(math.sin(query.life_time*220)*2) * (query.twx_quieta ? 0 : 1)
+(query.twx_brazo == 0 ? -132 : -138)
+(query.twx_brazo == 0 ? -40 : -40)
+(query.twx_brazo == 0 ? 96 : 114)
+(query.twx_brazo == 0 ? 96 : 114) + 15
+(query.twx_fase < 2 && query.twxv_an == 0 && query.twxv_tap < 0.1 ? math.sin(query.life_time*90)*0.6 : 0) + query.twxv_e*math.abs(math.sin(query.life_time*360))*4 + query.twxv_sal*3
+(query.twx_modo == 4 ? 180 : 0) + math.sin(query.life_time * 80) * 2.5
+(query.twxv_an == 1 ? math.sin(query.life_time*420)*3 : 0)*(1 - query.twxv_g) + query.twxv_tap*math.sin(query.life_time*1500)*8 + query.twxv_e*math.sin(query.life_time*500)*7
+(query.twxv_s < 0 ? (0.6 + (query.twxv_arm - 0.6) * 0.3) : 1) * (query.twxv_sc)
+(query.twxv_s < 0 ? (0.6 + (query.twxv_arm - 0.6) * 0.75) : 1) * (query.twxv_sc)
+(query.twxv_s < 0 ? 0.6 : 1) * (query.twxv_sc)
+(query.twxv_s < 0 ? 118 : 0) * (query.twxv_sc)
+(query.twxv_s < 0 ? 125 : 0) * (query.twxv_sc)
+(query.twxv_s < 0 ? 8 : 0) * (query.twxv_sc)
+(query.twxv_s < 0 ? query.twxv_arm : 1) * (query.twxv_sc)
+(query.twxv_s > 0 ? (0.6 + (query.twxv_arm - 0.6) * 0.3) : 1) * (query.twxv_sc)
+(query.twxv_s > 0 ? (0.6 + (query.twxv_arm - 0.6) * 0.75) : 1) * (query.twxv_sc)
+(query.twxv_s > 0 ? -10 : 30)
+(query.twxv_s > 0 ? -110 : 55)
+(query.twxv_s > 0 ? -118 : 0) * (query.twxv_sc)
+(query.twxv_s > 0 ? -125 : 0) * (query.twxv_sc)
+(query.twxv_s > 0 ? -20 : 40)
+(query.twxv_s > 0 ? -30 : 10)
+(query.twxv_s > 0 ? -4 : 6)
+(query.twxv_s > 0 ? -40 : 20)
+(query.twxv_s > 0 ? -55 : 110)
+(query.twxv_s > 0 ? -55 : 98)
+(query.twxv_s > 0 ? -6 : 4)
+(query.twxv_s > 0 ? -8 : 0) * (query.twxv_sc)
+(query.twxv_s > 0 ? -98 : 55)
+(query.twxv_s > 0 ? 0 : -100)
+(query.twxv_s > 0 ? 0 : -110)
+(query.twxv_s > 0 ? 0 : -20)
+(query.twxv_s > 0 ? 0.6 : 1) * (query.twxv_sc)
+(query.twxv_s > 0 ? 100 : 0)
+(query.twxv_s > 0 ? 110 : 0)
+(query.twxv_s > 0 ? 20 : 0)
+(query.twxv_s > 0 ? query.twxv_arm : 1) * (query.twxv_sc)
+-(-10 + math.sin(query.anim_time*720 + 60)*22)
+-(-135 + math.sin(query.anim_time*400 + 0)*15)
+-(-140 + math.sin(query.anim_time*1200 + 0)*18)
+-(-140 + math.sin(query.anim_time*1440 + 0)*8)
+-(-150 + math.sin(query.anim_time*1440 + 0)*8)
+-(-20 + math.sin(query.anim_time*400 + 180)*15)
+-(-25 + math.sin(query.anim_time*514 + 0)*18)
+-(-38 + math.sin(query.anim_time*514 + 0)*10)
+-(-4 + math.sin(query.anim_time*720 + 0)*24)
+-(-5 + math.sin(query.anim_time*1440 + 180)*6)
+-(-75 + math.sin(query.anim_time*1800)*8)
+-(-8 + math.sin(query.anim_time*720 + 0)*32)
+-(0 + math.sin(query.anim_time*1200 + 270)*15)
+-(0 + math.sin(query.anim_time*1200 + 90)*15)
+-(10 + math.sin(query.anim_time*720 + 60)*22)
+-(135 + math.sin(query.anim_time*400 + 0)*15)
+-(14 + math.sin((query.anim_time / 0.5) * 360 + 180) * 14)
+-(140 + math.sin(query.anim_time*1200 + 180)*18)
+-(16 + math.sin(query.anim_time*700)*4)
+-(160 + math.sin(query.anim_time*900)*5)
+-(20 + math.sin(query.anim_time*400 + 180)*15)
+-(25 + math.sin(query.anim_time*514 + 0)*18)
+-(38 + math.sin(query.anim_time*514 + 0)*10)
+-(4 + math.sin(query.anim_time*720 + 0)*24)
+-(5 + math.sin(query.anim_time*1440 + 0)*6)
+-(78 + math.sin((query.anim_time / 0.5) * 360 + 180) * 22)
+-(8 + math.sin(query.anim_time*720 + 0)*32)
+-(math.max(0, -math.sin(query.anim_time*720))*30)
+-(math.max(0, math.sin(query.anim_time*720))*-30)
+-(math.max(math.min((query.twxv_baja + 34 * (1 - math.clamp(query.anim_time / 1.3, 0, 1))), 200), -200))
+-(math.max(math.min((query.twxv_baja + 40 * math.clamp((query.anim_time - 0.9) / 0.7, 0, 1)), 200), -200))
+-(math.max(math.min((query.twxv_baja + 40 * math.clamp(query.anim_time / 0.8, 0, 1)), 200), -200))
+-(math.max(math.min(query.twxv_baja + 34 * (1 - math.clamp(query.anim_time / 1.3, 0, 1)), 46), -200))
+-(math.max(math.min(query.twxv_baja + 40 * math.clamp((query.anim_time - 0.9) / 0.7, 0, 1), 46), -200))
+-(math.max(math.min(query.twxv_baja + 40 * math.clamp(query.anim_time / 0.8, 0, 1), 46), -200))
+-(math.sin(query.anim_time*1500)*10)
+-0+math.sin(query.anim_time*55)*4
+-0.0 + (-0.0163)*query.twxv_twx_calma
+-0.0 + (-0.0393)*query.twxv_twx_calma
+-0.0 + (-0.2216)*query.twxv_twx_calma
+-0.0 + (-0.2959)*query.twxv_twx_calma
+-0.0 + (-0.5204)*query.twxv_twx_calma
+-0.0 + (-1.3143)*query.twxv_twx_calma
+-0.0 + (-1.7105)*query.twxv_twx_calma
+-0.0 + (-13.7094)*query.twxv_twx_calma
+-0.0 + (-15.3932)*query.twxv_twx_calma
+-0.0 + (-2.0525)*query.twxv_twx_calma
+-0.0 + (-2.3946)*query.twxv_twx_calma
+-0.0 + (0.0124)*query.twxv_twx_calma
+-0.0 + (0.0233)*query.twxv_twx_calma
+-0.0 + (0.0857)*query.twxv_twx_calma
+-0.0 + (15.3932)*query.twxv_twx_calma
+-0.0 + (3.8057)*query.twxv_twx_calma
+-0.002 + (0.9061)*query.twxv_twx_calma
+-0.003 + (0.4323)*query.twxv_twx_calma
+-0.028 + (0.585)*query.twxv_twx_calma
+-0.037 + (0.0746)*query.twxv_twx_calma
+-0.053 + (0.7946)*query.twxv_twx_calma
+-0.097 + (-0.9166)*query.twxv_twx_calma
+-0.099 + (0.9541)*query.twxv_twx_calma
+-0.113 + (0.0683)*query.twxv_twx_calma
+-0.115 + (-0.004)*query.twxv_twx_calma
+-0.115 + (-0.123)*query.twxv_twx_calma
+-0.137 + (-0.0207)*query.twxv_twx_calma
+-0.137 + (-0.1784)*query.twxv_twx_calma
+-0.157 + (-0.1144)*query.twxv_twx_calma
+-0.157 + (-0.3859)*query.twxv_twx_calma
+-0.184 + (-0.0939)*query.twxv_twx_calma
+-0.187 + (0.2031)*query.twxv_twx_calma
+-0.195 + (-1.2502)*query.twxv_twx_calma
+-0.2 + (0.1607)*query.twxv_twx_calma
+-0.2 + (0.1714)*query.twxv_twx_calma
+-0.2 + (0.1821)*query.twxv_twx_calma
+-0.2 + (0.1893)*query.twxv_twx_calma
+-0.2 + (0.2)*query.twxv_twx_calma
+-0.2 + (0.2286)*query.twxv_twx_calma
+-0.235 + (-1.989)*query.twxv_twx_calma
+-0.25 + (0.75)*query.twxv_twx_calma
+-0.251 + (0.8131)*query.twxv_twx_calma
+-0.267 + (0.5717)*query.twxv_twx_calma
+-0.267 + (0.6003)*query.twxv_twx_calma
+-0.3 + (0.1)*query.twxv_twx_calma
+-0.3 + (0.2714)*query.twxv_twx_calma
+-0.3 + (0.3)*query.twxv_twx_calma
+-0.3 + (0.309)*query.twxv_twx_calma
+-0.3 + (0.3262)*query.twxv_twx_calma
+-0.3 + (0.3286)*query.twxv_twx_calma
+-0.3 + (0.3643)*query.twxv_twx_calma
+-0.3 + (0.3803)*query.twxv_twx_calma
+-0.3 + (0.3857)*query.twxv_twx_calma
+-0.3 + (0.4106)*query.twxv_twx_calma
+-0.3 + (0.4714)*query.twxv_twx_calma
+-0.35 + (0.0837)*query.twxv_twx_calma
+-0.35 + (0.1391)*query.twxv_twx_calma
+-0.388 + (0.1217)*query.twxv_twx_calma
+-0.388 + (0.3076)*query.twxv_twx_calma
+-0.4 + (0.3647)*query.twxv_twx_calma
+-0.4 + (0.3857)*query.twxv_twx_calma
+-0.4 + (0.4019)*query.twxv_twx_calma
+-0.4 + (0.4071)*query.twxv_twx_calma
+-0.4 + (0.4231)*query.twxv_twx_calma
+-0.4 + (0.4233)*query.twxv_twx_calma
+-0.4 + (0.4286)*query.twxv_twx_calma
+-0.4 + (0.4405)*query.twxv_twx_calma
+-0.4 + (0.4571)*query.twxv_twx_calma
+-0.4 + (0.466)*query.twxv_twx_calma
+-0.4 + (0.4714)*query.twxv_twx_calma
+-0.4 + (0.4929)*query.twxv_twx_calma
+-0.421 + (0.7869)*query.twxv_twx_calma
+-0.45 + (0.0943)*query.twxv_twx_calma
+-0.45 + (0.17)*query.twxv_twx_calma
+-0.5 + (0.4286)*query.twxv_twx_calma
+-0.5 + (0.5571)*query.twxv_twx_calma
+-0.5 + (1.8571)*query.twxv_twx_calma
+-0.518 + (1.2586)*query.twxv_twx_calma
+-0.53 + (0.1743)*query.twxv_twx_calma
+-0.53 + (0.4221)*query.twxv_twx_calma
+-0.535 + (0.438)*query.twxv_twx_calma
+-0.563 + (0.2413)*query.twxv_twx_calma
+-0.563 + (0.3771)*query.twxv_twx_calma
+-0.583 + (1.1803)*query.twxv_twx_calma
+-0.583 + (1.2497)*query.twxv_twx_calma
+-0.6 + (0.4286)*query.twxv_twx_calma
+-0.6 + (0.5959)*query.twxv_twx_calma
+-0.6 + (0.6857)*query.twxv_twx_calma
+-0.667 + (0.0956)*query.twxv_twx_calma
+-0.667 + (0.786)*query.twxv_twx_calma
+-0.675 + (-0.0849)*query.twxv_twx_calma
+-0.68 + (0.819)*query.twxv_twx_calma
+-0.68 + (1.1244)*query.twxv_twx_calma
+-0.68 + (1.1383)*query.twxv_twx_calma
+-0.7 + (0.0719)*query.twxv_twx_calma
+-0.7 + (0.2146)*query.twxv_twx_calma
+-0.718 + (0.48)*query.twxv_twx_calma
+-0.718 + (0.4964)*query.twxv_twx_calma
+-0.745 + (0.7821)*query.twxv_twx_calma
+-0.745 + (1.2034)*query.twxv_twx_calma
+-0.755 + (0.3236)*query.twxv_twx_calma
+-0.755 + (0.5071)*query.twxv_twx_calma
+-0.8 + (0.5286)*query.twxv_twx_calma
+-0.8 + (1.0277)*query.twxv_twx_calma
+-0.8 + (1.0286)*query.twxv_twx_calma
+-0.8 + (1.2571)*query.twxv_twx_calma
+-0.842 + (1.5871)*query.twxv_twx_calma
+-0.907 + (0.8421)*query.twxv_twx_calma
+-0.967 + (0.6516)*query.twxv_twx_calma
+-0.967 + (0.6711)*query.twxv_twx_calma
+-0.999 + (0.3709)*query.twxv_twx_calma
+-0.999 + (0.8063)*query.twxv_twx_calma
+-1.0 + (-0.3571)*query.twxv_twx_calma
+-1.0 + (-0.9286)*query.twxv_twx_calma
+-1.0 + (-5.2857)*query.twxv_twx_calma
+-1.0 + (0.067)*query.twxv_twx_calma
+-1.0 + (0.2143)*query.twxv_twx_calma
+-1.0 + (0.4286)*query.twxv_twx_calma
+-1.0 + (7.6429)*query.twxv_twx_calma
+-1.0 + (7.7857)*query.twxv_twx_calma
+-1.053 + (-2.5934)*query.twxv_twx_calma
+-1.069 + (0.583)*query.twxv_twx_calma
+-1.069 + (0.6663)*query.twxv_twx_calma
+-1.069 + (0.7497)*query.twxv_twx_calma
+-1.102 + (0.5511)*query.twxv_twx_calma
+-1.102 + (0.565)*query.twxv_twx_calma
+-1.138 + (1.4833)*query.twxv_twx_calma
+-1.143 + (6.4981)*query.twxv_twx_calma
+-1.231 + (0.8236)*query.twxv_twx_calma
+-1.264 + (0.6947)*query.twxv_twx_calma
+-1.264 + (0.9724)*query.twxv_twx_calma
+-1.333 + (-1.8099)*query.twxv_twx_calma
+-1.333 + (0.2854)*query.twxv_twx_calma
+-1.349 + (0.5781)*query.twxv_twx_calma
+-1.349 + (0.9136)*query.twxv_twx_calma
+-1.35 + (-7.9029)*query.twxv_twx_calma
+-1.402 + (-2.8283)*query.twxv_twx_calma
+-1.426 + (0.852)*query.twxv_twx_calma
+-1.45 + (0.5661)*query.twxv_twx_calma
+-1.451 + (1.3707)*query.twxv_twx_calma
+-1.5 + (-0.9286)*query.twxv_twx_calma
+-1.5 + (1.2857)*query.twxv_twx_calma
+-1.5 + math.sin(query.anim_time * 90 + -135) * 10.5
+-1.5 + math.sin(query.anim_time * 90 + -180) * 13.0
+-1.5 + math.sin(query.anim_time * 90 + -225) * 15.5
+-1.5 + math.sin(query.anim_time * 90 + -45) * 5.5
+-1.5 + math.sin(query.anim_time * 90 + -90) * 8.0
+-1.5 + math.sin(query.anim_time * 90 + 0) * 3.0
+-1.513 + (-2.0831)*query.twxv_twx_calma
+-1.521 + (0.1579)*query.twxv_twx_calma
+-1.743 + (1.2001)*query.twxv_twx_calma
+-1.743 + (1.2226)*query.twxv_twx_calma
+-1.782 + (-2.4951)*query.twxv_twx_calma
+-1.833 + (-0.231)*query.twxv_twx_calma
+-1.85 + (1.1261)*query.twxv_twx_calma
+-1.885 + (1.0359)*query.twxv_twx_calma
+-1.924 + (-1.0121)*query.twxv_twx_calma
+-1.93 + (-8.3529)*query.twxv_twx_calma
+-10 * query.twxv_s
+-10 + (-0.6122)*query.twxv_twx_calma
+-10 + (10.2857)*query.twxv_twx_calma
+-10 + (10.8571)*query.twxv_twx_calma
+-10 + (11.3571)*query.twxv_twx_calma
+-10 + (11.4286)*query.twxv_twx_calma
+-10 + (17.2857)*query.twxv_twx_calma
+-10 + (6.0)*query.twxv_twx_calma
+-10 + (6.075)*query.twxv_twx_calma
+-10 + (6.2857)*query.twxv_twx_calma
+-10 + (math.sin(query.anim_time*2500)*(1-query.twxv_twx_calma))*12
+-10 + math.sin((query.anim_time / 0.7) * 360 + 0) * 25
+-10 + math.sin((query.anim_time / 0.7) * 360 + 180) * 25
+-10 + math.sin((query.anim_time / 0.7) * 360 + 270) * 12
+-10 + math.sin((query.anim_time / 0.7) * 360 + 90) * 12
+-10 + math.sin(query.anim_time * 1200 + -120) * 6
+-10 + math.sin(query.anim_time * 2300) * 6
+-10 + math.sin(query.anim_time * 600 + 100) * 10
+-10 + math.sin(query.anim_time * 600 + 240) * 30
+-10 + math.sin(query.anim_time * 600 + 280) * 10
+-10 + math.sin(query.anim_time * 600 + 60) * 30
+-10 + math.sin(query.anim_time*1800)*6
+-10 + math.sin(query.anim_time*360)*15
+-10 + math.sin(query.anim_time*360+40)*15
+-10+math.sin(query.anim_time*900+0)*12
+-10+math.sin(query.anim_time*900+0)*14
+-10.0 + (-0.1905)*query.twxv_twx_calma
+-10.0 + (-0.2813)*query.twxv_twx_calma
+-10.0 + (-0.3571)*query.twxv_twx_calma
+-10.0 + (-0.8571)*query.twxv_twx_calma
+-10.0 + (-1.5)*query.twxv_twx_calma
+-10.0 + (-16.1011)*query.twxv_twx_calma
+-10.0 + (-3.2143)*query.twxv_twx_calma
+-10.0 + (-8.0506)*query.twxv_twx_calma
+-10.0 + (0.0357)*query.twxv_twx_calma
+-10.0 + (0.1071)*query.twxv_twx_calma
+-10.0 + (0.1905)*query.twxv_twx_calma
+-10.0 + (0.2143)*query.twxv_twx_calma
+-10.0 + (0.5714)*query.twxv_twx_calma
+-10.0 + (0.7857)*query.twxv_twx_calma
+-10.0 + (0.8571)*query.twxv_twx_calma
+-10.0 + (1.5357)*query.twxv_twx_calma
+-10.0 + (10.5714)*query.twxv_twx_calma
+-10.0 + (25.9209)*query.twxv_twx_calma
+-10.0 + (3.1607)*query.twxv_twx_calma
+-10.0 + (3.4286)*query.twxv_twx_calma
+-10.0 + (3.6964)*query.twxv_twx_calma
+-10.0 + (30.4464)*query.twxv_twx_calma
+-10.0 + (34.3571)*query.twxv_twx_calma
+-10.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-10.073 + (1.5954)*query.twxv_twx_calma
+-10.344 + (-1.0507)*query.twxv_twx_calma
+-10.537 + (2.3916)*query.twxv_twx_calma
+-10.551 + (2.4071)*query.twxv_twx_calma
+-10.624 + (0.4624)*query.twxv_twx_calma
+-10.667 + (0.8456)*query.twxv_twx_calma
+-10.667 + (0.8574)*query.twxv_twx_calma
+-10.717 + (2.4314)*query.twxv_twx_calma
+-10.8 + (21.8571)*query.twxv_twx_calma
+-10.8 + (23.1429)*query.twxv_twx_calma
+-100 + (-1.3571)*query.twxv_twx_calma
+-100 + (2.0)*query.twxv_twx_calma
+-100 - math.sin(query.anim_time*360+180)*8
+-100-math.max(0,-math.sin(query.anim_time*120))*2.5
+-100-math.max(0,-math.sin(query.anim_time*120))*3.75
+-100-math.max(0,-math.sin(query.anim_time*300))*15.0
+-100-math.max(0,-math.sin(query.anim_time*600))*25.0
+-100-math.max(0,math.sin(query.anim_time*120))*1.8
+-100-math.max(0,math.sin(query.anim_time*120))*2.6999999999999997
+-100-math.max(0,math.sin(query.anim_time*300))*10.799999999999999
+-100-math.max(0,math.sin(query.anim_time*450))*14.4
+-100-math.max(0,math.sin(query.anim_time*600))*18.0
+-101.007 + (-5.5266)*query.twxv_twx_calma
+-102.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-104 + (33.6667)*query.twxv_twx_calma
+-104 + (6.1429)*query.twxv_twx_calma
+-104 - math.sin(query.anim_time*600+90)*7
+-104.115 + (-0.4796)*query.twxv_twx_calma
+-104.5 + (0.2746)*query.twxv_twx_calma
+-105 - math.max(0, math.sin((query.anim_time / 0.45) * 360 + 0)) * 30
+-105 - math.max(0, math.sin((query.anim_time / 0.45) * 360 + 180)) * 30
+-106 + (5.4286)*query.twxv_twx_calma
+-106.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-106.124 + (7.5133)*query.twxv_twx_calma
+-106.667 + (8.8099)*query.twxv_twx_calma
+-106.898 + (1.6205)*query.twxv_twx_calma
+-108 + math.sin(query.anim_time*900)*8
+-11 * query.twxv_s
+-11 + (11.7143)*query.twxv_twx_calma
+-11 + math.abs(math.sin(query.anim_time*450))*0.6
+-11.0 + (26.2857)*query.twxv_twx_calma
+-11.029 + (-13.6626)*query.twxv_twx_calma
+-11.029 + (-8.184)*query.twxv_twx_calma
+-11.09 + (2.4243)*query.twxv_twx_calma
+-11.245 + (8.4163)*query.twxv_twx_calma
+-11.28 + (2.4154)*query.twxv_twx_calma
+-11.42 + (3.1171)*query.twxv_twx_calma
+-11.458 + (-18.9884)*query.twxv_twx_calma
+-11.5 + (-11.0477)*query.twxv_twx_calma
+-11.672 + (1.9626)*query.twxv_twx_calma
+-11.672 + (8.0737)*query.twxv_twx_calma
+-11.7 + (8.0086)*query.twxv_twx_calma
+-11.931 + (0.236)*query.twxv_twx_calma
+-110+math.sin(query.anim_time*600+0)*25
+-110.876 + (6.7939)*query.twxv_twx_calma
+-110.918 + (8.346)*query.twxv_twx_calma
+-113.867 + (-1.7705)*query.twxv_twx_calma
+-114.534 + (0.8034)*query.twxv_twx_calma
+-114.75 + (1.0893)*query.twxv_twx_calma
+-114.86 + (-2.5714)*query.twxv_twx_calma
+-114.917 + (5.9116)*query.twxv_twx_calma
+-115+math.sin(query.anim_time*1900)*6*math.clamp((query.anim_time-0.4)*10,0,1)*math.clamp((3.6-query.anim_time)/3.2,0,1)
+-118 + math.sin(query.anim_time * 300) * 3
+-119.875 + (1.9821)*query.twxv_twx_calma
+-12 + (10.7143)*query.twxv_twx_calma
+-12 + (11.7143)*query.twxv_twx_calma
+-12 + (12.4286)*query.twxv_twx_calma
+-12 + (12.6429)*query.twxv_twx_calma
+-12 + (13.1429)*query.twxv_twx_calma
+-12 + (15.2857)*query.twxv_twx_calma
+-12 + (15.7857)*query.twxv_twx_calma
+-12 + (4.2857)*query.twxv_twx_calma
+-12 + (4.8571)*query.twxv_twx_calma
+-12 + math.sin(query.anim_time * 600 + 100) * 30
+-12 + math.sin(query.anim_time * 600 + 180) * 10
+-12 + math.sin(query.anim_time * 600 + 280) * 30
+-12 + math.sin(query.anim_time * 90 + -200) * 12
+-12 + math.sin(query.anim_time*900)*3
+-12+(math.sin(query.anim_time*1800)*(1-query.twxv_twx_calma))*4
+-12+math.sin(query.anim_time*360+0)*6
+-12.0 + (13.1429)*query.twxv_twx_calma
+-12.0 + (14.631)*query.twxv_twx_calma
+-12.0 + (15.0)*query.twxv_twx_calma
+-12.0 + (2.2857)*query.twxv_twx_calma
+-12.0 + (24.2857)*query.twxv_twx_calma
+-12.0 + (25.7143)*query.twxv_twx_calma
+-12.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-12.02 + (5.1086)*query.twxv_twx_calma
+-12.085 + (14.8506)*query.twxv_twx_calma
+-12.085 + (14.8784)*query.twxv_twx_calma
+-12.085 + (15.5657)*query.twxv_twx_calma
+-12.28 + (12.9919)*query.twxv_twx_calma
+-12.28 + (15.7329)*query.twxv_twx_calma
+-12.5 + (-2.5239)*query.twxv_twx_calma
+-12.6 + (15.1714)*query.twxv_twx_calma
+-12.6 + (20.8286)*query.twxv_twx_calma
+-12.6 + (21.0857)*query.twxv_twx_calma
+-12.66 + (4.8792)*query.twxv_twx_calma
+-12.861 + (-2.3207)*query.twxv_twx_calma
+-120+math.sin(query.anim_time*900+90)*10
+-121.0 + (-4.2143)*query.twxv_twx_calma
+-121.0 + (-4.5714)*query.twxv_twx_calma
+-121.0 + (-4.9286)*query.twxv_twx_calma
+-121.603 + (2.6879)*query.twxv_twx_calma
+-122.5 + (-0.5179)*query.twxv_twx_calma
+-123.5 + (-1.8571)*query.twxv_twx_calma
+-124.314 + (1.8033)*query.twxv_twx_calma
+-125+math.sin(query.anim_time*1900)*6*math.clamp((query.anim_time-0.4)*10,0,1)*math.clamp((3.6-query.anim_time)/3.2,0,1)
+-125.0 + (-0.3571)*query.twxv_twx_calma
+-125.0 + (-0.9286)*query.twxv_twx_calma
+-125.0 + (0.2143)*query.twxv_twx_calma
+-125.0 + (4.75)*query.twxv_twx_calma
+-126.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-127.86 + (-7.7143)*query.twxv_twx_calma
+-129.0 + (2.2857)*query.twxv_twx_calma
+-129.0 + (3.0714)*query.twxv_twx_calma
+-129.0 + (3.2143)*query.twxv_twx_calma
+-129.0 + (3.4286)*query.twxv_twx_calma
+-129.0 + (3.6429)*query.twxv_twx_calma
+-129.0 + (3.9464)*query.twxv_twx_calma
+-13+math.abs(math.sin(query.anim_time*120))*0.12
+-13+math.abs(math.sin(query.anim_time*120))*0.18
+-13+math.abs(math.sin(query.anim_time*300))*0.72
+-13+math.abs(math.sin(query.anim_time*600))*1.2
+-13.052 + (6.1551)*query.twxv_twx_calma
+-13.061 + (1.869)*query.twxv_twx_calma
+-13.061 + (3.9624)*query.twxv_twx_calma
+-13.097 + (-2.9934)*query.twxv_twx_calma
+-13.28 + (-7.8093)*query.twxv_twx_calma
+-13.333 + (0.8569)*query.twxv_twx_calma
+-13.485 + (4.0916)*query.twxv_twx_calma
+-13.5 + (-2.2567)*query.twxv_twx_calma
+-13.8 + (14.4857)*query.twxv_twx_calma
+-13.8 + (22.2857)*query.twxv_twx_calma
+-130 + math.sin(query.anim_time*600+180)*40
+-130+math.sin(query.anim_time*300)*8
+-130+math.sin(query.anim_time*720)*35
+-130+math.sin(query.anim_time*900+0)*10
+-130.0 + (10.0)*query.twxv_twx_calma
+-130.0 + (20.0)*query.twxv_twx_calma
+-130.0 + (3.3333)*query.twxv_twx_calma
+-133.154 + (2.2321)*query.twxv_twx_calma
+-135.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-138.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-14 * query.twxv_s
+-14 + (-11.1429)*query.twxv_twx_calma
+-14 + (10.8571)*query.twxv_twx_calma
+-14 + (13.7143)*query.twxv_twx_calma
+-14 + (2.9714)*query.twxv_twx_calma
+-14 + math.sin(query.anim_time*603)*6
+-14.0 + (16.8571)*query.twxv_twx_calma
+-14.0 + (2.4643)*query.twxv_twx_calma
+-14.0 + (23.1429)*query.twxv_twx_calma
+-14.0 + (23.4286)*query.twxv_twx_calma
+-14.0 + (6.3412)*query.twxv_twx_calma
+-14.158 + (6.2279)*query.twxv_twx_calma
+-14.295 + (7.1426)*query.twxv_twx_calma
+-14.5 + (-7.9049)*query.twxv_twx_calma
+-14.571 + (16.6247)*query.twxv_twx_calma
+-14.571 + (18.0239)*query.twxv_twx_calma
+-14.667 + (-0.595)*query.twxv_twx_calma
+-14.667 + (1.417)*query.twxv_twx_calma
+-14.886 + (12.7594)*query.twxv_twx_calma
+-14.886 + (14.886)*query.twxv_twx_calma
+-14.886 + (16.2003)*query.twxv_twx_calma
+-140.831 + (2.4777)*query.twxv_twx_calma
+-140.86 + (-15.4286)*query.twxv_twx_calma
+-142.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-147.216 + (2.5186)*query.twxv_twx_calma
+-15 * query.twxv_s
+-15 + math.sin(query.anim_time * 1400) * 9
+-15+math.abs(math.sin(query.anim_time*450))*0.96
+-15-math.abs(math.sin(query.anim_time*600+0))*25
+-15-math.sin(query.anim_time*500+90)*15
+-15.0 + (15.7143)*query.twxv_twx_calma
+-15.0 + (24.4286)*query.twxv_twx_calma
+-15.12 + (7.9914)*query.twxv_twx_calma
+-15.25 + (-1.8527)*query.twxv_twx_calma
+-15.333 + (0.6663)*query.twxv_twx_calma
+-15.6 + (29.4)*query.twxv_twx_calma
+-15.858 + (-11.3851)*query.twxv_twx_calma
+-15.858 + (-8.0594)*query.twxv_twx_calma
+-150 + (math.sin(query.anim_time*2400)*(1-query.twxv_twx_calma))*14
+-150 + math.sin((query.anim_time / 0.7) * 360 + 0) * 30
+-150 + math.sin((query.anim_time / 0.7) * 360 + 180) * 30
+-150 + math.sin(query.anim_time*110+180)*12
+-150 + math.sin(query.anim_time*554)*35
+-150 + math.sin(query.anim_time*700)*10
+-150 + math.sin(query.life_time * 110) * 4
+-150 + math.sin(query.life_time * 1700) * 1.6 * (1-query.twxv_twx_calma)
+-150 - math.sin(query.anim_time * 2100) * 6
+-152.289 + (2.3527)*query.twxv_twx_calma
+-154.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-155+math.sin(query.anim_time*1900)*6*math.clamp((query.anim_time-0.4)*10,0,1)*math.clamp((3.6-query.anim_time)/3.2,0,1)
+-156.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-156.135 + (1.9921)*query.twxv_twx_calma
+-158.943 + (1.468)*query.twxv_twx_calma
+-159.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-16 + math.abs(math.sin(query.anim_time*514))*1.2
+-16.0 + (-0.8571)*query.twxv_twx_calma
+-16.0 + (-1.3571)*query.twxv_twx_calma
+-16.0 + (-1.5714)*query.twxv_twx_calma
+-16.0 + (-1.7143)*query.twxv_twx_calma
+-16.0 + (0.0953)*query.twxv_twx_calma
+-16.0 + (0.2857)*query.twxv_twx_calma
+-16.0 + (0.5714)*query.twxv_twx_calma
+-16.622 + (-11.3609)*query.twxv_twx_calma
+-16.8 + (15.6)*query.twxv_twx_calma
+-160+math.sin(query.anim_time*720+180)*18
+-160+math.sin(query.anim_time*800+0)*20
+-160.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-160.986 + (0.8231)*query.twxv_twx_calma
+-162.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-162.6 + (0.1106)*query.twxv_twx_calma
+-164.156 + (-0.3924)*query.twxv_twx_calma
+-165 + math.sin((query.anim_time / 0.6) * 360 + 0) * 10
+-165 + math.sin((query.anim_time / 0.6) * 360 + 180) * 10
+-166.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-166.031 + (-0.4569)*query.twxv_twx_calma
+-168 + (math.sin(query.anim_time*2200)*(1-query.twxv_twx_calma))*10
+-168.575 + (0.4509)*query.twxv_twx_calma
+-169.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-17.0 + (-0.1429)*query.twxv_twx_calma
+-17.0 + (-0.5714)*query.twxv_twx_calma
+-17.0 + (-2.6224)*query.twxv_twx_calma
+-17.0 + (-8.8755)*query.twxv_twx_calma
+-17.0 + (32.2857)*query.twxv_twx_calma
+-17.0 + (6.9524)*query.twxv_twx_calma
+-17.0 + (7.5827)*query.twxv_twx_calma
+-17.0 + (8.0)*query.twxv_twx_calma
+-17.21 + (9.3686)*query.twxv_twx_calma
+-17.257 + (-4.6997)*query.twxv_twx_calma
+-171.86 + (-7.7143)*query.twxv_twx_calma
+-172 + math.sin(query.anim_time*80+120)*6
+-172.277 + (-0.0694)*query.twxv_twx_calma
+-172.52 + (1.8418)*query.twxv_twx_calma
+-174.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-177.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-18 + (16.2551)*query.twxv_twx_calma
+-18 + (3.0)*query.twxv_twx_calma
+-18+math.sin(query.anim_time*360+180)*5
+-18+math.sin(query.anim_time*900)*3
+-18.0 + (0.5714)*query.twxv_twx_calma
+-18.0 + (0.7143)*query.twxv_twx_calma
+-18.0 + (1.0714)*query.twxv_twx_calma
+-18.0 + (2.0893)*query.twxv_twx_calma
+-18.0 + (6.8036)*query.twxv_twx_calma
+-18.271 + (7.857)*query.twxv_twx_calma
+-18.271 + (8.9713)*query.twxv_twx_calma
+-18.824 + (8.6827)*query.twxv_twx_calma
+-19 + math.sin(query.anim_time*180)*0.4
+-19.0 + (0.7611)*query.twxv_twx_calma
+-19.0 + (1.7143)*query.twxv_twx_calma
+-19.0 + (15.4018)*query.twxv_twx_calma
+-19.0 + (17.7143)*query.twxv_twx_calma
+-19.0 + (5.5179)*query.twxv_twx_calma
+-19.245 + (15.2336)*query.twxv_twx_calma
+-19.43 + (1.6557)*query.twxv_twx_calma
+-19.43 + (13.2369)*query.twxv_twx_calma
+-19.579 + (10.5771)*query.twxv_twx_calma
+-19.605 + (9.5551)*query.twxv_twx_calma
+-19.8 + (10.8)*query.twxv_twx_calma
+-19.8 + (12.3429)*query.twxv_twx_calma
+-19.8 + (13.8857)*query.twxv_twx_calma
+-2 * math.acos(math.clamp((49.6 - math.max(math.min(query.twxv_baja + 34 * (1 - math.clamp(query.anim_time / 1.3, 0, 1)), 46), 0)) / 50.4, 0, 1))
+-2 * math.acos(math.clamp((49.6 - math.max(math.min(query.twxv_baja + 40 * math.clamp((query.anim_time - 0.9) / 0.7, 0, 1), 46), 0)) / 50.4, 0, 1))
+-2 * math.acos(math.clamp((49.6 - math.max(math.min(query.twxv_baja + 40 * math.clamp(query.anim_time / 0.8, 0, 1), 46), 0)) / 50.4, 0, 1))
+-2 * query.twxv_s
+-2 + (3.1429)*query.twxv_twx_calma
+-2 + math.sin(query.anim_time * 600 + 180) * 3
+-2 - math.abs(math.sin((query.anim_time / 0.5) * 360 + 0)) * 3
+-2-math.sin(query.anim_time*120)*1.5
+-2.0 + (0.2857)*query.twxv_twx_calma
+-2.0 + (0.5714)*query.twxv_twx_calma
+-2.0 + (1.2857)*query.twxv_twx_calma
+-2.0 + (1.7143)*query.twxv_twx_calma
+-2.0 + (2.3571)*query.twxv_twx_calma
+-2.052 + (-1.9086)*query.twxv_twx_calma
+-2.122 + (0.0853)*query.twxv_twx_calma
+-2.122 + (1.3284)*query.twxv_twx_calma
+-2.216 + (-2.0136)*query.twxv_twx_calma
+-2.435 + (-0.4439)*query.twxv_twx_calma
+-2.5 + (1.6414)*query.twxv_twx_calma
+-2.5 + (2.8248)*query.twxv_twx_calma
+-2.5 + (2.8571)*query.twxv_twx_calma
+-2.5 + (2.9762)*query.twxv_twx_calma
+-2.667 + (-15.6426)*query.twxv_twx_calma
+-2.667 + (0.2861)*query.twxv_twx_calma
+-2.667 + (0.7623)*query.twxv_twx_calma
+-2.688 + (0.1986)*query.twxv_twx_calma
+-2.688 + (1.6826)*query.twxv_twx_calma
+-2.856 + (-1.446)*query.twxv_twx_calma
+-20 * query.twxv_s
+-20 + (-2.3265)*query.twxv_twx_calma
+-20 + (-2.4286)*query.twxv_twx_calma
+-20 + (-3.502)*query.twxv_twx_calma
+-20 + (-3.5714)*query.twxv_twx_calma
+-20 + (-3.9932)*query.twxv_twx_calma
+-20 + (17.1429)*query.twxv_twx_calma
+-20 + (5.0)*query.twxv_twx_calma
+-20 + math.max(0, math.sin((query.anim_time / 0.45) * 360 + 0)) * 18
+-20 + math.max(0, math.sin((query.anim_time / 0.45) * 360 + 180)) * 18
+-20 + math.sin(query.anim_time*600)*25
+-20 + math.sin(query.anim_time*900)*30
+-20 - math.max(0, -math.sin(query.anim_time*450))*30
+-20 - math.max(0, math.sin(query.anim_time*450))*30
+-20+math.sin(query.anim_time*1080+90)*25
+-20+math.sin(query.anim_time*500+90)*15
+-20-math.sin(query.anim_time*1080+90)*25
+-20-math.sin(query.anim_time*1100+90)*25
+-20.0 + (16.1371)*query.twxv_twx_calma
+-20.0 + (4.7673)*query.twxv_twx_calma
+-20.4 + (10.2)*query.twxv_twx_calma
+-20.4 + (10.4571)*query.twxv_twx_calma
+-20.5 + (-4.2456)*query.twxv_twx_calma
+-20.507 + (11.635)*query.twxv_twx_calma
+-20.667 + (5.6194)*query.twxv_twx_calma
+-20.776 + (15.7231)*query.twxv_twx_calma
+-202.86 + (-2.5714)*query.twxv_twx_calma
+-21 + (-2.8605)*query.twxv_twx_calma
+-21.0 - (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-21.333 + (5.8091)*query.twxv_twx_calma
+-22 + (-1.4932)*query.twxv_twx_calma
+-22 + (-8.4966)*query.twxv_twx_calma
+-22 + (19.2171)*query.twxv_twx_calma
+-22 + math.sin((query.anim_time / 2.0) * 360 + 0) * 3
+-22 + math.sin((query.anim_time / 2.0) * 360 + 180) * 3
+-22 + math.sin(query.anim_time * 2300) * 6
+-22 + math.sin(query.anim_time*1400)*3
+-22+math.sin(query.anim_time*360+0)*5
+-22.0 + (-5.5238)*query.twxv_twx_calma
+-22.0 + (12.0)*query.twxv_twx_calma
+-22.0 + (13.7143)*query.twxv_twx_calma
+-22.0 + (15.4286)*query.twxv_twx_calma
+-22.0 + (3.0714)*query.twxv_twx_calma
+-22.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-22.22 + (10.9613)*query.twxv_twx_calma
+-22.22 + (11.7757)*query.twxv_twx_calma
+-22.352 + (11.5491)*query.twxv_twx_calma
+-22.352 + (9.7201)*query.twxv_twx_calma
+-22.667 + (-2.4936)*query.twxv_twx_calma
+-22.667 + (1.7384)*query.twxv_twx_calma
+-22.667 + (3.9051)*query.twxv_twx_calma
+-22.8 + (15.2571)*query.twxv_twx_calma
+-22.917 + (16.0337)*query.twxv_twx_calma
+-23.0 + (11.7143)*query.twxv_twx_calma
+-23.0 + (12.0)*query.twxv_twx_calma
+-23.073 + (15.0533)*query.twxv_twx_calma
+-23.073 + (6.9627)*query.twxv_twx_calma
+-23.333 + (0.7616)*query.twxv_twx_calma
+-23.4 + (12.8571)*query.twxv_twx_calma
+-23.4 + (18.0)*query.twxv_twx_calma
+-23.618 + (15.3944)*query.twxv_twx_calma
+-23.718 + (10.4651)*query.twxv_twx_calma
+-23.718 + (11.8876)*query.twxv_twx_calma
+-23.86 + (-11.1429)*query.twxv_twx_calma
+-23.912 + (17.8117)*query.twxv_twx_calma
+-24 * query.twxv_s
+-24 + (-0.0816)*query.twxv_twx_calma
+-24 + (-7.1293)*query.twxv_twx_calma
+-24 + (0.2075)*query.twxv_twx_calma
+-24 + (13.4286)*query.twxv_twx_calma
+-24 + (6.0686)*query.twxv_twx_calma
+-24+math.sin(query.anim_time*1900)*4*math.clamp((query.anim_time-0.4)*10,0,1)*math.clamp((3.6-query.anim_time)/3.2,0,1)
+-24.0 + (0.0953)*query.twxv_twx_calma
+-24.0 + (0.2857)*query.twxv_twx_calma
+-24.0 + (0.5714)*query.twxv_twx_calma
+-24.003 + (-4.7719)*query.twxv_twx_calma
+-24.5 + (5.0826)*query.twxv_twx_calma
+-25 + (0.9082)*query.twxv_twx_calma
+-25 + (12.8571)*query.twxv_twx_calma
+-25 + (15.7143)*query.twxv_twx_calma
+-25 + (28.5714)*query.twxv_twx_calma
+-25 + math.cos(query.anim_time*720*1-60) * 18
+-25 + math.sin(query.anim_time*110)*10
+-25 + math.sin(query.life_time * 1600) * 10
+-25.0 + (16.5714)*query.twxv_twx_calma
+-25.0 + (6.2619)*query.twxv_twx_calma
+-25.184 + (17.4444)*query.twxv_twx_calma
+-25.192 + (13.7547)*query.twxv_twx_calma
+-25.468 + (12.6821)*query.twxv_twx_calma
+-25.682 + (19.3374)*query.twxv_twx_calma
+-26 + (-4.415)*query.twxv_twx_calma
+-26 + (1.6599)*query.twxv_twx_calma
+-26.0 + (14.2857)*query.twxv_twx_calma
+-26.0 + (20.0)*query.twxv_twx_calma
+-26.4 + (15.7714)*query.twxv_twx_calma
+-26.662 + (14.1617)*query.twxv_twx_calma
+-26.667 + (1.6313)*query.twxv_twx_calma
+-26.898 + (15.675)*query.twxv_twx_calma
+-26.898 + (19.7974)*query.twxv_twx_calma
+-27 + (3.017)*query.twxv_twx_calma
+-27.2 + (16.9394)*query.twxv_twx_calma
+-27.29 + (13.3946)*query.twxv_twx_calma
+-27.5 + (-11.1429)*query.twxv_twx_calma
+-27.719 + (-5.4909)*query.twxv_twx_calma
+-28 * query.twxv_s
+-28 + (-18.8857)*query.twxv_twx_calma
+-28 + (-2.9116)*query.twxv_twx_calma
+-28 + (3.7007)*query.twxv_twx_calma
+-28 + (4)*query.twxv_twx_calma
+-28 + (math.sin(query.anim_time * 3200)*(1-query.twxv_twx_calma)) * 5
+-28.0 + (-7.5398)*query.twxv_twx_calma
+-28.0 + (-8.2098)*query.twxv_twx_calma
+-28.0 + (12.0)*query.twxv_twx_calma
+-28.0 + (7.5398)*query.twxv_twx_calma
+-28.0 + (8.2098)*query.twxv_twx_calma
+-28.643 + (14.2179)*query.twxv_twx_calma
+-28.643 + (15.3697)*query.twxv_twx_calma
+-28.84 + (19.7331)*query.twxv_twx_calma
+-29.0 + (17.1429)*query.twxv_twx_calma
+-29.084 + (18.9381)*query.twxv_twx_calma
+-29.084 + (8.5024)*query.twxv_twx_calma
+-29.246 + (19.3779)*query.twxv_twx_calma
+-29.248 + (16.1844)*query.twxv_twx_calma
+-29.248 + (18.538)*query.twxv_twx_calma
+-29.626 + (21.9574)*query.twxv_twx_calma
+-29.773 + (19.3693)*query.twxv_twx_calma
+-29.925 + (18.7331)*query.twxv_twx_calma
+-3 + (12.3571)*query.twxv_twx_calma
+-3 + (2.2451)*query.twxv_twx_calma
+-3 + (3.9286)*query.twxv_twx_calma
+-3 + (4.1429)*query.twxv_twx_calma
+-3 + (4.2857)*query.twxv_twx_calma
+-3 + (7.4464)*query.twxv_twx_calma
+-3 + math.sin(query.anim_time * 600 + 0) * 4
+-3.0 + (-6.9524)*query.twxv_twx_calma
+-3.0 + (-8.0)*query.twxv_twx_calma
+-3.0 + (4.2143)*query.twxv_twx_calma
+-3.0 + (4.5714)*query.twxv_twx_calma
+-3.0 + (4.9286)*query.twxv_twx_calma
+-3.12 + (2.8467)*query.twxv_twx_calma
+-3.129 + (2.8196)*query.twxv_twx_calma
+-3.129 + (3.9066)*query.twxv_twx_calma
+-3.159 + (-0.3006)*query.twxv_twx_calma
+-3.317 + (-0.5309)*query.twxv_twx_calma
+-3.391 + (3.0903)*query.twxv_twx_calma
+-3.391 + (4.8496)*query.twxv_twx_calma
+-3.407 + (-2.066)*query.twxv_twx_calma
+-3.5 + (-0.1786)*query.twxv_twx_calma
+-3.536 + (-0.39)*query.twxv_twx_calma
+-3.536 + (1.7053)*query.twxv_twx_calma
+-3.536 + (2.4657)*query.twxv_twx_calma
+-3.536 + (2.8467)*query.twxv_twx_calma
+-3.574 + (0.115)*query.twxv_twx_calma
+-3.574 + (1.334)*query.twxv_twx_calma
+-3.637 + (-2.5706)*query.twxv_twx_calma
+-3.644 + (-1.9249)*query.twxv_twx_calma
+-3.671 + (-0.268)*query.twxv_twx_calma
+-30 * math.pow(math.clamp(1 - query.anim_time / 1.6, 0, 1), 2)
+-30 * query.twxv_s
+-30 + (25.7143)*query.twxv_twx_calma
+-30 + (36.8)*query.twxv_twx_calma
+-30 + (7.5714)*query.twxv_twx_calma
+-30 + (7.8571)*query.twxv_twx_calma
+-30 + math.sin(query.anim_time*1500)*30
+-30 + math.sin(query.anim_time*720)*1.2
+-30 + math.sin(query.anim_time*804)*1.5
+-30+math.sin(query.anim_time*1900)*6*math.clamp((query.anim_time-0.4)*10,0,1)*math.clamp((3.6-query.anim_time)/3.2,0,1)
+-30-math.sin(query.anim_time*720)*40
+-30.0 + (-0.3096)*query.twxv_twx_calma
+-30.0 + (-0.7173)*query.twxv_twx_calma
+-30.0 + (-15.4231)*query.twxv_twx_calma
+-30.0 + (-2.3333)*query.twxv_twx_calma
+-30.0 + (0.6904)*query.twxv_twx_calma
+-30.0 + (0.7173)*query.twxv_twx_calma
+-30.0 + (10.4761)*query.twxv_twx_calma
+-30.0 + (15.4231)*query.twxv_twx_calma
+-30.033 + (23.2611)*query.twxv_twx_calma
+-31 * query.twxv_s
+-31.508 + (21.739)*query.twxv_twx_calma
+-31.82 + (15.3445)*query.twxv_twx_calma
+-31.82 + (25.6169)*query.twxv_twx_calma
+-31.865 + (-4.1103)*query.twxv_twx_calma
+-32 + (0.3946)*query.twxv_twx_calma
+-32 + (0.9728)*query.twxv_twx_calma
+-32 + (29.44)*query.twxv_twx_calma
+-32 + math.sin(query.anim_time*180+40)*2
+-32.761 + (19.382)*query.twxv_twx_calma
+-32.761 + (23.2203)*query.twxv_twx_calma
+-33 * query.twxv_s
+-33.0 + (-0.4554)*query.twxv_twx_calma
+-33.584 + (19.8201)*query.twxv_twx_calma
+-33.584 + (22.1709)*query.twxv_twx_calma
+-34 + (-28.2857)*query.twxv_twx_calma
+-34 + (-3.8571)*query.twxv_twx_calma
+-34 + (11.0)*query.twxv_twx_calma
+-34.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-34.272 + (-2.5913)*query.twxv_twx_calma
+-34.64 + (20.3331)*query.twxv_twx_calma
+-34.64 + (27.1331)*query.twxv_twx_calma
+-34.842 + (10.3429)*query.twxv_twx_calma
+-35 + math.sin(query.anim_time*720*2-100) * 5
+-35.0 + (-17.1034)*query.twxv_twx_calma
+-35.0 + (17.1034)*query.twxv_twx_calma
+-35.864 + (18.1091)*query.twxv_twx_calma
+-36 + (-9.1429)*query.twxv_twx_calma
+-36 + (31.2857)*query.twxv_twx_calma
+-36 + (4.2925)*query.twxv_twx_calma
+-36.0 + (16.0)*query.twxv_twx_calma
+-36.0 + (8.0)*query.twxv_twx_calma
+-36.139 + (24.6381)*query.twxv_twx_calma
+-36.5 * query.twxv_s
+-36.504 + (21.4521)*query.twxv_twx_calma
+-36.504 + (25.6943)*query.twxv_twx_calma
+-36.8 + (21.3536)*query.twxv_twx_calma
+-36.86 + (-5.5714)*query.twxv_twx_calma
+-37.315 + (26.0763)*query.twxv_twx_calma
+-37.779 + (26.1814)*query.twxv_twx_calma
+-37.905 + (23.7284)*query.twxv_twx_calma
+-37.962 + (26.127)*query.twxv_twx_calma
+-38 * query.twxv_s
+-38 + (6.5102)*query.twxv_twx_calma
+-38-math.sin(query.anim_time*240+0)*6
+-38.901 + (27.4159)*query.twxv_twx_calma
+-39.0 + (2.6224)*query.twxv_twx_calma
+-39.0 + (8.8755)*query.twxv_twx_calma
+-4 * query.twxv_s
+-4 + (-0.2041)*query.twxv_twx_calma
+-4 + (-0.8637)*query.twxv_twx_calma
+-4 + (-1.9041)*query.twxv_twx_calma
+-4 + (-2.8424)*query.twxv_twx_calma
+-4 + (-3.3846)*query.twxv_twx_calma
+-4 + (-3.4273)*query.twxv_twx_calma
+-4 + (-3.707)*query.twxv_twx_calma
+-4 + (2.3393)*query.twxv_twx_calma
+-4 + (3.4286)*query.twxv_twx_calma
+-4 + (3.5714)*query.twxv_twx_calma
+-4 + (4.2143)*query.twxv_twx_calma
+-4 + (4.2857)*query.twxv_twx_calma
+-4 + (4.8571)*query.twxv_twx_calma
+-4 + (6.1429)*query.twxv_twx_calma
+-4 + (8.9048)*query.twxv_twx_calma
+-4 + math.sin(query.anim_time * 600 + -50) * 14
+-4 + math.sin(query.anim_time * 600 + 130) * 14
+-4 + math.sin(query.anim_time * 600 + 140) * 9
+-4 + math.sin(query.anim_time * 600 + 320) * 9
+-4 + math.sin(query.anim_time*720*2-90) * 5
+-4 - math.max(0, math.sin(query.anim_time * 600 + 110)) * 58
+-4 - math.max(0, math.sin(query.anim_time * 600 + 290)) * 58
+-4.0 + (-0.2976)*query.twxv_twx_calma
+-4.0 + (-1.1429)*query.twxv_twx_calma
+-4.0 + (-1.25)*query.twxv_twx_calma
+-4.0 + (-1.7143)*query.twxv_twx_calma
+-4.0 + (-17.2432)*query.twxv_twx_calma
+-4.0 + (-2.2857)*query.twxv_twx_calma
+-4.0 + (-2.3036)*query.twxv_twx_calma
+-4.0 + (-2.4107)*query.twxv_twx_calma
+-4.0 + (-2.4286)*query.twxv_twx_calma
+-4.0 + (-2.5714)*query.twxv_twx_calma
+-4.0 + (-2.6786)*query.twxv_twx_calma
+-4.0 + (-2.7321)*query.twxv_twx_calma
+-4.0 + (-24.0714)*query.twxv_twx_calma
+-4.0 + (-3.4273)*query.twxv_twx_calma
+-4.0 + (0.5357)*query.twxv_twx_calma
+-4.0 + (0.8571)*query.twxv_twx_calma
+-4.0 + (1.9643)*query.twxv_twx_calma
+-4.0 + (2.1429)*query.twxv_twx_calma
+-4.0 + (3.2857)*query.twxv_twx_calma
+-4.0 + (3.4286)*query.twxv_twx_calma
+-4.224 + (-2.1745)*query.twxv_twx_calma
+-4.243 + (2.0462)*query.twxv_twx_calma
+-4.243 + (3.4159)*query.twxv_twx_calma
+-4.322 + (0.933)*query.twxv_twx_calma
+-4.362 + (1.0384)*query.twxv_twx_calma
+-4.366 + (0.2286)*query.twxv_twx_calma
+-4.396 + (0.9757)*query.twxv_twx_calma
+-4.483 + (-0.446)*query.twxv_twx_calma
+-4.552 + (1.2442)*query.twxv_twx_calma
+-4.56 + (-1.2571)*query.twxv_twx_calma
+-4.588 + (-0.7561)*query.twxv_twx_calma
+-4.633 + (-1.7208)*query.twxv_twx_calma
+-4.644 + (-9.7729)*query.twxv_twx_calma
+-4.644 + (0.4409)*query.twxv_twx_calma
+-4.644 + (10.2137)*query.twxv_twx_calma
+-4.75 + (-0.3929)*query.twxv_twx_calma
+-4.839 + (-0.1214)*query.twxv_twx_calma
+-4.847 + (-1.054)*query.twxv_twx_calma
+-4.884 + (-0.0427)*query.twxv_twx_calma
+-4.95 + (2.3871)*query.twxv_twx_calma
+-4.95 + (3.985)*query.twxv_twx_calma
+-40 + (-2.5714)*query.twxv_twx_calma
+-40 + (-3.1429)*query.twxv_twx_calma
+-40 + (7.8435)*query.twxv_twx_calma
+-40 + math.sin((query.anim_time / 0.5) * 720) * 20
+-40 + math.sin(query.anim_time * 3100) * 8
+-40 + math.sin(query.anim_time*180)*4
+-40 - math.sin(query.anim_time * 1500) * 6
+-40+math.sin(query.anim_time*720+90)*25
+-40.0 + (0.4047)*query.twxv_twx_calma
+-40.0 + (1.4047)*query.twxv_twx_calma
+-40.0 + (28.8196)*query.twxv_twx_calma
+-40.0 + (6.3571)*query.twxv_twx_calma
+-40.9471 + math.sin(query.life_time * 540) * 18
+-41 * query.twxv_s
+-41.292 + (19.4261)*query.twxv_twx_calma
+-41.292 + (22.4281)*query.twxv_twx_calma
+-41.5 + (0.5089)*query.twxv_twx_calma
+-42 * math.pow(math.clamp(query.anim_time / 1.3, 0, 1), 1.6)
+-42.0 + (-0.4956)*query.twxv_twx_calma
+-42.272 + (24.6736)*query.twxv_twx_calma
+-42.272 + (27.839)*query.twxv_twx_calma
+-42.498 + (2.1874)*query.twxv_twx_calma
+-43.536 + (23.427)*query.twxv_twx_calma
+-43.536 + (31.3967)*query.twxv_twx_calma
+-44.142 + (11.3851)*query.twxv_twx_calma
+-44.142 + (8.0594)*query.twxv_twx_calma
+-44.971 + (13.6626)*query.twxv_twx_calma
+-44.971 + (8.184)*query.twxv_twx_calma
+-45 + math.sin(query.anim_time * 2000) * 8
+-45 + math.sin(query.anim_time * 2200) * 8
+-45.0 + (-2.4286)*query.twxv_twx_calma
+-45.0 + (32.3312)*query.twxv_twx_calma
+-45.333 + (18.5711)*query.twxv_twx_calma
+-45.575 + (26.3454)*query.twxv_twx_calma
+-45.575 + (31.9414)*query.twxv_twx_calma
+-45.911 + (0.408)*query.twxv_twx_calma
+-46 * query.twxv_s
+-46.632 + (32.4521)*query.twxv_twx_calma
+-46.75 + (4.2946)*query.twxv_twx_calma
+-47.05 + (11.1816)*query.twxv_twx_calma
+-47.05 + (14.9214)*query.twxv_twx_calma
+-47.238 + (29.448)*query.twxv_twx_calma
+-48 * query.twxv_s
+-48 + math.sin(query.anim_time * 600 + 180) * 18
+-48 + math.sin(query.anim_time * 600 + 360) * 18
+-49.577 + (32.5331)*query.twxv_twx_calma
+-49.86 + (-1.8571)*query.twxv_twx_calma
+-5 * query.twxv_s
+-5 + (5.5714)*query.twxv_twx_calma
+-5 + math.sin(query.anim_time * 600 + 140) * 10
+-5 + math.sin(query.anim_time * 600 + 150) * 4
+-5 + math.sin(query.anim_time*360)*8
+-5.0 + (-1.039)*query.twxv_twx_calma
+-5.0 + (-2.7393)*query.twxv_twx_calma
+-5.0 + (-4.1048)*query.twxv_twx_calma
+-5.0 + (2.2857)*query.twxv_twx_calma
+-5.0 + (3.0714)*query.twxv_twx_calma
+-5.0 + (3.2143)*query.twxv_twx_calma
+-5.0 + (3.4286)*query.twxv_twx_calma
+-5.0 + (3.5923)*query.twxv_twx_calma
+-5.0 + (3.6429)*query.twxv_twx_calma
+-5.0 + (4.4286)*query.twxv_twx_calma
+-5.075 + (1.2891)*query.twxv_twx_calma
+-5.122 + (1.8204)*query.twxv_twx_calma
+-5.33 + (7.56)*query.twxv_twx_calma
+-5.333 + (-0.1909)*query.twxv_twx_calma
+-5.333 + (-0.7623)*query.twxv_twx_calma
+-5.333 + (2.2854)*query.twxv_twx_calma
+-5.387 + (-1.0885)*query.twxv_twx_calma
+-5.68 + (-3.7743)*query.twxv_twx_calma
+-5.723 + (-0.8066)*query.twxv_twx_calma
+-5.723 + (0.5727)*query.twxv_twx_calma
+-5.787 + (0.5283)*query.twxv_twx_calma
+-5.854 + (-1.0926)*query.twxv_twx_calma
+-5.888 + (-0.2969)*query.twxv_twx_calma
+-5.981 + (-1.7476)*query.twxv_twx_calma
+-50 + (7.4286)*query.twxv_twx_calma
+-50 + math.sin(query.anim_time * 2600) * 6
+-50.0 + (15.851)*query.twxv_twx_calma
+-50.0 + (16.1011)*query.twxv_twx_calma
+-50.0 + (3.6517)*query.twxv_twx_calma
+-50.0 + (8.0506)*query.twxv_twx_calma
+-50.442 + (5.3213)*query.twxv_twx_calma
+-50.458 + (27.7721)*query.twxv_twx_calma
+-50.458 + (31.9069)*query.twxv_twx_calma
+-51.0 + (-0.1004)*query.twxv_twx_calma
+-51.0 + (0.3281)*query.twxv_twx_calma
+-52 + (9.0)*query.twxv_twx_calma
+-52 + math.sin(query.anim_time*2600)*8
+-52.0 + (17.2432)*query.twxv_twx_calma
+-52.333 + (-16.667)*query.twxv_twx_calma
+-52.5 + (18.1543)*query.twxv_twx_calma
+-52.5 + (5.3633)*query.twxv_twx_calma
+-53.0 + (4.5877)*query.twxv_twx_calma
+-53.5 + (5.0921)*query.twxv_twx_calma
+-53.955 + (30.6019)*query.twxv_twx_calma
+-53.955 + (37.5726)*query.twxv_twx_calma
+-55 + math.sin(query.anim_time*180+180)*4
+-55+math.sin(query.anim_time*600)*50
+-56.54 + (2.7349)*query.twxv_twx_calma
+-56.667 + (-8.6663)*query.twxv_twx_calma
+-56.667 + (21.8873)*query.twxv_twx_calma
+-57.881 + (-7.0853)*query.twxv_twx_calma
+-58.375 + (-8.3733)*query.twxv_twx_calma
+-58.879 + (3.4047)*query.twxv_twx_calma
+-6 * query.twxv_s
+-6 + (-0.2877)*query.twxv_twx_calma
+-6 + (-1.2428)*query.twxv_twx_calma
+-6 + (-9.0)*query.twxv_twx_calma
+-6 + (1.0476)*query.twxv_twx_calma
+-6 + (2.3571)*query.twxv_twx_calma
+-6 + (5.0893)*query.twxv_twx_calma
+-6 + (5.6571)*query.twxv_twx_calma
+-6 + (5.9821)*query.twxv_twx_calma
+-6 + (6.4286)*query.twxv_twx_calma
+-6 + (6.5051)*query.twxv_twx_calma
+-6 + (8.0)*query.twxv_twx_calma
+-6 + (8.4286)*query.twxv_twx_calma
+-6 + (8.7143)*query.twxv_twx_calma
+-6 + (9.4286)*query.twxv_twx_calma
+-6 + math.sin(query.anim_time * 1200 + -200) * 8
+-6 + math.sin(query.anim_time * 1200 + 0) * 3
+-6 + math.sin(query.anim_time * 600 + -20) * 26
+-6 + math.sin(query.anim_time * 600 + -20) * 35
+-6 + math.sin(query.anim_time * 600 + 100) * 12
+-6 + math.sin(query.anim_time * 600 + 140) * 12
+-6 + math.sin(query.anim_time * 600 + 160) * 35
+-6 + math.sin(query.anim_time * 600 + 20) * 22
+-6 + math.sin(query.anim_time * 600 + 240) * 8
+-6 + math.sin(query.anim_time * 600 + 60) * 14
+-6 + math.sin(query.anim_time * 600 + 60) * 8
+-6 + math.sin(query.anim_time * 90 + -120) * 8
+-6+math.sin(query.anim_time*180+90)*5
+-6+math.sin(query.anim_time*300+0)*3
+-6+math.sin(query.anim_time*720+0)*10
+-6.0 + (-0.4286)*query.twxv_twx_calma
+-6.0 + (-0.8699)*query.twxv_twx_calma
+-6.0 + (-12.5)*query.twxv_twx_calma
+-6.0 + (-15.851)*query.twxv_twx_calma
+-6.0 + (-2.2857)*query.twxv_twx_calma
+-6.0 + (1.7143)*query.twxv_twx_calma
+-6.0 + (4.3108)*query.twxv_twx_calma
+-6.083 + (-2.1194)*query.twxv_twx_calma
+-6.107 + (1.708)*query.twxv_twx_calma
+-6.116 + (-1.7598)*query.twxv_twx_calma
+-6.121 + (1.1389)*query.twxv_twx_calma
+-6.246 + (2.333)*query.twxv_twx_calma
+-6.266 + (1.4899)*query.twxv_twx_calma
+-6.375 + (-2.3929)*query.twxv_twx_calma
+-6.424 + (1.1219)*query.twxv_twx_calma
+-6.433 + (2.5259)*query.twxv_twx_calma
+-6.442 + (6.0904)*query.twxv_twx_calma
+-6.449 + (-1.175)*query.twxv_twx_calma
+-6.457 + (-12.0886)*query.twxv_twx_calma
+-6.457 + (1.0824)*query.twxv_twx_calma
+-6.457 + (13.171)*query.twxv_twx_calma
+-6.507 + (-1.8734)*query.twxv_twx_calma
+-6.667 + (-0.5473)*query.twxv_twx_calma
+-6.667 + (-9.214)*query.twxv_twx_calma
+-6.667 + (0.7623)*query.twxv_twx_calma
+-6.667 + (0.9527)*query.twxv_twx_calma
+-6.889 + (-0.158)*query.twxv_twx_calma
+-6.901 + (0.5906)*query.twxv_twx_calma
+-6.944 + (-1.0651)*query.twxv_twx_calma
+-6.944 + (2.0517)*query.twxv_twx_calma
+-60 + (math.sin(query.anim_time*2200)*(1-query.twxv_twx_calma))*4
+-60 + math.sin(query.anim_time*360)*6
+-60 + math.sin(query.anim_time*450)*28
+-60 + math.sin(query.life_time*1400)*10
+-60 - math.sin(query.anim_time*450)*28
+-60+math.sin(query.anim_time*1300)*14*math.clamp(1-query.anim_time/2.5,0,1)
+-60.0 + (-6.2857)*query.twxv_twx_calma
+-60.25 + (9.7231)*query.twxv_twx_calma
+-61.491 + (-3.7744)*query.twxv_twx_calma
+-61.688 + (12.1611)*query.twxv_twx_calma
+-62 + (-2.2857)*query.twxv_twx_calma
+-62 + math.sin(query.anim_time * 90 + 30) * 2
+-62 + math.sin(query.anim_time * 90) * 2
+-62 + math.sin(query.anim_time*1100)*8
+-62 + math.sin(query.anim_time*180)*4
+-62 + math.sin(query.anim_time*900)*4
+-62.0 + (-0.4933)*query.twxv_twx_calma
+-62.841 + (42.8827)*query.twxv_twx_calma
+-63.721 + (-7.2686)*query.twxv_twx_calma
+-636.86 + (7.8043)*query.twxv_twx_calma
+-64.0 + (11.0401)*query.twxv_twx_calma
+-64.0 + (16.8794)*query.twxv_twx_calma
+-64.231 + (44.498)*query.twxv_twx_calma
+-65 + math.sin(query.anim_time*720*2-60) * 5
+-651.6 + (-20.5929)*query.twxv_twx_calma
+-66.963 + (6.197)*query.twxv_twx_calma
+-667.86 + (23.4129)*query.twxv_twx_calma
+-669.6 + (-0.4286)*query.twxv_twx_calma
+-67.289 + (0.6159)*query.twxv_twx_calma
+-67.5 + math.sin(query.anim_time*720*2-140) * 7
+-67.878 + (1.4339)*query.twxv_twx_calma
+-675.6 + (7.3386)*query.twxv_twx_calma
+-68 + (-5.7143)*query.twxv_twx_calma
+-68 + (-6.4286)*query.twxv_twx_calma
+-68 + (14.8286)*query.twxv_twx_calma
+-68 + math.sin((query.anim_time / 0.7) * 360 + 45) * 5
+-68.0 + (-6.4286)*query.twxv_twx_calma
+-68.0 + (19.5)*query.twxv_twx_calma
+-68.0 + (38.8571)*query.twxv_twx_calma
+-68.97 + (22.8747)*query.twxv_twx_calma
+-68.97 + (30.5247)*query.twxv_twx_calma
+-698.86 + (41.7357)*query.twxv_twx_calma
+-7 + (-8.0)*query.twxv_twx_calma
+-7 + math.sin(query.anim_time * 1200 + -30) * 2.5
+-7.0 + (-0.1607)*query.twxv_twx_calma
+-7.0 + (-0.375)*query.twxv_twx_calma
+-7.0 + (0.2679)*query.twxv_twx_calma
+-7.0 + (0.6964)*query.twxv_twx_calma
+-7.0 + (5.0293)*query.twxv_twx_calma
+-7.102 + (10.5549)*query.twxv_twx_calma
+-7.102 + (7.4293)*query.twxv_twx_calma
+-7.12 + (-2.1157)*query.twxv_twx_calma
+-7.125 + (0.1071)*query.twxv_twx_calma
+-7.137 + (1.3081)*query.twxv_twx_calma
+-7.137 + (3.203)*query.twxv_twx_calma
+-7.145 + (-0.4565)*query.twxv_twx_calma
+-7.201 + (-1.6039)*query.twxv_twx_calma
+-7.244 + (-0.0822)*query.twxv_twx_calma
+-7.25 + (-0.2857)*query.twxv_twx_calma
+-7.274 + (10.7269)*query.twxv_twx_calma
+-7.274 + (11.082)*query.twxv_twx_calma
+-7.458 + (-0.0834)*query.twxv_twx_calma
+-7.5 + (-0.0067)*query.twxv_twx_calma
+-7.5 + (-18.1543)*query.twxv_twx_calma
+-7.5 + (-3.4286)*query.twxv_twx_calma
+-7.5 + (-5.3633)*query.twxv_twx_calma
+-7.5 + math.sin(query.anim_time*720*1-110) * 7
+-7.598 + (-0.7717)*query.twxv_twx_calma
+-7.605 + (1.5534)*query.twxv_twx_calma
+-7.625 + (-0.7924)*query.twxv_twx_calma
+-7.69 + (-1.1599)*query.twxv_twx_calma
+-7.75 + (-2.346)*query.twxv_twx_calma
+-7.8 + (14.5714)*query.twxv_twx_calma
+-7.922 + (-4.6204)*query.twxv_twx_calma
+-7.946 + (1.2105)*query.twxv_twx_calma
+-70 + (19.6286)*query.twxv_twx_calma
+-70 + math.sin(query.anim_time * 1800) * 6
+-70 + math.sin(query.anim_time*1200)*7
+-70 + math.sin(query.life_time*1400)*12
+-70 - math.max(0, math.sin((query.anim_time / 0.5) * 360 + 0)) * 55
+-70 - math.max(0, math.sin((query.anim_time / 0.5) * 360 + 180)) * 55
+-70 - math.max(0, math.sin((query.anim_time / 0.5) * 360)) * 55
+-70*query.twxv_br - query.twxv_mat*math.sin(query.twxv_t*1800)*10
+-70+math.sin(query.anim_time*70)*2
+-70.0 + (-5.1429)*query.twxv_twx_calma
+-70.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-70.355 + (17.049)*query.twxv_twx_calma
+-70.355 + (28.4627)*query.twxv_twx_calma
+-72 + (-2.1429)*query.twxv_twx_calma
+-72 + (-2.5714)*query.twxv_twx_calma
+-72 + (0.4286)*query.twxv_twx_calma
+-72.0 + (-2.1429)*query.twxv_twx_calma
+-72.0 + (-2.5714)*query.twxv_twx_calma
+-72.0 + (-4.3333)*query.twxv_twx_calma
+-72.729 + (4.829)*query.twxv_twx_calma
+-73.0 + (0.596)*query.twxv_twx_calma
+-73.278 + (-4.0877)*query.twxv_twx_calma
+-73.575 + (8.0923)*query.twxv_twx_calma
+-74.0 + (-1.7381)*query.twxv_twx_calma
+-74.222 + (-2.1113)*query.twxv_twx_calma
+-75 + math.sin((query.anim_time / 0.7) * 360 + 0) * 18
+-75 + math.sin((query.anim_time / 0.7) * 360 + 180) * 18
+-75 + math.sin(query.anim_time*1800)*8
+-75 - math.sin(query.anim_time*660)*3
+-75 - math.sin(query.anim_time*720)*3
+-75 - math.sin(query.anim_time*840)*3
+-75.0 + (1.2857)*query.twxv_twx_calma
+-75.0 + (14.9524)*query.twxv_twx_calma
+-75.0 + (17.0714)*query.twxv_twx_calma
+-75.0 + (32.422)*query.twxv_twx_calma
+-75.0 + (34.2203)*query.twxv_twx_calma
+-75.333 + (-0.8097)*query.twxv_twx_calma
+-75.372 + (7.6636)*query.twxv_twx_calma
+-76.444 + (0.4203)*query.twxv_twx_calma
+-76.5 + (0.4127)*query.twxv_twx_calma
+-76.879 + (0.1134)*query.twxv_twx_calma
+-77.0 + (3.0)*query.twxv_twx_calma
+-77.0 + (3.8571)*query.twxv_twx_calma
+-77.333 + (6.714)*query.twxv_twx_calma
+-78 + math.sin(query.life_time * 90) * 3
+-78.667 + (2.8337)*query.twxv_twx_calma
+-78.667 + (5.9687)*query.twxv_twx_calma
+-79.0 + (2.881)*query.twxv_twx_calma
+-79.0 + (8.8096)*query.twxv_twx_calma
+-8 * (query.twx_lado == 0 ? 1 : -1) * math.clamp(1 - query.anim_time / 1.2, 0, 1)
+-8 * query.twxv_s
+-8 + (0.1538)*query.twxv_twx_calma
+-8 + (0.8498)*query.twxv_twx_calma
+-8 + (1.0037)*query.twxv_twx_calma
+-8 + (10.1429)*query.twxv_twx_calma
+-8 + (15.3333)*query.twxv_twx_calma
+-8 + (4.0)*query.twxv_twx_calma
+-8 + (5.7143)*query.twxv_twx_calma
+-8 + (6.8571)*query.twxv_twx_calma
+-8 + (8.0)*query.twxv_twx_calma
+-8 + math.sin(query.anim_time * 1200 + -160) * 8
+-8 + math.sin(query.anim_time * 600 + 100) * 16
+-8 + math.sin(query.anim_time * 600 + 180) * 9
+-8 + math.sin(query.anim_time * 600 + 20) * 30
+-8 + math.sin(query.anim_time * 600 + 200) * 30
+-8 + math.sin(query.anim_time * 600 + 60) * 18
+-8 + math.sin(query.anim_time * 90 + -160) * 10
+-8 + math.sin(query.anim_time*720)*6
+-8 + math.sin(query.anim_time*900)*6
+-8 - math.max(0, -math.sin(query.anim_time*720*1-30)) * 30
+-8 - math.max(0, math.sin(query.anim_time*720*1-30)) * 30
+-8 - math.sin(query.anim_time*660)*6
+-8 - math.sin(query.anim_time*660+180)*6
+-8 - math.sin(query.anim_time*720)*6
+-8 - math.sin(query.anim_time*720+180)*6
+-8-math.max(0,math.sin(query.anim_time*120))*1.0
+-8-math.max(0,math.sin(query.anim_time*120))*1.5
+-8-math.max(0,math.sin(query.anim_time*300))*6.0
+-8-math.max(0,math.sin(query.anim_time*450))*8.0
+-8-math.max(0,math.sin(query.anim_time*600))*10.0
+-8.0 + (-1.7143)*query.twxv_twx_calma
+-8.0 + (-1.9509)*query.twxv_twx_calma
+-8.0 + (-17.7143)*query.twxv_twx_calma
+-8.0 + (-2.7381)*query.twxv_twx_calma
+-8.0 + (-4.8096)*query.twxv_twx_calma
+-8.0 + (-8.5953)*query.twxv_twx_calma
+-8.0 + (0.0849)*query.twxv_twx_calma
+-8.0 + (0.7634)*query.twxv_twx_calma
+-8.0 + (2.2857)*query.twxv_twx_calma
+-8.0 + (4.5714)*query.twxv_twx_calma
+-8.09 + (-1.3957)*query.twxv_twx_calma
+-8.098 + (-0.3497)*query.twxv_twx_calma
+-8.125 + (1.3929)*query.twxv_twx_calma
+-8.134 + (-1.035)*query.twxv_twx_calma
+-8.156 + (-0.1877)*query.twxv_twx_calma
+-8.333 + (-9.0599)*query.twxv_twx_calma
+-8.347 + (-0.3329)*query.twxv_twx_calma
+-8.396 + (1.5025)*query.twxv_twx_calma
+-8.451 + (2.1075)*query.twxv_twx_calma
+-8.483 + (0.2053)*query.twxv_twx_calma
+-8.491 + (2.1926)*query.twxv_twx_calma
+-8.5 + (-0.0223)*query.twxv_twx_calma
+-8.5 + (0.9643)*query.twxv_twx_calma
+-8.542 + (-0.0444)*query.twxv_twx_calma
+-8.655 + (1.0109)*query.twxv_twx_calma
+-8.667 + (-0.7616)*query.twxv_twx_calma
+-8.667 + (-6.714)*query.twxv_twx_calma
+-8.708 + (1.4466)*query.twxv_twx_calma
+-8.75 + (0.0134)*query.twxv_twx_calma
+-8.751 + (0.6714)*query.twxv_twx_calma
+-8.813 + (0.647)*query.twxv_twx_calma
+-8.825 + (1.166)*query.twxv_twx_calma
+-8.875 + (1.9821)*query.twxv_twx_calma
+-8.918 + (1.6485)*query.twxv_twx_calma
+-8.95 + (-11.1816)*query.twxv_twx_calma
+-8.95 + (-14.9214)*query.twxv_twx_calma
+-82 + (8.2857)*query.twxv_twx_calma
+-82 + (8.5714)*query.twxv_twx_calma
+-82 + math.sin((query.anim_time / 0.7) * 360 + 0) * 28
+-82 + math.sin((query.anim_time / 0.7) * 360 + 180) * 28
+-82.0 + (14.6429)*query.twxv_twx_calma
+-82.0 + (8.2857)*query.twxv_twx_calma
+-83.333 + (-0.2384)*query.twxv_twx_calma
+-84 + math.sin(query.life_time * 70) * 1.2
+-84 - (1 - query.twx_alto) * 112
+-84-math.max(0,math.sin(query.anim_time*450))*24.0
+-85.0 + (35.9236)*query.twxv_twx_calma
+-85.203 + (0.2606)*query.twxv_twx_calma
+-85.755 + (-0.1666)*query.twxv_twx_calma
+-87.203 + (5.5847)*query.twxv_twx_calma
+-9 * query.twxv_s
+-9 + (0.8516)*query.twxv_twx_calma
+-9 + (10.7143)*query.twxv_twx_calma
+-9 + (12.0)*query.twxv_twx_calma
+-9 + (4.0714)*query.twxv_twx_calma
+-9 + (4.5714)*query.twxv_twx_calma
+-9 + (7.3111)*query.twxv_twx_calma
+-9.0 + (-12.0)*query.twxv_twx_calma
+-9.0 + (0.0134)*query.twxv_twx_calma
+-9.0 + (1.1918)*query.twxv_twx_calma
+-9.0 + (16.5714)*query.twxv_twx_calma
+-9.019 + (8.5269)*query.twxv_twx_calma
+-9.021 + (0.8403)*query.twxv_twx_calma
+-9.089 + (0.1841)*query.twxv_twx_calma
+-9.089 + (6.837)*query.twxv_twx_calma
+-9.116 + (0.9116)*query.twxv_twx_calma
+-9.2 + (12.6409)*query.twxv_twx_calma
+-9.2 + (9.2)*query.twxv_twx_calma
+-9.333 + (-0.4766)*query.twxv_twx_calma
+-9.333 + (-1.429)*query.twxv_twx_calma
+-9.333 + (0.9726)*query.twxv_twx_calma
+-9.436 + (1.3356)*query.twxv_twx_calma
+-9.5 + (0.0357)*query.twxv_twx_calma
+-9.54 + (0.6014)*query.twxv_twx_calma
+-9.553 + (2.3839)*query.twxv_twx_calma
+-9.6 + (23.3143)*query.twxv_twx_calma
+-9.6 + (8.87)*query.twxv_twx_calma
+-9.61 + (3.3129)*query.twxv_twx_calma
+-9.68 + (8.39)*query.twxv_twx_calma
+-9.722 + (0.4734)*query.twxv_twx_calma
+-9.75 + (0.1071)*query.twxv_twx_calma
+-9.88 + (3.0395)*query.twxv_twx_calma
+-9.995 + (4.5776)*query.twxv_twx_calma
+-90.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-92 + (-6.5)*query.twxv_twx_calma
+-92-math.max(0,-math.sin(query.anim_time*450))*20.0
+-92-math.max(0,math.sin(query.anim_time*120))*4.5
+-92-math.max(0,math.sin(query.anim_time*300))*18.0
+-92-math.max(0,math.sin(query.anim_time*600))*30.0
+-93.411 + (-1.8584)*query.twxv_twx_calma
+-94.25 + (4.2567)*query.twxv_twx_calma
+-95 + (-5.8571)*query.twxv_twx_calma
+-95-math.max(0,-math.sin(query.anim_time*120))*2.0
+-95-math.max(0,-math.sin(query.anim_time*120))*3.0
+-95-math.max(0,-math.sin(query.anim_time*300))*12.0
+-95-math.max(0,-math.sin(query.anim_time*450))*16.0
+-95-math.max(0,-math.sin(query.anim_time*600))*20.0
+-95.774 + (-11.2559)*query.twxv_twx_calma
+-96 + (12.0)*query.twxv_twx_calma
+-96.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+-96.978 + (4.5354)*query.twxv_twx_calma
+-99.375 + (1.846)*query.twxv_twx_calma
+-math.abs(math.sin((query.anim_time / 0.5) * 360)) * 1.2
+-math.abs(math.sin(query.anim_time * 360)) * 0.6
+-math.acos(math.clamp((49.6 - math.max(math.min(query.twxv_baja + 34 * (1 - math.clamp(query.anim_time / 1.3, 0, 1)), 46), 0)) / 50.4, 0, 1))
+-math.acos(math.clamp((49.6 - math.max(math.min(query.twxv_baja + 40 * math.clamp((query.anim_time - 0.9) / 0.7, 0, 1), 46), 0)) / 50.4, 0, 1))
+-math.acos(math.clamp((49.6 - math.max(math.min(query.twxv_baja + 40 * math.clamp(query.anim_time / 0.8, 0, 1), 46), 0)) / 50.4, 0, 1))
+-math.max(0, math.sin((query.anim_time / 0.5) * 360 + 90)) * 55
+-math.sin((query.anim_time / 0.5) * 360 + 0) * 15
+-math.sin((query.anim_time*900)*1+0)*13+math.sin((query.anim_time*900)*2+40)*3
+-math.sin((query.anim_time*900)*1+0)*5
+-math.sin((query.anim_time*900)*1+0)*9+math.sin((query.anim_time*900)*2+40)*3
+-math.sin((query.anim_time/0.55)*360*2)*4
+-math.sin(query.anim_time * 1300) * 25
+-math.sin(query.anim_time * 1400) * 20
+-math.sin(query.anim_time * 200) * 3
+-math.sin(query.anim_time * 2300) * 4
+-math.sin(query.anim_time * 2400) * 15
+-math.sin(query.anim_time * 2800) * 20
+-math.sin(query.anim_time*1080)*30
+-math.sin(query.anim_time*1100+0)*35
+-math.sin(query.anim_time*120)*0.8+math.sin(query.anim_time*1300)*2*(1-query.twxv_twx_calma)
+-math.sin(query.anim_time*180+40)*3
+-math.sin(query.anim_time*300)*4.8+math.sin(query.anim_time*1300)*2*(1-query.twxv_twx_calma)
+-math.sin(query.anim_time*360+60)*1.5
+-math.sin(query.anim_time*450)*10
+-math.sin(query.anim_time*450)*20
+-math.sin(query.anim_time*450)*22
+-math.sin(query.anim_time*450)*28
+-math.sin(query.anim_time*450)*6.4+math.sin(query.anim_time*1300)*2*(1-query.twxv_twx_calma)
+-math.sin(query.anim_time*540)*6
+-math.sin(query.anim_time*600)*26
+-math.sin(query.anim_time*600)*32
+-math.sin(query.anim_time*600)*8.0+math.sin(query.anim_time*1300)*2*(1-query.twxv_twx_calma)
+-math.sin(query.anim_time*600+0)*35
+-math.sin(query.anim_time*660)*4
+-math.sin(query.anim_time*720)*16
+-math.sin(query.anim_time*720)*4
+-math.sin(query.anim_time*80)*3
+-math.sin(query.anim_time*80+30)*4
+-math.sin(query.anim_time*90)*1.5
+-math.sin(query.anim_time*90)*2
+-math.sin(query.anim_time*90)*3
+-math.sin(query.anim_time*90)*4
+-math.sin(query.anim_time*900)*12
+-math.sin(query.anim_time*900)*3
+-math.sin(query.life_time*45)*3
+-query.twx_body_yaw + query.twx_cam_yaw
+-query.twx_body_yaw + query.twx_cam_yaw + (query.twx_lado == 1 ? 180 : 0)
+-query.twx_body_yaw + query.twx_cam_yaw + (query.twx_lado == 1 ? 90 : -90)
+-query.twx_body_yaw + query.twx_cam_yaw - 90
+-query.twx_pitch * (1 - math.clamp((query.anim_time - 0.8) / 0.8, 0, 1))
+-query.twx_pitch * math.clamp(query.anim_time / 0.6, 0, 1)
+-query.twxv_jaw - query.twxv_run*(0.8 + math.abs(math.sin(query.twxv_t*1440))*0.8) - query.twxv_mat*2.2
+-query.twxv_run*math.max(0, -query.twxv_s)*22 + query.twxv_salto*40 + query.twxv_agach*40
+-query.twxv_run*query.twxv_s*10
+-query.twxv_run*query.twxv_s*18 + query.twxv_esc*math.sin(query.twxv_t*360)*20 + query.twxv_salto*30 + query.twxv_agach*25
+-query.twxv_run*query.twxv_s*18 - query.twxv_esc*math.sin(query.twxv_t*360)*20 - query.twxv_salto*30 - query.twxv_agach*25
+-query.twxv_run*query.twxv_s*20
+-query.twxv_run*query.twxv_s*24
+-query.twxv_run*query.twxv_s*4 + query.twxv_mat*math.sin(query.twxv_t*2400)*4
+-query.twxv_twx_ang * 0.75
+-query.twxv_twx_ang * 0.8
+-query.twxv_twx_ang + query.twxv_twx_sw
+-query.twxv_twx_ang - query.twxv_twx_sw
+-query.twxv_twx_drop
+0 * query.twxv_s
+0 + (-0.0306)*query.twxv_twx_calma
+0 + (-0.049)*query.twxv_twx_calma
+0 + (-0.1071)*query.twxv_twx_calma
+0 + (-0.1571)*query.twxv_twx_calma
+0 + (-0.1948)*query.twxv_twx_calma
+0 + (-0.2143)*query.twxv_twx_calma
+0 + (-0.2286)*query.twxv_twx_calma
+0 + (-0.2857)*query.twxv_twx_calma
+0 + (-0.299)*query.twxv_twx_calma
+0 + (-0.4416)*query.twxv_twx_calma
+0 + (-0.4821)*query.twxv_twx_calma
+0 + (-0.5714)*query.twxv_twx_calma
+0 + (-0.7143)*query.twxv_twx_calma
+0 + (-1.0)*query.twxv_twx_calma
+0 + (-1.7143)*query.twxv_twx_calma
+0 + (-1.8286)*query.twxv_twx_calma
+0 + (-1.8571)*query.twxv_twx_calma
+0 + (-2.2857)*query.twxv_twx_calma
+0 + (-2.3117)*query.twxv_twx_calma
+0 + (-2.5714)*query.twxv_twx_calma
+0 + (-2.7857)*query.twxv_twx_calma
+0 + (0.0119)*query.twxv_twx_calma
+0 + (0.0143)*query.twxv_twx_calma
+0 + (0.0214)*query.twxv_twx_calma
+0 + (0.0286)*query.twxv_twx_calma
+0 + (0.0371)*query.twxv_twx_calma
+0 + (0.0429)*query.twxv_twx_calma
+0 + (0.0571)*query.twxv_twx_calma
+0 + (0.06)*query.twxv_twx_calma
+0 + (0.0619)*query.twxv_twx_calma
+0 + (0.0714)*query.twxv_twx_calma
+0 + (0.0857)*query.twxv_twx_calma
+0 + (0.0929)*query.twxv_twx_calma
+0 + (0.1214)*query.twxv_twx_calma
+0 + (0.1429)*query.twxv_twx_calma
+0 + (0.1479)*query.twxv_twx_calma
+0 + (0.1486)*query.twxv_twx_calma
+0 + (0.2143)*query.twxv_twx_calma
+0 + (0.2381)*query.twxv_twx_calma
+0 + (0.2449)*query.twxv_twx_calma
+0 + (0.2857)*query.twxv_twx_calma
+0 + (0.3501)*query.twxv_twx_calma
+0 + (0.3571)*query.twxv_twx_calma
+0 + (0.4286)*query.twxv_twx_calma
+0 + (0.5714)*query.twxv_twx_calma
+0 + (0.6123)*query.twxv_twx_calma
+0 + (0.6429)*query.twxv_twx_calma
+0 + (0.6857)*query.twxv_twx_calma
+0 + (0.7143)*query.twxv_twx_calma
+0 + (0.7538)*query.twxv_twx_calma
+0 + (0.8015)*query.twxv_twx_calma
+0 + (0.8571)*query.twxv_twx_calma
+0 + (0.9286)*query.twxv_twx_calma
+0 + (1.1429)*query.twxv_twx_calma
+0 + (1.2078)*query.twxv_twx_calma
+0 + (1.4286)*query.twxv_twx_calma
+0 + (1.5553)*query.twxv_twx_calma
+0 + (1.6429)*query.twxv_twx_calma
+0 + (1.7143)*query.twxv_twx_calma
+0 + (1.8571)*query.twxv_twx_calma
+0 + (14.0714)*query.twxv_twx_calma
+0 + (14.1429)*query.twxv_twx_calma
+0 + (14.9885)*query.twxv_twx_calma
+0 + (16.2857)*query.twxv_twx_calma
+0 + (2.1429)*query.twxv_twx_calma
+0 + (2.2143)*query.twxv_twx_calma
+0 + (2.5714)*query.twxv_twx_calma
+0 + (2.6939)*query.twxv_twx_calma
+0 + (3.1429)*query.twxv_twx_calma
+0 + (4.2857)*query.twxv_twx_calma
+0 + (7.2857)*query.twxv_twx_calma
+0 + (7.7143)*query.twxv_twx_calma
+0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+0 + math.sin((query.anim_time / 0.5) * 360 + 0) * 4
+0 + math.sin((query.anim_time / 0.5) * 360 + 0) * 40
+0 + math.sin((query.anim_time / 0.5) * 360 + 180) * 40
+0 + math.sin((query.anim_time / 0.7) * 360 + 0) * 4
+0 + math.sin((query.anim_time / 0.7) * 360 + 90) * 8
+0 + math.sin((query.anim_time / 1.0) * 360 + 0) * 18
+0 + math.sin((query.anim_time / 1.0) * 360 + 0) * 25
+0 + math.sin((query.anim_time / 1.0) * 360 + 0) * 3
+0 + math.sin((query.anim_time / 1.0) * 360 + 180) * 18
+0 + math.sin((query.anim_time / 1.0) * 360 + 180) * 25
+0 + math.sin((query.anim_time / 1.0) * 360 + 90) * 6
+0 + math.sin(query.anim_time * 1700) * 3
+0 + math.sin(query.anim_time * 2300) * 9
+0 + math.sin(query.anim_time * 600 + -100) * 16
+0 + math.sin(query.anim_time * 600 + -110) * 6
+0 + math.sin(query.anim_time * 600 + -150) * 8
+0 + math.sin(query.anim_time * 600 + -160) * 6
+0 + math.sin(query.anim_time * 600 + -70) * 4
+0 + math.sin(query.anim_time * 600 + 0) * 32
+0 + math.sin(query.anim_time * 600 + 0) * 4
+0 + math.sin(query.anim_time * 600 + 0) * 5
+0 + math.sin(query.anim_time * 600 + 110) * 4
+0 + math.sin(query.anim_time * 600 + 180) * 32
+0 + math.sin(query.anim_time * 600 + 70) * 6
+0 + math.sin(query.anim_time * 600 + 80) * 16
+0 + math.sin(query.anim_time*400 + 0)*6
+0 + math.sin(query.anim_time*514 + 0)*-6 + (math.sin(query.anim_time*2000)*(1-query.twxv_twx_calma))*4
+0 + math.sin(query.anim_time*514 + 0)*5
+0 + math.sin(query.anim_time*720 + 0)*-8 + (math.sin(query.anim_time*2200)*(1-query.twxv_twx_calma))*5
+0 + math.sin(query.anim_time*720 + 0)*6
+0.0 + (-0.0107)*query.twxv_twx_calma
+0.0 + (-0.0161)*query.twxv_twx_calma
+0.0 + (-0.0179)*query.twxv_twx_calma
+0.0 + (-0.0214)*query.twxv_twx_calma
+0.0 + (-0.0267)*query.twxv_twx_calma
+0.0 + (-0.0714)*query.twxv_twx_calma
+0.0 + (-0.0735)*query.twxv_twx_calma
+0.0 + (-0.1)*query.twxv_twx_calma
+0.0 + (-0.1667)*query.twxv_twx_calma
+0.0 + (-0.2143)*query.twxv_twx_calma
+0.0 + (-0.5)*query.twxv_twx_calma
+0.0 + (-0.7143)*query.twxv_twx_calma
+0.0 + (-0.8437)*query.twxv_twx_calma
+0.0 + (-1.0)*query.twxv_twx_calma
+0.0 + (-1.1904)*query.twxv_twx_calma
+0.0 + (-1.619)*query.twxv_twx_calma
+0.0 + (-10.7143)*query.twxv_twx_calma
+0.0 + (-2.1266)*query.twxv_twx_calma
+0.0 + (-26.7797)*query.twxv_twx_calma
+0.0 + (-3.4821)*query.twxv_twx_calma
+0.0 + (-3.8057)*query.twxv_twx_calma
+0.0 + (-5.0)*query.twxv_twx_calma
+0.0 + (-5.1429)*query.twxv_twx_calma
+0.0 + (-6.1964)*query.twxv_twx_calma
+0.0 + (0.0107)*query.twxv_twx_calma
+0.0 + (0.0124)*query.twxv_twx_calma
+0.0 + (0.0161)*query.twxv_twx_calma
+0.0 + (0.0163)*query.twxv_twx_calma
+0.0 + (0.0179)*query.twxv_twx_calma
+0.0 + (0.0214)*query.twxv_twx_calma
+0.0 + (0.0286)*query.twxv_twx_calma
+0.0 + (0.0357)*query.twxv_twx_calma
+0.0 + (0.05)*query.twxv_twx_calma
+0.0 + (0.0714)*query.twxv_twx_calma
+0.0 + (0.0733)*query.twxv_twx_calma
+0.0 + (0.0735)*query.twxv_twx_calma
+0.0 + (0.0761)*query.twxv_twx_calma
+0.0 + (0.0803)*query.twxv_twx_calma
+0.0 + (0.0857)*query.twxv_twx_calma
+0.0 + (0.181)*query.twxv_twx_calma
+0.0 + (0.2)*query.twxv_twx_calma
+0.0 + (0.2216)*query.twxv_twx_calma
+0.0 + (0.2813)*query.twxv_twx_calma
+0.0 + (0.2857)*query.twxv_twx_calma
+0.0 + (0.2959)*query.twxv_twx_calma
+0.0 + (0.4047)*query.twxv_twx_calma
+0.0 + (0.4096)*query.twxv_twx_calma
+0.0 + (0.4511)*query.twxv_twx_calma
+0.0 + (0.4761)*query.twxv_twx_calma
+0.0 + (0.5204)*query.twxv_twx_calma
+0.0 + (0.5333)*query.twxv_twx_calma
+0.0 + (0.5337)*query.twxv_twx_calma
+0.0 + (0.5357)*query.twxv_twx_calma
+0.0 + (0.6027)*query.twxv_twx_calma
+0.0 + (0.6667)*query.twxv_twx_calma
+0.0 + (0.7549)*query.twxv_twx_calma
+0.0 + (0.821)*query.twxv_twx_calma
+0.0 + (0.8929)*query.twxv_twx_calma
+0.0 + (0.9249)*query.twxv_twx_calma
+0.0 + (1.0674)*query.twxv_twx_calma
+0.0 + (1.1904)*query.twxv_twx_calma
+0.0 + (1.2143)*query.twxv_twx_calma
+0.0 + (1.3143)*query.twxv_twx_calma
+0.0 + (1.5098)*query.twxv_twx_calma
+0.0 + (1.6007)*query.twxv_twx_calma
+0.0 + (1.6419)*query.twxv_twx_calma
+0.0 + (1.7105)*query.twxv_twx_calma
+0.0 + (1.8497)*query.twxv_twx_calma
+0.0 + (1.9643)*query.twxv_twx_calma
+0.0 + (10.7143)*query.twxv_twx_calma
+0.0 + (13.7094)*query.twxv_twx_calma
+0.0 + (15.3932)*query.twxv_twx_calma
+0.0 + (2.0525)*query.twxv_twx_calma
+0.0 + (2.1266)*query.twxv_twx_calma
+0.0 + (2.3946)*query.twxv_twx_calma
+0.0 + (2.5119)*query.twxv_twx_calma
+0.0 + (3.2014)*query.twxv_twx_calma
+0.0 + (3.369)*query.twxv_twx_calma
+0.0 + (5.0)*query.twxv_twx_calma
+0.0 + (8.5714)*query.twxv_twx_calma
+0.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+0.003 + (0.0477)*query.twxv_twx_calma
+0.008 + (0.0386)*query.twxv_twx_calma
+0.009 + (0.5644)*query.twxv_twx_calma
+0.017 + (0.6413)*query.twxv_twx_calma
+0.018 + (0.0294)*query.twxv_twx_calma
+0.031 + (3.8454)*query.twxv_twx_calma
+0.034 + (0.0123)*query.twxv_twx_calma
+0.042 + (0.0133)*query.twxv_twx_calma
+0.046 + (1.5576)*query.twxv_twx_calma
+0.048 + (0.5796)*query.twxv_twx_calma
+0.069 + (-0.0223)*query.twxv_twx_calma
+0.075 + (-0.0643)*query.twxv_twx_calma
+0.115 + (0.004)*query.twxv_twx_calma
+0.115 + (0.123)*query.twxv_twx_calma
+0.125 + (-0.1071)*query.twxv_twx_calma
+0.13 + (-4.3157)*query.twxv_twx_calma
+0.137 + (0.0207)*query.twxv_twx_calma
+0.137 + (0.1784)*query.twxv_twx_calma
+0.15 + (-0.0959)*query.twxv_twx_calma
+0.15 + (-0.1429)*query.twxv_twx_calma
+0.152 + (0.1781)*query.twxv_twx_calma
+0.157 + (0.1144)*query.twxv_twx_calma
+0.157 + (0.3859)*query.twxv_twx_calma
+0.17 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.18 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.2 + (-0.0857)*query.twxv_twx_calma
+0.2 + (-0.1143)*query.twxv_twx_calma
+0.2 + (-0.1286)*query.twxv_twx_calma
+0.2 + (-0.1447)*query.twxv_twx_calma
+0.2 + (-0.1619)*query.twxv_twx_calma
+0.2 + (-0.1714)*query.twxv_twx_calma
+0.2 + (-0.1821)*query.twxv_twx_calma
+0.2 + (-0.2)*query.twxv_twx_calma
+0.2 + (-0.2071)*query.twxv_twx_calma
+0.2 + (-0.2107)*query.twxv_twx_calma
+0.2 + (-0.2143)*query.twxv_twx_calma
+0.2 + (-0.2286)*query.twxv_twx_calma
+0.2 + (-0.5619)*query.twxv_twx_calma
+0.2 + (0.1714)*query.twxv_twx_calma
+0.213 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.231 + (2.1153)*query.twxv_twx_calma
+0.25 + (-0.2714)*query.twxv_twx_calma
+0.25 + (0.2099)*query.twxv_twx_calma
+0.3 + (-0.1286)*query.twxv_twx_calma
+0.3 + (-0.1767)*query.twxv_twx_calma
+0.3 + (-0.2339)*query.twxv_twx_calma
+0.3 + (-0.2429)*query.twxv_twx_calma
+0.3 + (-0.2553)*query.twxv_twx_calma
+0.3 + (-0.2595)*query.twxv_twx_calma
+0.3 + (-0.2714)*query.twxv_twx_calma
+0.3 + (-0.2786)*query.twxv_twx_calma
+0.3 + (-0.2929)*query.twxv_twx_calma
+0.3 + (-0.334)*query.twxv_twx_calma
+0.331 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.35 + (-0.0837)*query.twxv_twx_calma
+0.35 + (-0.1391)*query.twxv_twx_calma
+0.355 + (-17.049)*query.twxv_twx_calma
+0.355 + (-28.4627)*query.twxv_twx_calma
+0.362 + (-0.3674)*query.twxv_twx_calma
+0.366 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.376 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.38 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.381 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.388 + (-0.1217)*query.twxv_twx_calma
+0.388 + (-0.3076)*query.twxv_twx_calma
+0.4 + (-0.1086)*query.twxv_twx_calma
+0.4 + (-0.1857)*query.twxv_twx_calma
+0.4 + (-0.291)*query.twxv_twx_calma
+0.4 + (-0.3286)*query.twxv_twx_calma
+0.4 + (-0.3357)*query.twxv_twx_calma
+0.4 + (-0.3405)*query.twxv_twx_calma
+0.4 + (-0.3429)*query.twxv_twx_calma
+0.4 + (-0.3553)*query.twxv_twx_calma
+0.4 + (-0.3643)*query.twxv_twx_calma
+0.4 + (-0.3714)*query.twxv_twx_calma
+0.4 + (-0.3786)*query.twxv_twx_calma
+0.4 + (-0.4)*query.twxv_twx_calma
+0.4 + (-0.4143)*query.twxv_twx_calma
+0.4 + (-0.4197)*query.twxv_twx_calma
+0.407 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.417 + (0.9759)*query.twxv_twx_calma
+0.423 + (-0.5533)*query.twxv_twx_calma
+0.44 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.45 + (-0.0943)*query.twxv_twx_calma
+0.45 + (-0.17)*query.twxv_twx_calma
+0.464 + (0.1634)*query.twxv_twx_calma
+0.464 + (0.6174)*query.twxv_twx_calma
+0.469 + (0.5623)*query.twxv_twx_calma
+0.5 + (-0.3476)*query.twxv_twx_calma
+0.5 + (-0.4143)*query.twxv_twx_calma
+0.5 + (-0.4286)*query.twxv_twx_calma
+0.5 + (-0.4429)*query.twxv_twx_calma
+0.5 + (-0.4821)*query.twxv_twx_calma
+0.5 + (-1.8571)*query.twxv_twx_calma
+0.53 + (-0.1743)*query.twxv_twx_calma
+0.53 + (-0.4221)*query.twxv_twx_calma
+0.533 + (-0.2664)*query.twxv_twx_calma
+0.535 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.562 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.563 + (-0.2413)*query.twxv_twx_calma
+0.563 + (-0.3771)*query.twxv_twx_calma
+0.6 + (-0.2014)*query.twxv_twx_calma
+0.6 + (-0.4036)*query.twxv_twx_calma
+0.6 + (-0.5959)*query.twxv_twx_calma
+0.6 + (-0.6857)*query.twxv_twx_calma
+0.6 + query.twx_tam * 0.1
+0.6+(math.sin(query.anim_time*1200)*(1-query.twxv_twx_calma))*0.3
+0.64 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.661 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.667 + (-0.0719)*query.twxv_twx_calma
+0.667 + (-0.1909)*query.twxv_twx_calma
+0.674 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.677 + (-0.3366)*query.twxv_twx_calma
+0.7 + (-0.0719)*query.twxv_twx_calma
+0.7 + (-0.2146)*query.twxv_twx_calma
+0.713 + (-1.1481)*query.twxv_twx_calma
+0.716 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.718 + (-0.48)*query.twxv_twx_calma
+0.718 + (-0.4964)*query.twxv_twx_calma
+0.755 + (-0.3236)*query.twxv_twx_calma
+0.755 + (-0.5071)*query.twxv_twx_calma
+0.758 + (-1.4301)*query.twxv_twx_calma
+0.803 + (0.284)*query.twxv_twx_calma
+0.803 + (1.0706)*query.twxv_twx_calma
+0.809 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.828 + (11.0304)*query.twxv_twx_calma
+0.832 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.839 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.875 + (-0.6527)*query.twxv_twx_calma
+0.875 + (-1.0277)*query.twxv_twx_calma
+0.875 + (-1.0971)*query.twxv_twx_calma
+0.882 + (-0.2223)*query.twxv_twx_calma
+0.882 + (0.1076)*query.twxv_twx_calma
+0.889 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+0.906 + (-0.8954)*query.twxv_twx_calma
+0.939 + (-0.7237)*query.twxv_twx_calma
+0.967 + (-0.6516)*query.twxv_twx_calma
+0.967 + (-0.6711)*query.twxv_twx_calma
+0.999 + (-0.3709)*query.twxv_twx_calma
+0.999 + (-0.8063)*query.twxv_twx_calma
+1 + 0.3*query.twxv_mat
+1 + math.sin(query.anim_time * 120) * 0.015
+1 + math.sin(query.anim_time * 72) * 0.01
+1+math.sin(query.anim_time*1200)*0.04
+1.0 * (1.06 + math.sin(query.anim_time*1900)*0.04)
+1.0 + (-0.2143)*query.twxv_twx_calma
+1.0 + (-2.1429)*query.twxv_twx_calma
+1.0 + (-7.6429)*query.twxv_twx_calma
+1.0 + (0.3571)*query.twxv_twx_calma
+1.0 + (0.9286)*query.twxv_twx_calma
+1.004 + (-0.2866)*query.twxv_twx_calma
+1.025 + (2.5329)*query.twxv_twx_calma
+1.037 + (-1.4211)*query.twxv_twx_calma
+1.057 + (0.4856)*query.twxv_twx_calma
+1.057 + (7.5479)*query.twxv_twx_calma
+1.067 + (-0.3721)*query.twxv_twx_calma
+1.067 + (-0.8099)*query.twxv_twx_calma
+1.067 + (-0.8766)*query.twxv_twx_calma
+1.081 + (1.8073)*query.twxv_twx_calma
+1.1 + (-0.2612)*query.twxv_twx_calma
+1.1 + (0.3649)*query.twxv_twx_calma
+1.166 + (-0.4439)*query.twxv_twx_calma
+1.166 + (-0.7354)*query.twxv_twx_calma
+1.199 + (-0.3934)*query.twxv_twx_calma
+1.2 + (-0.2278)*query.twxv_twx_calma
+1.2 + (0.219)*query.twxv_twx_calma
+1.2 + math.sin(query.anim_time*1400)*0.05
+1.2 + math.sin(query.anim_time*1400)*0.07
+1.214 + (-0.2806)*query.twxv_twx_calma
+1.214 + (-0.5203)*query.twxv_twx_calma
+1.218 + (2.3288)*query.twxv_twx_calma
+1.228 + (-1.302)*query.twxv_twx_calma
+1.296 + (-0.8284)*query.twxv_twx_calma
+1.296 + (-1.2311)*query.twxv_twx_calma
+1.31 + (-5.3471)*query.twxv_twx_calma
+1.328 + (-0.3421)*query.twxv_twx_calma
+1.328 + (-0.6199)*query.twxv_twx_calma
+1.333 + (-0.5711)*query.twxv_twx_calma
+1.348 + (0.6843)*query.twxv_twx_calma
+1.349 + (-0.5781)*query.twxv_twx_calma
+1.349 + (-0.9136)*query.twxv_twx_calma
+1.361 + (-0.2777)*query.twxv_twx_calma
+1.361 + (-0.3473)*query.twxv_twx_calma
+1.361 + (-0.5554)*query.twxv_twx_calma
+1.361 + (-0.6249)*query.twxv_twx_calma
+1.391 + (0.4909)*query.twxv_twx_calma
+1.391 + (1.8526)*query.twxv_twx_calma
+1.41 + (0.1757)*query.twxv_twx_calma
+1.427 + (-0.6413)*query.twxv_twx_calma
+1.427 + (-0.7673)*query.twxv_twx_calma
+1.458 + (-1.6383)*query.twxv_twx_calma
+1.458 + (-1.6939)*query.twxv_twx_calma
+1.5 + (-0.281)*query.twxv_twx_calma
+1.5 + (-0.6737)*query.twxv_twx_calma
+1.5 + (-0.74)*query.twxv_twx_calma
+1.5 + (0.067)*query.twxv_twx_calma
+1.5 + (0.317)*query.twxv_twx_calma
+1.5 + (0.9286)*query.twxv_twx_calma
+1.5 + math.sin(query.anim_time * 90 + -105) * 15.5
+1.5 + math.sin(query.anim_time * 90 + -15) * 10.5
+1.5 + math.sin(query.anim_time * 90 + -60) * 13.0
+1.5 + math.sin(query.anim_time * 90 + 120) * 3.0
+1.5 + math.sin(query.anim_time * 90 + 30) * 8.0
+1.5 + math.sin(query.anim_time * 90 + 75) * 5.5
+1.523 + (-1.0183)*query.twxv_twx_calma
+1.528 + (-0.3849)*query.twxv_twx_calma
+1.528 + (0.1867)*query.twxv_twx_calma
+1.6 + (-0.2388)*query.twxv_twx_calma
+1.6 + (-0.6168)*query.twxv_twx_calma
+1.6 + (-1.2953)*query.twxv_twx_calma
+1.6 + (-1.3429)*query.twxv_twx_calma
+1.606 + (0.3717)*query.twxv_twx_calma
+1.606 + (9.1294)*query.twxv_twx_calma
+1.62 + (-1.518)*query.twxv_twx_calma
+1.697 + (-0.2705)*query.twxv_twx_calma
+1.697 + (-0.8183)*query.twxv_twx_calma
+1.743 + (-1.2001)*query.twxv_twx_calma
+1.743 + (-1.2226)*query.twxv_twx_calma
+1.755 + (1.6189)*query.twxv_twx_calma
+1.755 + (3.4531)*query.twxv_twx_calma
+1.91 + (-0.6578)*query.twxv_twx_calma
+1.91 + (-1.0322)*query.twxv_twx_calma
+1.954 + (-1.1016)*query.twxv_twx_calma
+1.9971 + math.sin(query.anim_time*300)*2
+1.9971 + math.sin(query.anim_time*40)*1.5
+10 * query.twxv_s
+10 + (-0.1794)*query.twxv_twx_calma
+10 + (-1.0)*query.twxv_twx_calma
+10 + (-10.2857)*query.twxv_twx_calma
+10 + (-11.5)*query.twxv_twx_calma
+10 + (-11.9286)*query.twxv_twx_calma
+10 + (-3.15)*query.twxv_twx_calma
+10 + (-6.075)*query.twxv_twx_calma
+10 + (-8.1429)*query.twxv_twx_calma
+10 + (-8.8571)*query.twxv_twx_calma
+10 + (1.3714)*query.twxv_twx_calma
+10 + (math.sin(query.anim_time*2500)*(1-query.twxv_twx_calma))*12
+10 + math.max(0, -math.sin(query.anim_time*720*1+0)) * 50
+10 + math.max(0, math.sin(query.anim_time*720*1+0)) * 50
+10 + math.sin((query.anim_time / 0.45) * 360 + 0) * 9
+10 + math.sin((query.anim_time / 0.45) * 360 + 60) * 14
+10 + math.sin((query.anim_time / 0.5) * 360 + 0) * 8
+10 + math.sin(query.anim_time*720*2+0) * 2
+10+math.sin(query.anim_time*450+0)*4
+10+math.sin(query.anim_time*70+20)*2
+10.0 + (-3.1607)*query.twxv_twx_calma
+10.0 + (-3.4286)*query.twxv_twx_calma
+10.0 + (-3.6964)*query.twxv_twx_calma
+10.0 + (-6.8929)*query.twxv_twx_calma
+10.0 + (-8.8571)*query.twxv_twx_calma
+10.0 + (0.5714)*query.twxv_twx_calma
+10.0 + (3.9728)*query.twxv_twx_calma
+10.0 + (4.5714)*query.twxv_twx_calma
+10.0 + (5.5489)*query.twxv_twx_calma
+10.0 + (7.7761)*query.twxv_twx_calma
+10.216 + (-2.0957)*query.twxv_twx_calma
+10.25 + (0.3254)*query.twxv_twx_calma
+10.257 + (-2.1438)*query.twxv_twx_calma
+10.312 + (-0.8491)*query.twxv_twx_calma
+10.5 + (-2.3961)*query.twxv_twx_calma
+10.541 + (1.1173)*query.twxv_twx_calma
+10.667 + (-0.1313)*query.twxv_twx_calma
+10.833 + (-0.1663)*query.twxv_twx_calma
+100 + math.sin(query.anim_time*360)*8
+100+math.max(0,-math.sin(query.anim_time*120))*1.8
+100+math.max(0,-math.sin(query.anim_time*120))*2.6999999999999997
+100+math.max(0,-math.sin(query.anim_time*300))*10.799999999999999
+100+math.max(0,-math.sin(query.anim_time*450))*14.4
+100+math.max(0,-math.sin(query.anim_time*600))*18.0
+100+math.max(0,math.sin(query.anim_time*120))*3.75
+100+math.max(0,math.sin(query.anim_time*300))*15.0
+100+math.max(0,math.sin(query.anim_time*600))*25.0
+100.92 + (-1.3914)*query.twxv_twx_calma
+102.19 + (-0.1571)*query.twxv_twx_calma
+102.31 + (-0.4257)*query.twxv_twx_calma
+103.41 + (5.6114)*query.twxv_twx_calma
+103.44 + (0.2529)*query.twxv_twx_calma
+104 + math.sin(query.anim_time*600)*7
+105.17 + (0.04)*query.twxv_twx_calma
+106.69 + (-1.6314)*query.twxv_twx_calma
+107.39 + (2.8)*query.twxv_twx_calma
+107.88 + (-3.7171)*query.twxv_twx_calma
+108.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+108.21 + (-7.0057)*query.twxv_twx_calma
+109.73 + (-15.2014)*query.twxv_twx_calma
+109.88 + (6.8943)*query.twxv_twx_calma
+11 + (-11.6429)*query.twxv_twx_calma
+11.0 + (-0.2679)*query.twxv_twx_calma
+11.0 + (-0.5677)*query.twxv_twx_calma
+11.0 + (-0.6964)*query.twxv_twx_calma
+11.0 + (-4.2321)*query.twxv_twx_calma
+11.0 + (0.1607)*query.twxv_twx_calma
+11.029 + (13.6626)*query.twxv_twx_calma
+11.029 + (8.184)*query.twxv_twx_calma
+11.111 + (5.4584)*query.twxv_twx_calma
+11.13 + (-11.1143)*query.twxv_twx_calma
+11.333 + (-5.3926)*query.twxv_twx_calma
+11.5 + (-0.0973)*query.twxv_twx_calma
+11.5 + (-0.231)*query.twxv_twx_calma
+11.5 + (-1.0)*query.twxv_twx_calma
+11.5 + (-1.7143)*query.twxv_twx_calma
+11.5 + (-1.8095)*query.twxv_twx_calma
+11.5 + (-1.9081)*query.twxv_twx_calma
+11.667 + (-1.0241)*query.twxv_twx_calma
+11.667 + (1.9024)*query.twxv_twx_calma
+11.672 + (-8.0737)*query.twxv_twx_calma
+11.781 + (-9.5087)*query.twxv_twx_calma
+110.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+113.03 + (3.31)*query.twxv_twx_calma
+114.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+115+math.sin(query.anim_time*1900)*6*math.clamp((query.anim_time-0.4)*10,0,1)*math.clamp((3.6-query.anim_time)/3.2,0,1)
+115.13 + (1.8914)*query.twxv_twx_calma
+115.34 + (-2.2114)*query.twxv_twx_calma
+118 + math.sin(query.anim_time * 300 + 1) * 3
+12 * query.twxv_s
+12 + (-0.8571)*query.twxv_twx_calma
+12 + (-10.0)*query.twxv_twx_calma
+12 + (-11.0)*query.twxv_twx_calma
+12 + (-12.2857)*query.twxv_twx_calma
+12 + (-12.7143)*query.twxv_twx_calma
+12 + (-14.2857)*query.twxv_twx_calma
+12 + (-16.7143)*query.twxv_twx_calma
+12 + math.sin((query.anim_time / 0.5) * 360 + 0) * 8
+12 + math.sin(query.anim_time * 600 + 360) * 10
+12 + math.sin(query.anim_time * 90) * 2
+12+math.sin(query.anim_time*300+40)*8
+12-(math.sin(query.anim_time*1800)*(1-query.twxv_twx_calma))*4
+12-math.sin(query.anim_time*500+0)*15
+12.0 + (-0.0269)*query.twxv_twx_calma
+12.0 + (-1.5119)*query.twxv_twx_calma
+12.0 + (-5.6429)*query.twxv_twx_calma
+12.0 + (-8.2857)*query.twxv_twx_calma
+12.0 + (1.1429)*query.twxv_twx_calma
+12.0 + (13.6714)*query.twxv_twx_calma
+12.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+12.085 + (-14.8784)*query.twxv_twx_calma
+12.085 + (-5.8911)*query.twxv_twx_calma
+12.085 + (-8.9873)*query.twxv_twx_calma
+12.125 + (-1.3929)*query.twxv_twx_calma
+12.224 + (-0.6603)*query.twxv_twx_calma
+12.28 + (-12.9919)*query.twxv_twx_calma
+12.28 + (-8.1399)*query.twxv_twx_calma
+12.357 + (1.4767)*query.twxv_twx_calma
+12.66 + (-4.8792)*query.twxv_twx_calma
+12.667 + (-0.6823)*query.twxv_twx_calma
+12.667 + (-3.5666)*query.twxv_twx_calma
+12.667 + (0.3806)*query.twxv_twx_calma
+12.667 + (0.4759)*query.twxv_twx_calma
+12.743 + (0.4671)*query.twxv_twx_calma
+12.875 + (-4.2857)*query.twxv_twx_calma
+122.05 + (-1.0386)*query.twxv_twx_calma
+122.38 + (2.8871)*query.twxv_twx_calma
+124.73 + (-6.8471)*query.twxv_twx_calma
+125 + math.sin(query.anim_time * 120) * 3
+125+math.sin(query.anim_time*1900)*6*math.clamp((query.anim_time-0.4)*10,0,1)*math.clamp((3.6-query.anim_time)/3.2,0,1)
+128.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+13 + (-11.5)*query.twxv_twx_calma
+13 + math.sin(query.anim_time*804)*1.0
+13.0 + (-2.2143)*query.twxv_twx_calma
+13.061 + (-0.6889)*query.twxv_twx_calma
+13.061 + (-3.9624)*query.twxv_twx_calma
+13.2 + (-21.2571)*query.twxv_twx_calma
+13.333 + (-0.0949)*query.twxv_twx_calma
+13.333 + (-0.3806)*query.twxv_twx_calma
+13.428 + (-3.897)*query.twxv_twx_calma
+13.428 + (-6.7264)*query.twxv_twx_calma
+13.485 + (-4.0916)*query.twxv_twx_calma
+13.5 + (-2.6429)*query.twxv_twx_calma
+13.5 + (2.2567)*query.twxv_twx_calma
+130 + math.sin(query.anim_time*600)*40
+130+math.sin(query.anim_time*720)*35
+132.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+132.18 + (-1.7243)*query.twxv_twx_calma
+132.6 + (-5.0829)*query.twxv_twx_calma
+133.61 + (-9.7586)*query.twxv_twx_calma
+134.77 + (-0.15)*query.twxv_twx_calma
+135.37 + (-3.66)*query.twxv_twx_calma
+137.26 + (-8.1843)*query.twxv_twx_calma
+138.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+14 + (-10.2857)*query.twxv_twx_calma
+14 + (-12.6786)*query.twxv_twx_calma
+14 + (-12.7143)*query.twxv_twx_calma
+14 + (-14.2857)*query.twxv_twx_calma
+14 + (-15.4286)*query.twxv_twx_calma
+14 + (-4.1143)*query.twxv_twx_calma
+14 + (0.4286)*query.twxv_twx_calma
+14 + (11.1429)*query.twxv_twx_calma
+14 + (3.4592)*query.twxv_twx_calma
+14 + math.sin((query.anim_time / 0.5) * 360 + 0) * 14
+14 + math.sin(query.anim_time*180)*6
+14 + math.sin(query.anim_time*804)*3
+14+math.sin(query.anim_time*240+0)*3
+14+math.sin(query.anim_time*360+0)*5
+14.0 + (-0.1088)*query.twxv_twx_calma
+14.0 + (-0.4898)*query.twxv_twx_calma
+14.0 + (-0.5714)*query.twxv_twx_calma
+14.0 + (-1.1429)*query.twxv_twx_calma
+14.0 + (-3.1607)*query.twxv_twx_calma
+14.0 + (-3.4286)*query.twxv_twx_calma
+14.0 + (-3.6964)*query.twxv_twx_calma
+14.0 + (-6.3412)*query.twxv_twx_calma
+14.0 + (-6.5714)*query.twxv_twx_calma
+14.0 + (0.1088)*query.twxv_twx_calma
+14.0 + (0.4898)*query.twxv_twx_calma
+14.158 + (-2.343)*query.twxv_twx_calma
+14.158 + (-6.2279)*query.twxv_twx_calma
+14.295 + (-4.8691)*query.twxv_twx_calma
+14.295 + (-7.1426)*query.twxv_twx_calma
+14.425 + (-11.5909)*query.twxv_twx_calma
+14.571 + (-11.1181)*query.twxv_twx_calma
+14.571 + (-16.6247)*query.twxv_twx_calma
+14.886 + (-12.7594)*query.twxv_twx_calma
+14.886 + (-14.886)*query.twxv_twx_calma
+14.886 + (-16.2003)*query.twxv_twx_calma
+140 + math.sin(query.anim_time*360+40)*18
+143.76 + (-3.5943)*query.twxv_twx_calma
+144.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+145.94 + (-10.2371)*query.twxv_twx_calma
+146.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+146.25 + (-4.6214)*query.twxv_twx_calma
+146.62 + (-3.1986)*query.twxv_twx_calma
+147.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+148.58 + (-16.02)*query.twxv_twx_calma
+149.15 + (-5.5857)*query.twxv_twx_calma
+15 + (-16.3571)*query.twxv_twx_calma
+15 + (math.sin(query.anim_time*1200)*(1-query.twxv_twx_calma))*9
+15 - math.sin(query.anim_time * 1400) * 9
+15.0 + (-24.0)*query.twxv_twx_calma
+15.0 + (-32.422)*query.twxv_twx_calma
+15.0 + (-35.9236)*query.twxv_twx_calma
+15.024 + (1.1224)*query.twxv_twx_calma
+15.211 + (-0.5366)*query.twxv_twx_calma
+150 + (22.3878)*query.twxv_twx_calma
+150 + (23.0544)*query.twxv_twx_calma
+150 + (math.sin(query.anim_time*2400)*(1-query.twxv_twx_calma))*14
+150 + math.sin(query.anim_time * 2000) * 6
+150 + math.sin(query.anim_time*110)*12
+150 + math.sin(query.anim_time*360)*18
+150 + math.sin(query.life_time * 100) * 4
+150 + math.sin(query.life_time * 1700) * 1.6 * (1-query.twxv_twx_calma)
+150 - math.sin(query.anim_time*700)*10
+150.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+151.92 + (-15.1514)*query.twxv_twx_calma
+152.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+154.59 + (-4.3514)*query.twxv_twx_calma
+154.84 + (-1.9471)*query.twxv_twx_calma
+156.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+157.62 + (-6.9343)*query.twxv_twx_calma
+158.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+159.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+16 + (-1.2727)*query.twxv_twx_calma
+16 + (-8.0952)*query.twxv_twx_calma
+16 + math.sin(query.anim_time * 1200 + 0) * 3
+16 + math.sin(query.anim_time*700)*4
+16.0 + (1.5714)*query.twxv_twx_calma
+16.2 + (-12.0857)*query.twxv_twx_calma
+16.2 + (-19.0286)*query.twxv_twx_calma
+16.2 + (-20.3143)*query.twxv_twx_calma
+16.458 + (2.1471)*query.twxv_twx_calma
+16.602 + (-7.5496)*query.twxv_twx_calma
+16.667 + (-4.9527)*query.twxv_twx_calma
+16.667 + (-44.4467)*query.twxv_twx_calma
+16.74 + (-13.1964)*query.twxv_twx_calma
+16.74 + (-13.3979)*query.twxv_twx_calma
+160 + math.sin(query.anim_time*900)*5
+160+math.sin(query.anim_time*720)*18
+160.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+160.73 + (-5.41)*query.twxv_twx_calma
+161.77 + (-6.3171)*query.twxv_twx_calma
+162.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+164.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+165+math.sin(query.anim_time*1900)*6*math.clamp((query.anim_time-0.4)*10,0,1)*math.clamp((3.6-query.anim_time)/3.2,0,1)
+165.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+165.02 + (-8.0929)*query.twxv_twx_calma
+165.53 + (-2.8043)*query.twxv_twx_calma
+166.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+167.66 + (-12.3729)*query.twxv_twx_calma
+168 + (9.0578)*query.twxv_twx_calma
+168 + (math.sin(query.anim_time*2200)*(1-query.twxv_twx_calma))*10
+168.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+17 + (-3.5)*query.twxv_twx_calma
+17.0 + (-7.5827)*query.twxv_twx_calma
+17.0 + (2.6224)*query.twxv_twx_calma
+17.0 + (8.8755)*query.twxv_twx_calma
+17.085 + (-5.1929)*query.twxv_twx_calma
+17.085 + (-9.0157)*query.twxv_twx_calma
+17.401 + (-5.3284)*query.twxv_twx_calma
+17.401 + (-8.8777)*query.twxv_twx_calma
+17.599 + (-0.9211)*query.twxv_twx_calma
+170 + (13.6194)*query.twxv_twx_calma
+170.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+170.81 + (-5.39)*query.twxv_twx_calma
+172 + (5.7296)*query.twxv_twx_calma
+172 + math.sin(query.anim_time*80)*6
+174.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+175.59 + (-6.4829)*query.twxv_twx_calma
+176 + (-0.966)*query.twxv_twx_calma
+177.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+177.27 + (-5.6486)*query.twxv_twx_calma
+178 + (8.1429)*query.twxv_twx_calma
+18 + (-0.1558)*query.twxv_twx_calma
+18 + (-0.5714)*query.twxv_twx_calma
+18 + (-1.1122)*query.twxv_twx_calma
+18 + (-1.1429)*query.twxv_twx_calma
+18 + (-3.0)*query.twxv_twx_calma
+18 + (0.0306)*query.twxv_twx_calma
+18 + (6.2286)*query.twxv_twx_calma
+18 + (6.3571)*query.twxv_twx_calma
+18 + (9.8776)*query.twxv_twx_calma
+18-math.sin(query.anim_time*360+0)*6
+18.0 + (-13.4286)*query.twxv_twx_calma
+18.0 + (-21.1429)*query.twxv_twx_calma
+18.0 + (-22.5714)*query.twxv_twx_calma
+18.0 + (-3.9728)*query.twxv_twx_calma
+18.0 + (-4.5714)*query.twxv_twx_calma
+18.0 + (0.8571)*query.twxv_twx_calma
+18.0 + (1.7143)*query.twxv_twx_calma
+18.083 + (-0.441)*query.twxv_twx_calma
+18.266 + (0.5209)*query.twxv_twx_calma
+18.294 + (-3.6493)*query.twxv_twx_calma
+18.294 + (-8.7347)*query.twxv_twx_calma
+18.6 + (-5.3143)*query.twxv_twx_calma
+18.805 + (-11.162)*query.twxv_twx_calma
+18.824 + (-3.9199)*query.twxv_twx_calma
+18.824 + (-8.6827)*query.twxv_twx_calma
+180 + (-1.949)*query.twxv_twx_calma
+180 + (4.7143)*query.twxv_twx_calma
+180 + (math.sin(query.anim_time*2600)*(1-query.twxv_twx_calma))*6
+180 + math.sin(query.anim_time*70)*4
+181.86 + (-7.8986)*query.twxv_twx_calma
+184 + (-8.5493)*query.twxv_twx_calma
+184.9 + (-11.9286)*query.twxv_twx_calma
+19.0 + (-0.7611)*query.twxv_twx_calma
+19.0 + (-15.4018)*query.twxv_twx_calma
+19.0 + (0.1429)*query.twxv_twx_calma
+19.0 + (0.5714)*query.twxv_twx_calma
+19.2 + (-26.3143)*query.twxv_twx_calma
+19.245 + (-15.2336)*query.twxv_twx_calma
+19.245 + (-2.932)*query.twxv_twx_calma
+19.35 + (-11.5034)*query.twxv_twx_calma
+19.35 + (-6.952)*query.twxv_twx_calma
+19.43 + (-13.2369)*query.twxv_twx_calma
+190 + (-5.2194)*query.twxv_twx_calma
+192 + (-12.8265)*query.twxv_twx_calma
+196 + (-20.2585)*query.twxv_twx_calma
+2 * math.acos(math.clamp((49.6 - math.max(math.min(query.twxv_baja + 34 * (1 - math.clamp(query.anim_time / 1.3, 0, 1)), 46), 0)) / 50.4, 0, 1))
+2 * math.acos(math.clamp((49.6 - math.max(math.min(query.twxv_baja + 40 * math.clamp((query.anim_time - 0.9) / 0.7, 0, 1), 46), 0)) / 50.4, 0, 1))
+2 * math.acos(math.clamp((49.6 - math.max(math.min(query.twxv_baja + 40 * math.clamp(query.anim_time / 0.8, 0, 1), 46), 0)) / 50.4, 0, 1))
+2 * query.twxv_s
+2 + (-2.5714)*query.twxv_twx_calma
+2 + (-2.8571)*query.twxv_twx_calma
+2 + (0.0714)*query.twxv_twx_calma
+2 + math.sin(query.anim_time * 600 + 0) * 3
+2 + math.sin(query.anim_time * 90 + 30) * 2
+2 + math.sin(query.anim_time * 90 + 60) * 2
+2+math.sin(query.anim_time*120)*1.5
+2.0 + (-0.2143)*query.twxv_twx_calma
+2.0 + (-0.5714)*query.twxv_twx_calma
+2.0 + (-1.1429)*query.twxv_twx_calma
+2.0 + (-1.7143)*query.twxv_twx_calma
+2.0 + (-14.7143)*query.twxv_twx_calma
+2.0 + (-2.8571)*query.twxv_twx_calma
+2.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+2.018 + (-1.1379)*query.twxv_twx_calma
+2.052 + (1.9086)*query.twxv_twx_calma
+2.052 + (2.845)*query.twxv_twx_calma
+2.09 + (-1.2303)*query.twxv_twx_calma
+2.092 + (1.4042)*query.twxv_twx_calma
+2.103 + (-0.4861)*query.twxv_twx_calma
+2.103 + (-0.9013)*query.twxv_twx_calma
+2.109 + (-1.4121)*query.twxv_twx_calma
+2.122 + (-1.3283)*query.twxv_twx_calma
+2.122 + (0.3333)*query.twxv_twx_calma
+2.143 + (-1.5449)*query.twxv_twx_calma
+2.2 + (-1.2041)*query.twxv_twx_calma
+2.226 + (1.628)*query.twxv_twx_calma
+2.25 + (-0.0401)*query.twxv_twx_calma
+2.256 + (-4.673)*query.twxv_twx_calma
+2.282 + (-4.1459)*query.twxv_twx_calma
+2.4 + (-1.3087)*query.twxv_twx_calma
+2.473 + (-1.1116)*query.twxv_twx_calma
+2.473 + (-1.3299)*query.twxv_twx_calma
+2.5 + (-2.381)*query.twxv_twx_calma
+2.5 + (-2.8571)*query.twxv_twx_calma
+2.5 + (-3.1802)*query.twxv_twx_calma
+2.6 + (-1.1689)*query.twxv_twx_calma
+2.6 + (-1.2836)*query.twxv_twx_calma
+2.6 + (-1.4875)*query.twxv_twx_calma
+2.6 + (-1.5114)*query.twxv_twx_calma
+2.619 + (-2.4646)*query.twxv_twx_calma
+2.645 + (-0.6664)*query.twxv_twx_calma
+2.645 + (0.3229)*query.twxv_twx_calma
+2.667 + (-0.3813)*query.twxv_twx_calma
+2.667 + (-3.1431)*query.twxv_twx_calma
+2.688 + (-1.6829)*query.twxv_twx_calma
+2.688 + (0.3313)*query.twxv_twx_calma
+2.857 + (1.4723)*query.twxv_twx_calma
+2.857 + (3.7399)*query.twxv_twx_calma
+2.857 + (4.3659)*query.twxv_twx_calma
+20 + (-10.5238)*query.twxv_twx_calma
+20 + (-12.0)*query.twxv_twx_calma
+20 + (-23.5714)*query.twxv_twx_calma
+20 + (-4.7143)*query.twxv_twx_calma
+20 + (-5.0)*query.twxv_twx_calma
+20 + (-9.974)*query.twxv_twx_calma
+20 + (10.8571)*query.twxv_twx_calma
+20 + (2.4286)*query.twxv_twx_calma
+20 + (3.2857)*query.twxv_twx_calma
+20 + (3.5714)*query.twxv_twx_calma
+20 + (5.7143)*query.twxv_twx_calma
+20 + (5.8571)*query.twxv_twx_calma
+20 + (5.9714)*query.twxv_twx_calma
+20 + (6.0476)*query.twxv_twx_calma
+20 + (math.sin(query.anim_time*3200)*(1-query.twxv_twx_calma))*14
+20 + math.sin(query.anim_time*400)*5
+20 + math.sin(query.anim_time*554)*20
+20 + math.sin(query.anim_time*600)*25
+20+math.sin(query.anim_time*1100)*16*math.clamp(1-query.anim_time/2.5,0,1)
+20+math.sin(query.anim_time*500+0)*15
+20.0 + (-0.5714)*query.twxv_twx_calma
+20.0 + (-0.7143)*query.twxv_twx_calma
+20.0 + (-16.1371)*query.twxv_twx_calma
+20.0 + (-2.0297)*query.twxv_twx_calma
+20.0 + (-4.7673)*query.twxv_twx_calma
+20.0 + (-5.4107)*query.twxv_twx_calma
+20.507 + (-11.635)*query.twxv_twx_calma
+20.507 + (-3.4469)*query.twxv_twx_calma
+20.569 + (-16.1367)*query.twxv_twx_calma
+20.569 + (-16.3359)*query.twxv_twx_calma
+20.755 + (-0.3837)*query.twxv_twx_calma
+21.0 + (-1.7143)*query.twxv_twx_calma
+21.0 + (-28.8571)*query.twxv_twx_calma
+21.0 + (-4.9821)*query.twxv_twx_calma
+21.0 + (-6.2857)*query.twxv_twx_calma
+21.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+21.293 + (-2.4606)*query.twxv_twx_calma
+21.6 + (-13.6286)*query.twxv_twx_calma
+21.6 + (-8.2286)*query.twxv_twx_calma
+21.693 + (-10.168)*query.twxv_twx_calma
+21.746 + (-0.0246)*query.twxv_twx_calma
+21.75 + (-14.181)*query.twxv_twx_calma
+21.75 + (-15.2946)*query.twxv_twx_calma
+21.908 + (-16.1809)*query.twxv_twx_calma
+210 + (-24.0357)*query.twxv_twx_calma
+210 + (-24.7071)*query.twxv_twx_calma
+22 + (-0.551)*query.twxv_twx_calma
+22 + (-4.183)*query.twxv_twx_calma
+22 + (-4.5259)*query.twxv_twx_calma
+22 + (-7.5873)*query.twxv_twx_calma
+22 + (0.4286)*query.twxv_twx_calma
+22 + (18.5714)*query.twxv_twx_calma
+22 + (2.6286)*query.twxv_twx_calma
+22 + math.sin(query.anim_time*500)*6
+22*query.twxv_bn
+22+math.sin(query.anim_time*300+90)*6
+22.0 + (-0.381)*query.twxv_twx_calma
+22.0 + (-1.7143)*query.twxv_twx_calma
+22.0 + (0.381)*query.twxv_twx_calma
+22.0 + (1.7143)*query.twxv_twx_calma
+22.0 + (16.3714)*query.twxv_twx_calma
+22.032 + (-11.7766)*query.twxv_twx_calma
+22.032 + (-6.9689)*query.twxv_twx_calma
+22.2 + (-7.2857)*query.twxv_twx_calma
+22.352 + (-11.5491)*query.twxv_twx_calma
+22.352 + (-8.9614)*query.twxv_twx_calma
+22.917 + (-16.0337)*query.twxv_twx_calma
+22.917 + (-6.1723)*query.twxv_twx_calma
+23 + (-16.1429)*query.twxv_twx_calma
+23.123 + (-0.3547)*query.twxv_twx_calma
+23.672 + (1.7617)*query.twxv_twx_calma
+23.806 + (-11.6416)*query.twxv_twx_calma
+23.806 + (-5.1654)*query.twxv_twx_calma
+23.962 + (-14.2684)*query.twxv_twx_calma
+24 + (-0.4286)*query.twxv_twx_calma
+24 + (-2.1615)*query.twxv_twx_calma
+24 + (-20.6224)*query.twxv_twx_calma
+24 + (9.381)*query.twxv_twx_calma
+24+math.sin(query.anim_time*1500+0)*8
+24.0 + (-15.1429)*query.twxv_twx_calma
+24.0 + (-15.3429)*query.twxv_twx_calma
+24.0 + (-22.8)*query.twxv_twx_calma
+24.0 + (-9.1429)*query.twxv_twx_calma
+24.5 + (-5.0171)*query.twxv_twx_calma
+24.6 + (-11.4857)*query.twxv_twx_calma
+24.6 + (-6.3429)*query.twxv_twx_calma
+24.652 + (-14.7004)*query.twxv_twx_calma
+24.652 + (-9.1121)*query.twxv_twx_calma
+24.762 + (-3.9198)*query.twxv_twx_calma
+25 + (-34.2857)*query.twxv_twx_calma
+25 + (-37.1429)*query.twxv_twx_calma
+25 + math.sin(query.anim_time*110)*10
+25+math.sin(query.anim_time*1900)*6*math.clamp((query.anim_time-0.4)*10,0,1)*math.clamp((3.6-query.anim_time)/3.2,0,1)
+25.0 + (-5.3234)*query.twxv_twx_calma
+25.0 + (-8.4286)*query.twxv_twx_calma
+25.191 + (-0.4961)*query.twxv_twx_calma
+25.2 + (-10.2857)*query.twxv_twx_calma
+25.2 + (-11.5714)*query.twxv_twx_calma
+25.2 + (-5.1429)*query.twxv_twx_calma
+25.2 + (-6.4286)*query.twxv_twx_calma
+25.552 + (-14.848)*query.twxv_twx_calma
+25.602 + (-0.7569)*query.twxv_twx_calma
+26 + (-1.7143)*query.twxv_twx_calma
+26 + (-22.7486)*query.twxv_twx_calma
+26 + (-5.7857)*query.twxv_twx_calma
+26 + (11.1429)*query.twxv_twx_calma
+26 + (7.5421)*query.twxv_twx_calma
+26.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+26.662 + (-10.7044)*query.twxv_twx_calma
+26.662 + (-14.1617)*query.twxv_twx_calma
+26.667 + (-1.6313)*query.twxv_twx_calma
+26.898 + (-19.7974)*query.twxv_twx_calma
+27 + (-11.5714)*query.twxv_twx_calma
+27.0 + (-12.4286)*query.twxv_twx_calma
+27.0 + (-17.4286)*query.twxv_twx_calma
+27.0 + (-25.7143)*query.twxv_twx_calma
+27.0 + (-30.3429)*query.twxv_twx_calma
+27.0 + (-31.3714)*query.twxv_twx_calma
+27.0 + (-6.7143)*query.twxv_twx_calma
+27.159 + (-17.5717)*query.twxv_twx_calma
+27.159 + (-19.0169)*query.twxv_twx_calma
+27.174 + (-19.9703)*query.twxv_twx_calma
+27.2 + (-10.1786)*query.twxv_twx_calma
+27.2 + (-16.9394)*query.twxv_twx_calma
+27.29 + (-13.3946)*query.twxv_twx_calma
+27.29 + (-7.2963)*query.twxv_twx_calma
+27.601 + (-1.1293)*query.twxv_twx_calma
+27.83 + (12.09)*query.twxv_twx_calma
+28 + (-3.2857)*query.twxv_twx_calma
+28 + (-4.0571)*query.twxv_twx_calma
+28 + (-5.7143)*query.twxv_twx_calma
+28 + (2.2857)*query.twxv_twx_calma
+28.0 + (-11.4286)*query.twxv_twx_calma
+28.0 + (-12.8571)*query.twxv_twx_calma
+28.0 + (-5.7143)*query.twxv_twx_calma
+28.0 + (-7.1429)*query.twxv_twx_calma
+28.0 + (-7.5398)*query.twxv_twx_calma
+28.0 + (-8.2098)*query.twxv_twx_calma
+28.0 + (7.5398)*query.twxv_twx_calma
+28.0 + (8.2098)*query.twxv_twx_calma
+28.2 + (-18.8571)*query.twxv_twx_calma
+28.383 + (-0.905)*query.twxv_twx_calma
+28.512 + (-6.7681)*query.twxv_twx_calma
+28.75 + (1.2457)*query.twxv_twx_calma
+28.92 + (0.4543)*query.twxv_twx_calma
+29.003 + (-1.195)*query.twxv_twx_calma
+29.08 + (0.0914)*query.twxv_twx_calma
+29.23 + (2.0671)*query.twxv_twx_calma
+29.24 + (0.0029)*query.twxv_twx_calma
+29.246 + (-14.774)*query.twxv_twx_calma
+29.246 + (-19.3779)*query.twxv_twx_calma
+29.246 + (-4.6039)*query.twxv_twx_calma
+29.248 + (-18.538)*query.twxv_twx_calma
+29.41 + (-0.0029)*query.twxv_twx_calma
+29.469 + (0.1179)*query.twxv_twx_calma
+29.5 + (5.1239)*query.twxv_twx_calma
+29.73 + (0.0029)*query.twxv_twx_calma
+29.749 + (-0.8356)*query.twxv_twx_calma
+29.9 + (-0.0029)*query.twxv_twx_calma
+29.925 + (-10.9609)*query.twxv_twx_calma
+29.925 + (-18.7327)*query.twxv_twx_calma
+29.925 + (-7.7719)*query.twxv_twx_calma
+3 * query.twxv_s
+3 + (-0.1255)*query.twxv_twx_calma
+3 + (-1.2553)*query.twxv_twx_calma
+3 + (-2.7143)*query.twxv_twx_calma
+3 + (-3.2857)*query.twxv_twx_calma
+3 + (-6.7321)*query.twxv_twx_calma
+3 + (11.2857)*query.twxv_twx_calma
+3 + math.sin(query.anim_time * 600 + 180) * 4
+3 + math.sin(query.anim_time*1440)*0.5
+3.0 + (-0.0401)*query.twxv_twx_calma
+3.0 + (-4.2143)*query.twxv_twx_calma
+3.0 + (-4.5714)*query.twxv_twx_calma
+3.0 + (-4.9286)*query.twxv_twx_calma
+3.031 + (-0.1209)*query.twxv_twx_calma
+3.129 + (-3.9066)*query.twxv_twx_calma
+3.156 + (-4.1094)*query.twxv_twx_calma
+3.156 + (4.6043)*query.twxv_twx_calma
+3.219 + (-0.0806)*query.twxv_twx_calma
+3.333 + (-0.2259)*query.twxv_twx_calma
+3.333 + (-2.3806)*query.twxv_twx_calma
+3.358 + (-1.2481)*query.twxv_twx_calma
+3.391 + (-4.8496)*query.twxv_twx_calma
+3.402 + (0.3844)*query.twxv_twx_calma
+3.48 + (-4.3757)*query.twxv_twx_calma
+3.5 + (-4.7517)*query.twxv_twx_calma
+3.5 + (6.063)*query.twxv_twx_calma
+3.536 + (-1.7053)*query.twxv_twx_calma
+3.536 + (-2.4657)*query.twxv_twx_calma
+3.536 + (-2.8467)*query.twxv_twx_calma
+3.536 + (0.39)*query.twxv_twx_calma
+3.557 + (0.746)*query.twxv_twx_calma
+3.574 + (-1.334)*query.twxv_twx_calma
+3.592 + (1.1822)*query.twxv_twx_calma
+3.641 + (-0.8416)*query.twxv_twx_calma
+3.641 + (-1.5604)*query.twxv_twx_calma
+3.9 + (4.8039)*query.twxv_twx_calma
+30 + (-0.1832)*query.twxv_twx_calma
+30 + (-13.0714)*query.twxv_twx_calma
+30 + (-24.8571)*query.twxv_twx_calma
+30 + (-3.0)*query.twxv_twx_calma
+30 + (-33.5714)*query.twxv_twx_calma
+30 + (-5.1429)*query.twxv_twx_calma
+30 + (-5.6)*query.twxv_twx_calma
+30 + (-5.7143)*query.twxv_twx_calma
+30 + (-6.1633)*query.twxv_twx_calma
+30 + (-6.3571)*query.twxv_twx_calma
+30 + (-7.8571)*query.twxv_twx_calma
+30 + (0.5714)*query.twxv_twx_calma
+30 + (2.0696)*query.twxv_twx_calma
+30 + (3.2857)*query.twxv_twx_calma
+30 + math.sin(query.anim_time * 2900) * 12
+30 + math.sin(query.anim_time * 90 + 40) * 3
+30 + math.sin(query.anim_time*1300)*30
+30 + math.sin(query.life_time*1800)*15
+30+math.sin(query.anim_time*1800+0)*10
+30+math.sin(query.anim_time*600+90)*20
+30-math.sin(query.anim_time*720)*40
+30.0 + (-10.0616)*query.twxv_twx_calma
+30.0 + (-13.2781)*query.twxv_twx_calma
+30.0 + (-28.1143)*query.twxv_twx_calma
+30.0 + (-33.7143)*query.twxv_twx_calma
+30.0 + (-34.8571)*query.twxv_twx_calma
+30.033 + (-23.2611)*query.twxv_twx_calma
+30.033 + (-3.0134)*query.twxv_twx_calma
+30.06 + (-0.0229)*query.twxv_twx_calma
+30.109 + (-0.1316)*query.twxv_twx_calma
+30.22 + (-0.0657)*query.twxv_twx_calma
+30.316 + (0.6011)*query.twxv_twx_calma
+30.335 + (1.2569)*query.twxv_twx_calma
+30.37 + (12.6557)*query.twxv_twx_calma
+30.39 + (-0.1414)*query.twxv_twx_calma
+30.39 + (3.6557)*query.twxv_twx_calma
+30.861 + (-0.3561)*query.twxv_twx_calma
+30.99 + (2.6429)*query.twxv_twx_calma
+31 + (-1.3571)*query.twxv_twx_calma
+31.0 + (-20.5714)*query.twxv_twx_calma
+31.083 + (-1.2206)*query.twxv_twx_calma
+31.335 + (-17.5769)*query.twxv_twx_calma
+31.335 + (-21.2947)*query.twxv_twx_calma
+31.775 + (0.0053)*query.twxv_twx_calma
+31.82 + (-15.3445)*query.twxv_twx_calma
+31.82 + (-25.6169)*query.twxv_twx_calma
+32 + (-2.1429)*query.twxv_twx_calma
+32 + (-27.1714)*query.twxv_twx_calma
+32*query.twxv_bn + query.twxv_run*(query.twxv_s*-6 + math.sin(query.twxv_t*2200)*5) + query.twxv_mat*math.sin(query.twxv_t*2400)*8
+32.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+32.633 + (-19.0511)*query.twxv_twx_calma
+32.635 + (-0.5074)*query.twxv_twx_calma
+32.695 + (-0.2444)*query.twxv_twx_calma
+32.761 + (-23.2203)*query.twxv_twx_calma
+33 * query.twxv_s
+33.0 + (-30.8571)*query.twxv_twx_calma
+33.0 + (0.4554)*query.twxv_twx_calma
+33.171 + (-0.5581)*query.twxv_twx_calma
+33.333 + (-7.9997)*query.twxv_twx_calma
+33.76 + (3.7243)*query.twxv_twx_calma
+33.81 + (3.0686)*query.twxv_twx_calma
+33.915 + (-6.997)*query.twxv_twx_calma
+34 + (-1.4286)*query.twxv_twx_calma
+34 + (-11.0)*query.twxv_twx_calma
+34 + (-3.1429)*query.twxv_twx_calma
+34 + (21.0)*query.twxv_twx_calma
+34 + math.sin(query.anim_time * 2300) * 10 + math.sin(query.anim_time * 1100) * 6
+34.192 + (-3.3839)*query.twxv_twx_calma
+34.506 + (1.8017)*query.twxv_twx_calma
+34.61 + (4.4557)*query.twxv_twx_calma
+34.64 + (-20.3331)*query.twxv_twx_calma
+34.64 + (-27.1331)*query.twxv_twx_calma
+34.957 + (5.6687)*query.twxv_twx_calma
+35 + (-1.1429)*query.twxv_twx_calma
+35 + (19.7143)*query.twxv_twx_calma
+35 + math.cos(query.anim_time*720*1+0) * 28
+35 + math.sin(query.life_time*160)*3
+35.0 + (1.6414)*query.twxv_twx_calma
+35.0 + (2.8248)*query.twxv_twx_calma
+35.0 + (2.8571)*query.twxv_twx_calma
+35.0 + (2.9762)*query.twxv_twx_calma
+35.431 + (-2.7981)*query.twxv_twx_calma
+35.493 + (1.5994)*query.twxv_twx_calma
+35.535 + (-22.0784)*query.twxv_twx_calma
+35.535 + (-24.7111)*query.twxv_twx_calma
+35.864 + (-10.6013)*query.twxv_twx_calma
+35.864 + (-18.1091)*query.twxv_twx_calma
+36 * query.twxv_s
+36 + (-17.5714)*query.twxv_twx_calma
+36 + (1.2601)*query.twxv_twx_calma
+36 + (7.7891)*query.twxv_twx_calma
+36 + (9.1429)*query.twxv_twx_calma
+36.0 + (-13.9048)*query.twxv_twx_calma
+36.0 + (-16.0)*query.twxv_twx_calma
+36.12 + (-7.7083)*query.twxv_twx_calma
+36.648 + (4.9406)*query.twxv_twx_calma
+36.8 + (-21.3536)*query.twxv_twx_calma
+36.8 + (-8.2931)*query.twxv_twx_calma
+36.938 + (-4.6259)*query.twxv_twx_calma
+37.157 + (-25.394)*query.twxv_twx_calma
+37.5 + (-0.299)*query.twxv_twx_calma
+37.5 + (-4.0476)*query.twxv_twx_calma
+37.779 + (-17.608)*query.twxv_twx_calma
+37.779 + (-26.1814)*query.twxv_twx_calma
+37.905 + (-13.828)*query.twxv_twx_calma
+37.905 + (-23.7284)*query.twxv_twx_calma
+37.905 + (-9.9004)*query.twxv_twx_calma
+37.962 + (-10.1224)*query.twxv_twx_calma
+37.962 + (-26.127)*query.twxv_twx_calma
+38 + (-15.0)*query.twxv_twx_calma
+38 + (-2.5714)*query.twxv_twx_calma
+38 + (18.7143)*query.twxv_twx_calma
+38 + (8.0)*query.twxv_twx_calma
+38+math.sin(query.anim_time*240+0)*6
+38.35 + (5.06)*query.twxv_twx_calma
+38.627 + (-19.4903)*query.twxv_twx_calma
+38.627 + (-26.8979)*query.twxv_twx_calma
+38.65 + (1.88)*query.twxv_twx_calma
+38.901 + (-15.6594)*query.twxv_twx_calma
+38.901 + (-27.4159)*query.twxv_twx_calma
+39.0 + (-2.6224)*query.twxv_twx_calma
+39.0 + (-8.8755)*query.twxv_twx_calma
+39.299 + (-21.8721)*query.twxv_twx_calma
+39.299 + (-26.6163)*query.twxv_twx_calma
+39.587 + (-1.2889)*query.twxv_twx_calma
+39.96 + (7.9757)*query.twxv_twx_calma
+4 * query.twxv_s
+4 + (-0.9524)*query.twxv_twx_calma
+4 + (-1.6964)*query.twxv_twx_calma
+4 + (-3.1429)*query.twxv_twx_calma
+4 + (-3.2857)*query.twxv_twx_calma
+4 + (-3.3214)*query.twxv_twx_calma
+4 + (-3.5)*query.twxv_twx_calma
+4 + (-4.0)*query.twxv_twx_calma
+4 + (0.2041)*query.twxv_twx_calma
+4 + (0.4708)*query.twxv_twx_calma
+4 + (0.8637)*query.twxv_twx_calma
+4 + (1.2857)*query.twxv_twx_calma
+4 + (1.9041)*query.twxv_twx_calma
+4 + (2.8424)*query.twxv_twx_calma
+4 + (3.4273)*query.twxv_twx_calma
+4 + (9.5714)*query.twxv_twx_calma
+4 + math.max(0, math.sin(query.anim_time * 600 + 260)) * 30
+4 + math.max(0, math.sin(query.anim_time * 600 + 80)) * 30
+4 + math.sin(query.anim_time * 1200 + -80) * 4
+4 + math.sin(query.anim_time*300)*2
+4.0 + (-1.7143)*query.twxv_twx_calma
+4.0 + (1.7143)*query.twxv_twx_calma
+4.0 + (17.2432)*query.twxv_twx_calma
+4.0 + (2.1154)*query.twxv_twx_calma
+4.0 + (2.3036)*query.twxv_twx_calma
+4.0 + (2.4107)*query.twxv_twx_calma
+4.0 + (2.4286)*query.twxv_twx_calma
+4.0 + (2.5714)*query.twxv_twx_calma
+4.0 + (2.7321)*query.twxv_twx_calma
+4.0 + (3.4273)*query.twxv_twx_calma
+4.011 + (0.3321)*query.twxv_twx_calma
+4.011 + (7.0991)*query.twxv_twx_calma
+4.02 + (-0.2692)*query.twxv_twx_calma
+4.098 + (2.0117)*query.twxv_twx_calma
+4.243 + (-2.0462)*query.twxv_twx_calma
+4.243 + (-3.4159)*query.twxv_twx_calma
+4.28 + (-1.9236)*query.twxv_twx_calma
+4.28 + (-2.3014)*query.twxv_twx_calma
+4.286 + (2.447)*query.twxv_twx_calma
+4.382 + (1.7113)*query.twxv_twx_calma
+4.5 + (-1.0)*query.twxv_twx_calma
+4.5 + (-2.022)*query.twxv_twx_calma
+4.5 + (-2.2207)*query.twxv_twx_calma
+4.577 + (-0.8584)*query.twxv_twx_calma
+4.813 + (-0.109)*query.twxv_twx_calma
+4.824 + (1.2436)*query.twxv_twx_calma
+4.829 + (0.294)*query.twxv_twx_calma
+4.95 + (-2.3871)*query.twxv_twx_calma
+4.95 + (-3.985)*query.twxv_twx_calma
+40 + (-0.7143)*query.twxv_twx_calma
+40 + (-17.0)*query.twxv_twx_calma
+40 + (-18.282)*query.twxv_twx_calma
+40 + (-20.9762)*query.twxv_twx_calma
+40 + (-4.2653)*query.twxv_twx_calma
+40 + (11.4286)*query.twxv_twx_calma
+40 + (16.1786)*query.twxv_twx_calma
+40 + (2.5714)*query.twxv_twx_calma
+40 + (3.1429)*query.twxv_twx_calma
+40 + (3.5179)*query.twxv_twx_calma
+40 + math.sin((query.anim_time / 0.7) * 360 + 270) * 20
+40 + math.sin((query.anim_time / 0.7) * 360 + 90) * 20
+40 + math.sin(query.anim_time * 1700) * 6
+40 + math.sin(query.anim_time * 3100) * 8
+40 + math.sin(query.anim_time*1300)*20
+40 + math.sin(query.anim_time*180)*1.5
+40 + math.sin(query.anim_time*2600)*35
+40 - math.sin((query.anim_time / 0.5) * 720 + 180) * 20
+40 - math.sin(query.anim_time*180)*4
+40+math.sin(query.anim_time*720+270)*25
+40+math.sin(query.anim_time*800+90)*25
+40.0 + (-2.8571)*query.twxv_twx_calma
+40.0 + (-28.8196)*query.twxv_twx_calma
+40.0 + (-3.1802)*query.twxv_twx_calma
+40.0 + (-3.8095)*query.twxv_twx_calma
+40.0 + (-6.3571)*query.twxv_twx_calma
+40.832 + (6.2707)*query.twxv_twx_calma
+40.999 + (4.0497)*query.twxv_twx_calma
+41.292 + (-18.364)*query.twxv_twx_calma
+41.292 + (-22.4281)*query.twxv_twx_calma
+41.5 + (-0.5089)*query.twxv_twx_calma
+41.93 + (-1.2743)*query.twxv_twx_calma
+42 + (-20.8571)*query.twxv_twx_calma
+42.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+43.536 + (-31.3967)*query.twxv_twx_calma
+44 + (-0.744)*query.twxv_twx_calma
+44 + (-1.0119)*query.twxv_twx_calma
+44 + (-11.5714)*query.twxv_twx_calma
+44 + (-8.5568)*query.twxv_twx_calma
+44 + (0.0893)*query.twxv_twx_calma
+44 + (0.2679)*query.twxv_twx_calma
+44 + (0.375)*query.twxv_twx_calma
+44 + (9.381)*query.twxv_twx_calma
+44.3 + (0.6386)*query.twxv_twx_calma
+44.435 + (-27.5433)*query.twxv_twx_calma
+44.435 + (-30.7757)*query.twxv_twx_calma
+44.971 + (-13.6626)*query.twxv_twx_calma
+44.971 + (-8.184)*query.twxv_twx_calma
+45 * query.twxv_s
+45 + math.sin(query.anim_time*600)*35
+45.0 + (-21.7143)*query.twxv_twx_calma
+45.0 + (-28.9923)*query.twxv_twx_calma
+45.0 + (-31.4286)*query.twxv_twx_calma
+45.0 + (-32.3312)*query.twxv_twx_calma
+45.066 + (0.2417)*query.twxv_twx_calma
+45.333 + (-3.3044)*query.twxv_twx_calma
+45.43 + (6.2643)*query.twxv_twx_calma
+46 + (11.9571)*query.twxv_twx_calma
+46 + (3.7704)*query.twxv_twx_calma
+46 + (3.9388)*query.twxv_twx_calma
+46.568 + (-31.7121)*query.twxv_twx_calma
+46.748 + (-4.491)*query.twxv_twx_calma
+46.75 + (-4.2946)*query.twxv_twx_calma
+47 + (-3.2036)*query.twxv_twx_calma
+47.05 + (-11.1816)*query.twxv_twx_calma
+47.05 + (-14.9214)*query.twxv_twx_calma
+47.238 + (-18.6076)*query.twxv_twx_calma
+47.238 + (-29.448)*query.twxv_twx_calma
+47.6 + (-7.6429)*query.twxv_twx_calma
+48 + (-12.0476)*query.twxv_twx_calma
+48 + (1.1786)*query.twxv_twx_calma
+48 + (2.2041)*query.twxv_twx_calma
+48 + (2.9796)*query.twxv_twx_calma
+48.293 + (-24.1437)*query.twxv_twx_calma
+48.293 + (-33.492)*query.twxv_twx_calma
+48.326 + (5.3017)*query.twxv_twx_calma
+48.816 + (5.2096)*query.twxv_twx_calma
+49.14 + (-5.2686)*query.twxv_twx_calma
+49.577 + (-25.1813)*query.twxv_twx_calma
+49.577 + (-32.5331)*query.twxv_twx_calma
+49.577 + (-7.3519)*query.twxv_twx_calma
+49.62 + (-1.92)*query.twxv_twx_calma
+49.99 + (2.2157)*query.twxv_twx_calma
+5 * query.twxv_s
+5 + (-4.4286)*query.twxv_twx_calma
+5 + (-4.5714)*query.twxv_twx_calma
+5 + (-4.6429)*query.twxv_twx_calma
+5 + (-5.4286)*query.twxv_twx_calma
+5 + (-5.8101)*query.twxv_twx_calma
+5 + (18.1429)*query.twxv_twx_calma
+5 + math.sin(query.anim_time * 600 + -30) * 4
+5 + math.sin(query.anim_time * 600 + 320) * 10
+5 + math.sin(query.anim_time*60)*1
+5 - math.sin(query.anim_time*360)*8
+5.0 + (-0.5759)*query.twxv_twx_calma
+5.0 + (-2.2857)*query.twxv_twx_calma
+5.0 + (-3.0714)*query.twxv_twx_calma
+5.0 + (-3.2143)*query.twxv_twx_calma
+5.0 + (-3.4286)*query.twxv_twx_calma
+5.0 + (-3.5923)*query.twxv_twx_calma
+5.0 + (-3.6429)*query.twxv_twx_calma
+5.0 + (-4.4286)*query.twxv_twx_calma
+5.0 + (1.039)*query.twxv_twx_calma
+5.0 + (2.7393)*query.twxv_twx_calma
+5.0 + (4.1048)*query.twxv_twx_calma
+5.02 + (-1.3269)*query.twxv_twx_calma
+5.25 + (-2.6429)*query.twxv_twx_calma
+5.333 + (-1.1426)*query.twxv_twx_calma
+5.333 + (5.542)*query.twxv_twx_calma
+5.382 + (0.6536)*query.twxv_twx_calma
+5.402 + (-1.731)*query.twxv_twx_calma
+5.408 + (-0.7385)*query.twxv_twx_calma
+5.472 + math.sin(query.anim_time*23)*3
+5.714 + (0.6826)*query.twxv_twx_calma
+5.723 + (-0.5727)*query.twxv_twx_calma
+5.723 + (1.5631)*query.twxv_twx_calma
+5.744 + (-0.1843)*query.twxv_twx_calma
+5.744 + (8.1646)*query.twxv_twx_calma
+5.75 + (-2.4107)*query.twxv_twx_calma
+5.893 + (2.119)*query.twxv_twx_calma
+5.914 + (-1.2736)*query.twxv_twx_calma
+50 + (-0.3214)*query.twxv_twx_calma
+50 + (-0.3929)*query.twxv_twx_calma
+50 + (-0.7347)*query.twxv_twx_calma
+50 + (-0.9643)*query.twxv_twx_calma
+50 + (-1.1429)*query.twxv_twx_calma
+50 + (-6.0)*query.twxv_twx_calma
+50 + (-7.4286)*query.twxv_twx_calma
+50 + (0.2449)*query.twxv_twx_calma
+50 + (0.5153)*query.twxv_twx_calma
+50 + (0.6327)*query.twxv_twx_calma
+50 + (1.0816)*query.twxv_twx_calma
+50 + (12.9286)*query.twxv_twx_calma
+50 + math.sin(query.anim_time * 2600) * 6
+50-math.sin(query.anim_time*600+0)*25
+50.0 + (-14.2857)*query.twxv_twx_calma
+50.0 + (-15.851)*query.twxv_twx_calma
+50.0 + (-3.6517)*query.twxv_twx_calma
+50.22 + (-0.1986)*query.twxv_twx_calma
+50.458 + (-31.9069)*query.twxv_twx_calma
+50.91 + (2.93)*query.twxv_twx_calma
+51.055 + (-1.5937)*query.twxv_twx_calma
+51.09 + (-0.6214)*query.twxv_twx_calma
+51.11 + (1.2214)*query.twxv_twx_calma
+51.27 + (1.0543)*query.twxv_twx_calma
+51.37 + (1.9171)*query.twxv_twx_calma
+52 + (-1.2857)*query.twxv_twx_calma
+52 + (-9.0)*query.twxv_twx_calma
+52 + (2.8929)*query.twxv_twx_calma
+52.0 + (-17.2432)*query.twxv_twx_calma
+52.45 + (0.51)*query.twxv_twx_calma
+52.48 + (0.0043)*query.twxv_twx_calma
+52.8 + (-0.4186)*query.twxv_twx_calma
+52.88 + (-0.8586)*query.twxv_twx_calma
+53.45 + (1.4557)*query.twxv_twx_calma
+53.5 + (-5.0921)*query.twxv_twx_calma
+53.8 + (-1.1471)*query.twxv_twx_calma
+53.87 + (-1.0486)*query.twxv_twx_calma
+53.955 + (-37.5726)*query.twxv_twx_calma
+53.99 + (-1.6114)*query.twxv_twx_calma
+54 + (-10.2857)*query.twxv_twx_calma
+54 + (-3.6684)*query.twxv_twx_calma
+54 + (-4.1633)*query.twxv_twx_calma
+54.261 + (-4.1581)*query.twxv_twx_calma
+54.63 + (-2.3043)*query.twxv_twx_calma
+54.87 + (-2.02)*query.twxv_twx_calma
+55 * query.twxv_s
+55.6 + (1.0014)*query.twxv_twx_calma
+55.88 + (6.7986)*query.twxv_twx_calma
+55.95 + (-0.75)*query.twxv_twx_calma
+56 + (-15.4286)*query.twxv_twx_calma
+56.09 + (0.4386)*query.twxv_twx_calma
+56.71 + (16.3986)*query.twxv_twx_calma
+56.71 + (2.0143)*query.twxv_twx_calma
+58 * query.twxv_s
+58 + (-17.4286)*query.twxv_twx_calma
+58 + (-7.9524)*query.twxv_twx_calma
+58.368 + (3.643)*query.twxv_twx_calma
+58.609 + (-4.6441)*query.twxv_twx_calma
+58.74 + (-0.78)*query.twxv_twx_calma
+59.03 + (0.3543)*query.twxv_twx_calma
+59.4 * query.twxv_s
+59.652 + (-3.6567)*query.twxv_twx_calma
+59.985 + (2.0601)*query.twxv_twx_calma
+6 + (-10.0)*query.twxv_twx_calma
+6 + (-2.0536)*query.twxv_twx_calma
+6 + (-3.9286)*query.twxv_twx_calma
+6 + (-5.2194)*query.twxv_twx_calma
+6 + (-6.1429)*query.twxv_twx_calma
+6 + (-8.0)*query.twxv_twx_calma
+6 + (-8.4286)*query.twxv_twx_calma
+6 + (-8.7143)*query.twxv_twx_calma
+6 + (0.3333)*query.twxv_twx_calma
+6 + (0.7143)*query.twxv_twx_calma
+6 + (9.0)*query.twxv_twx_calma
+6 + math.max(0, math.sin(query.anim_time * 600 + 110)) * 70
+6 + math.max(0, math.sin(query.anim_time * 600 + 290)) * 70
+6 + math.sin((query.anim_time / 0.5) * 360 + 0) * 5
+6 + math.sin((query.anim_time / 2.0) * 360 + 0) * 3
+6 + math.sin(query.anim_time * 1200 + -40) * 4
+6 + math.sin(query.anim_time * 600 + 0) * 20
+6 + math.sin(query.anim_time * 600 + 160) * 26
+6 + math.sin(query.anim_time * 600 + 180) * 20
+6 + math.sin(query.anim_time * 600 + 200) * 22
+6 + math.sin(query.anim_time * 600 + 240) * 14
+6 + math.sin(query.anim_time * 600 + 280) * 12
+6 + math.sin(query.anim_time * 600 + 320) * 12
+6+math.sin(query.anim_time*1200)*4
+6.0 + (-0.8497)*query.twxv_twx_calma
+6.0 + (-3.4286)*query.twxv_twx_calma
+6.0 + (-4.3108)*query.twxv_twx_calma
+6.0 + (-4.3929)*query.twxv_twx_calma
+6.0 + (1.0077)*query.twxv_twx_calma
+6.0 + (1.6547)*query.twxv_twx_calma
+6.0 + (15.851)*query.twxv_twx_calma
+6.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+6.086 + (1.2736)*query.twxv_twx_calma
+6.25 + (-1.7381)*query.twxv_twx_calma
+6.282 + (-1.6628)*query.twxv_twx_calma
+6.442 + (-13.4709)*query.twxv_twx_calma
+6.442 + (-6.0904)*query.twxv_twx_calma
+6.442 + (7.3804)*query.twxv_twx_calma
+6.475 + (-1.8671)*query.twxv_twx_calma
+6.518 + (-0.7116)*query.twxv_twx_calma
+6.889 + (0.158)*query.twxv_twx_calma
+6.889 + (1.447)*query.twxv_twx_calma
+6.98 + (1.3269)*query.twxv_twx_calma
+60 * query.twxv_s
+60+math.sin(query.anim_time*600+0)*25
+60.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+60.25 + (-9.7231)*query.twxv_twx_calma
+60.6 * query.twxv_s
+61.2 * query.twxv_s
+61.25 + (-1.7443)*query.twxv_twx_calma
+61.33 + (-2.21)*query.twxv_twx_calma
+61.39 + (-1.7157)*query.twxv_twx_calma
+61.688 + (-12.1611)*query.twxv_twx_calma
+62 + (-10.0259)*query.twxv_twx_calma
+62 + (-14.5714)*query.twxv_twx_calma
+62 + (-42.2857)*query.twxv_twx_calma
+62 - math.sin(query.anim_time*1100)*8
+62.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+62.044 + (-3.4667)*query.twxv_twx_calma
+62.841 + (-28.6824)*query.twxv_twx_calma
+62.841 + (-42.8827)*query.twxv_twx_calma
+63 * query.twxv_s
+63.181 + (-3.0263)*query.twxv_twx_calma
+63.81 + (-4.2243)*query.twxv_twx_calma
+64 + (-11.3571)*query.twxv_twx_calma
+64 + (-9.4082)*query.twxv_twx_calma
+64.059 + (-2.1147)*query.twxv_twx_calma
+64.231 + (-24.7093)*query.twxv_twx_calma
+64.231 + (-44.498)*query.twxv_twx_calma
+64.568 + (0.7841)*query.twxv_twx_calma
+64.743 + (0.8941)*query.twxv_twx_calma
+65.153 + (0.481)*query.twxv_twx_calma
+65.178 + (-2.3206)*query.twxv_twx_calma
+65.667 + (-0.3281)*query.twxv_twx_calma
+65.8451 + math.sin(query.anim_time*150)*3
+65.8451 + math.sin(query.anim_time*31)*2
+65.97 + (-3.0929)*query.twxv_twx_calma
+66 * query.twxv_s
+66 + (-15.2857)*query.twxv_twx_calma
+66.009 + (-1.5956)*query.twxv_twx_calma
+66.031 + (-2.1313)*query.twxv_twx_calma
+66.054 + (-0.9133)*query.twxv_twx_calma
+66.6 + (-24.9286)*query.twxv_twx_calma
+66.72 + (1.0514)*query.twxv_twx_calma
+66.83 + (0.7643)*query.twxv_twx_calma
+67.22 + (1.0971)*query.twxv_twx_calma
+67.244 + (-2.4094)*query.twxv_twx_calma
+67.28 + (0.5486)*query.twxv_twx_calma
+67.9 + (-0.25)*query.twxv_twx_calma
+68.42 + (0.76)*query.twxv_twx_calma
+68.667 + (-25.567)*query.twxv_twx_calma
+68.79 + (-1.9214)*query.twxv_twx_calma
+7 * query.twxv_s
+7 + (-6.7143)*query.twxv_twx_calma
+7 + (8.0)*query.twxv_twx_calma
+7.0 + (-0.2679)*query.twxv_twx_calma
+7.0 + (-0.6964)*query.twxv_twx_calma
+7.0 + (-0.808)*query.twxv_twx_calma
+7.0 + (-5.0293)*query.twxv_twx_calma
+7.0 + (0.1607)*query.twxv_twx_calma
+7.0 + (0.375)*query.twxv_twx_calma
+7.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+7.025 + (1.6451)*query.twxv_twx_calma
+7.102 + (-3.6491)*query.twxv_twx_calma
+7.102 + (-7.4293)*query.twxv_twx_calma
+7.125 + (-0.1071)*query.twxv_twx_calma
+7.137 + (-3.203)*query.twxv_twx_calma
+7.143 + (-0.0169)*query.twxv_twx_calma
+7.187 + (0.109)*query.twxv_twx_calma
+7.218 + (1.3919)*query.twxv_twx_calma
+7.25 + (0.2857)*query.twxv_twx_calma
+7.274 + (-11.082)*query.twxv_twx_calma
+7.274 + (-3.849)*query.twxv_twx_calma
+7.5 + (0.0067)*query.twxv_twx_calma
+7.5 + (3.4286)*query.twxv_twx_calma
+7.586 + (1.0516)*query.twxv_twx_calma
+7.625 + (0.7924)*query.twxv_twx_calma
+7.75 + (2.346)*query.twxv_twx_calma
+7.813 + (-0.553)*query.twxv_twx_calma
+7.922 + (4.6204)*query.twxv_twx_calma
+7.98 + (0.2691)*query.twxv_twx_calma
+7.99 + (-13.9457)*query.twxv_twx_calma
+70 * query.twxv_s
+70 + (-16.0357)*query.twxv_twx_calma
+70 + math.sin(query.anim_time * 90) * 2
+70*query.twxv_bl + query.twxv_mat*math.sin(query.twxv_t*1800)*10
+70.03 + (0.3029)*query.twxv_twx_calma
+70.06 + (-4.7457)*query.twxv_twx_calma
+70.22 + (0.2314)*query.twxv_twx_calma
+70.22 + (1.1671)*query.twxv_twx_calma
+70.22 + (3.3514)*query.twxv_twx_calma
+70.23 + (5.4443)*query.twxv_twx_calma
+70.36 + (-0.5774)*query.twxv_twx_calma
+70.88 + (-1.7771)*query.twxv_twx_calma
+70.94 + (3.6086)*query.twxv_twx_calma
+71.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+71.72 + (0.0114)*query.twxv_twx_calma
+71.84 + (5.7914)*query.twxv_twx_calma
+71.94 + (3.9657)*query.twxv_twx_calma
+72 + (-18.381)*query.twxv_twx_calma
+72 + math.sin(query.anim_time*300)*4
+72.514 + (-2.2774)*query.twxv_twx_calma
+73.0 + (1.2986)*query.twxv_twx_calma
+73.32 + (-0.0486)*query.twxv_twx_calma
+73.32 + (2.8629)*query.twxv_twx_calma
+73.43 + (1.01)*query.twxv_twx_calma
+73.54 + (0.1571)*query.twxv_twx_calma
+73.64 + (-0.0143)*query.twxv_twx_calma
+73.64 + (-0.0443)*query.twxv_twx_calma
+73.64 + (-0.09)*query.twxv_twx_calma
+74 * query.twxv_s
+74 + (-0.2857)*query.twxv_twx_calma
+74 + math.sin(query.anim_time*900)*3
+74.08 + (3.2671)*query.twxv_twx_calma
+74.23 + (4.6229)*query.twxv_twx_calma
+74.67 + (4.6486)*query.twxv_twx_calma
+74.81 + (1.9329)*query.twxv_twx_calma
+74.87 + (0.1743)*query.twxv_twx_calma
+74.9 + (-0.1129)*query.twxv_twx_calma
+74.96 + (3.4429)*query.twxv_twx_calma
+75 + math.sin(query.anim_time*600)*3
+75 + math.sin(query.anim_time*600)*40
+75 + math.sin(query.anim_time*660)*3
+75 + math.sin(query.anim_time*720)*3
+75 + math.sin(query.anim_time*840)*3
+75.33 + (5.1357)*query.twxv_twx_calma
+75.94 + (7.8243)*query.twxv_twx_calma
+76 + (4.7959)*query.twxv_twx_calma
+76.19 + (0.8957)*query.twxv_twx_calma
+76.3 + (7.5514)*query.twxv_twx_calma
+76.35 + (-0.1943)*query.twxv_twx_calma
+76.51 + (-0.3843)*query.twxv_twx_calma
+76.77 + (7.2771)*query.twxv_twx_calma
+77 + (4.3265)*query.twxv_twx_calma
+77.36 + (1.3271)*query.twxv_twx_calma
+77.89 + (0.9086)*query.twxv_twx_calma
+78 * query.twxv_s
+78 + (-3.987)*query.twxv_twx_calma
+78 + (-6.7143)*query.twxv_twx_calma
+78 + math.sin((query.anim_time / 0.5) * 360 + 0) * 22
+78 + math.sin((query.anim_time / 0.7) * 360 + 0) * 3
+78+math.sin(query.anim_time*1900)*4*math.clamp((query.anim_time-0.4)*10,0,1)*math.clamp((3.6-query.anim_time)/3.2,0,1)
+78.0 + (-0.8086)*query.twxv_twx_calma
+78.03 + (-0.7571)*query.twxv_twx_calma
+78.03 + (0.4657)*query.twxv_twx_calma
+78.5 + (0.0886)*query.twxv_twx_calma
+78.76 + (-0.1257)*query.twxv_twx_calma
+78.84 + (5.3143)*query.twxv_twx_calma
+79.03 + (-1.0986)*query.twxv_twx_calma
+79.12 + (5.2329)*query.twxv_twx_calma
+79.18 + (-0.7)*query.twxv_twx_calma
+79.4 + (-1.1171)*query.twxv_twx_calma
+79.72 + (-1.3929)*query.twxv_twx_calma
+79.77 + (1.52)*query.twxv_twx_calma
+79.78 + (2.2186)*query.twxv_twx_calma
+8 * query.twxv_s
+8 + (-0.5747)*query.twxv_twx_calma
+8 + (-0.6429)*query.twxv_twx_calma
+8 + (-10.4286)*query.twxv_twx_calma
+8 + (-12.0)*query.twxv_twx_calma
+8 + (-5.7143)*query.twxv_twx_calma
+8 + (-6.8571)*query.twxv_twx_calma
+8 + (-7.5714)*query.twxv_twx_calma
+8 + (-8.0)*query.twxv_twx_calma
+8 + (-9.7143)*query.twxv_twx_calma
+8 + (10.8857)*query.twxv_twx_calma
+8 + (4.2857)*query.twxv_twx_calma
+8 + math.sin((query.anim_time / 0.5) * 360 + 0) * 12
+8 + math.sin((query.anim_time / 0.5) * 360 + 0) * 14
+8 + math.sin(query.anim_time * 600 + 240) * 18
+8 + math.sin(query.anim_time * 600 + 280) * 16
+8 + math.sin(query.anim_time * 600 + 360) * 9
+8 + math.sin(query.anim_time*600)*6
+8 + math.sin(query.anim_time*600+180)*6
+8 + math.sin(query.anim_time*660)*6
+8 + math.sin(query.anim_time*660+180)*6
+8 + math.sin(query.anim_time*720)*6
+8 + math.sin(query.anim_time*720+180)*6
+8 + math.sin(query.anim_time*840)*6
+8 + math.sin(query.anim_time*840+180)*6
+8 + math.sin(query.life_time*300)*3
+8 - math.sin(query.anim_time*720)*6
+8+math.max(0,-math.sin(query.anim_time*120))*1.0
+8+math.max(0,-math.sin(query.anim_time*120))*1.5
+8+math.max(0,-math.sin(query.anim_time*300))*6.0
+8+math.max(0,-math.sin(query.anim_time*450))*8.0
+8+math.max(0,-math.sin(query.anim_time*600))*10.0
+8+math.sin(query.anim_time*180)*5
+8+math.sin(query.anim_time*300)*3
+8.0 + (-2.2857)*query.twxv_twx_calma
+8.0 + (-4.0)*query.twxv_twx_calma
+8.0 + (-5.2857)*query.twxv_twx_calma
+8.0 + (-6.3214)*query.twxv_twx_calma
+8.0 + (-6.5714)*query.twxv_twx_calma
+8.0 + (0.5893)*query.twxv_twx_calma
+8.0 + (1.6607)*query.twxv_twx_calma
+8.0 + (1.7143)*query.twxv_twx_calma
+8.0 + (13.9048)*query.twxv_twx_calma
+8.0 + (16.0)*query.twxv_twx_calma
+8.0 + (2.3036)*query.twxv_twx_calma
+8.0 + (2.4107)*query.twxv_twx_calma
+8.0 + (2.5714)*query.twxv_twx_calma
+8.0 + (2.7321)*query.twxv_twx_calma
+8.0 + (3.869)*query.twxv_twx_calma
+8.125 + (-1.3929)*query.twxv_twx_calma
+8.333 + (9.0599)*query.twxv_twx_calma
+8.408 + (-1.1822)*query.twxv_twx_calma
+8.496 + (-0.1666)*query.twxv_twx_calma
+8.5 + (0.9848)*query.twxv_twx_calma
+8.5 + (1.6949)*query.twxv_twx_calma
+8.5 + (1.7143)*query.twxv_twx_calma
+8.5 + (1.7857)*query.twxv_twx_calma
+8.571 + (-0.2101)*query.twxv_twx_calma
+8.598 + (-0.2787)*query.twxv_twx_calma
+8.687 + (-0.113)*query.twxv_twx_calma
+8.7 + (-8.9843)*query.twxv_twx_calma
+8.792 + (4.083)*query.twxv_twx_calma
+8.875 + (-1.9821)*query.twxv_twx_calma
+8.914 + (-1.7176)*query.twxv_twx_calma
+8.95 + (11.1816)*query.twxv_twx_calma
+8.95 + (14.9214)*query.twxv_twx_calma
+8.97 + (-22.8747)*query.twxv_twx_calma
+8.97 + (-30.5247)*query.twxv_twx_calma
+80 + (-0.1558)*query.twxv_twx_calma
+80 + (-0.4286)*query.twxv_twx_calma
+80 + (-0.8571)*query.twxv_twx_calma
+80 + (0.1429)*query.twxv_twx_calma
+80 + (0.7959)*query.twxv_twx_calma
+80 + math.sin(query.anim_time*450)*10
+80 - math.sin(query.anim_time*450)*10
+80+math.sin(query.anim_time*360+270)*6
+80.09 + (0.0629)*query.twxv_twx_calma
+80.18 + (-2.2086)*query.twxv_twx_calma
+81.35 + (3.3243)*query.twxv_twx_calma
+81.912 + (-5.4774)*query.twxv_twx_calma
+82 + (-1.102)*query.twxv_twx_calma
+82 + (-2.4286)*query.twxv_twx_calma
+82.17 + (-0.3057)*query.twxv_twx_calma
+83.891 + (-6.565)*query.twxv_twx_calma
+84 * query.twxv_s
+84 + (-16.9286)*query.twxv_twx_calma
+84+math.max(0,-math.sin(query.anim_time*450))*24.0
+84+math.sin(query.anim_time*360+90)*6
+84.0 + (2.1486)*query.twxv_twx_calma
+84.1 + (-0.65)*query.twxv_twx_calma
+84.32 + (0.4443)*query.twxv_twx_calma
+85 * query.twxv_s
+85.51 + (7.3886)*query.twxv_twx_calma
+85.68 + (-0.9414)*query.twxv_twx_calma
+85.84 + (5.26)*query.twxv_twx_calma
+85.85 + (0.6129)*query.twxv_twx_calma
+86.56 + (0.2729)*query.twxv_twx_calma
+86.79 + (0.1943)*query.twxv_twx_calma
+87.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+87.05 + (11.2714)*query.twxv_twx_calma
+87.22 + (2.5843)*query.twxv_twx_calma
+87.29 + (4.1029)*query.twxv_twx_calma
+88 + (-26.6883)*query.twxv_twx_calma
+88 + (-27.3333)*query.twxv_twx_calma
+88 + (-7.0245)*query.twxv_twx_calma
+88.57 + (-0.9143)*query.twxv_twx_calma
+89.18 + (-1.3314)*query.twxv_twx_calma
+9 * query.twxv_s
+9 + (-10.6429)*query.twxv_twx_calma
+9 + (-11.2143)*query.twxv_twx_calma
+9 + (math.sin(query.anim_time*1440)*(1-query.twxv_twx_calma))*1.0
+9 + math.sin(query.anim_time * 1200 + -110) * 4
+9.0 + (-1.1918)*query.twxv_twx_calma
+9.0 + (1.631)*query.twxv_twx_calma
+9.002 + (-1.4369)*query.twxv_twx_calma
+9.019 + (-22.4164)*query.twxv_twx_calma
+9.019 + (-8.5269)*query.twxv_twx_calma
+9.019 + (13.8896)*query.twxv_twx_calma
+9.2 + (-12.6409)*query.twxv_twx_calma
+9.2 + (-9.2)*query.twxv_twx_calma
+9.216 + (-1.038)*query.twxv_twx_calma
+9.282 + (-1.8724)*query.twxv_twx_calma
+9.475 + (-2.3111)*query.twxv_twx_calma
+9.774 + (-1.628)*query.twxv_twx_calma
+9.833 + (0.798)*query.twxv_twx_calma
+9.9 + (-0.343)*query.twxv_twx_calma
+90 * query.twxv_s
+90 + (-8.2408)*query.twxv_twx_calma
+90 + (math.sin(query.anim_time*2600)*(1-query.twxv_twx_calma))*5
+90 + math.sin(query.anim_time*45)*1.5
+90 + math.sin(query.anim_time*600)*4
+90.0 + (math.sin(query.life_time * 1700)*(1-query.twxv_twx_calma)) * 1.6
+90.2 + (-0.2529)*query.twxv_twx_calma
+90.458 + (-8.9427)*query.twxv_twx_calma
+91.63 + (-9.576)*query.twxv_twx_calma
+92+math.max(0,-math.sin(query.anim_time*120))*3.0
+92+math.max(0,-math.sin(query.anim_time*120))*4.5
+92+math.max(0,-math.sin(query.anim_time*300))*18.0
+92+math.max(0,-math.sin(query.anim_time*600))*30.0
+92+math.max(0,math.sin(query.anim_time*450))*20.0
+92+math.sin(query.anim_time*360+180)*6
+92.35 + (-1.3914)*query.twxv_twx_calma
+93.25 + (-3.4586)*query.twxv_twx_calma
+93.988 + (-10.4519)*query.twxv_twx_calma
+94.32 + (-4.6671)*query.twxv_twx_calma
+95 + math.sin((query.anim_time / 0.7) * 360 + 270) * 10
+95 + math.sin((query.anim_time / 0.7) * 360 + 90) * 10
+95+math.max(0,math.sin(query.anim_time*120))*2.0
+95+math.max(0,math.sin(query.anim_time*120))*3.0
+95+math.max(0,math.sin(query.anim_time*300))*12.0
+95+math.max(0,math.sin(query.anim_time*450))*16.0
+95+math.max(0,math.sin(query.anim_time*600))*20.0
+95+math.sin(query.anim_time*1500)*5*(1-query.twxv_twx_calma)
+95+math.sin(query.anim_time*1800)*6*(1-query.twxv_twx_calma)
+95+math.sin(query.anim_time*2200)*6*(1-query.twxv_twx_calma)
+95+math.sin(query.anim_time*2600)*8*(1-query.twxv_twx_calma)
+95+math.sin(query.anim_time*900)*1.5+math.sin(query.anim_time*1500)*3*(1-query.twxv_twx_calma)
+95+math.sin(query.anim_time*900)*2.0+math.sin(query.anim_time*1500)*3*(1-query.twxv_twx_calma)
+95+math.sin(query.anim_time*900)*3.0+math.sin(query.anim_time*1500)*3*(1-query.twxv_twx_calma)
+95.27 + (4.0986)*query.twxv_twx_calma
+95.55 + (-1.8357)*query.twxv_twx_calma
+95.59 + (4.3743)*query.twxv_twx_calma
+95.81 + (10.8086)*query.twxv_twx_calma
+96+math.sin(query.anim_time*360+0)*6
+98.17 + (-2.2229)*query.twxv_twx_calma
+98.64 + (5.5343)*query.twxv_twx_calma
+99.11 + (-2.24)*query.twxv_twx_calma
+99.13 + (-8.7343)*query.twxv_twx_calma
+99.86 + (-12.2543)*query.twxv_twx_calma
+math.abs(math.cos((query.anim_time*900)))*2.2
+math.abs(math.sin((query.anim_time/0.42)*360))*1.4
+math.abs(math.sin((query.anim_time/0.46)*360))*1.6
+math.abs(math.sin((query.anim_time/0.55)*360))*0.8
+math.abs(math.sin(query.anim_time * 420)) * 0.6
+math.abs(math.sin(query.anim_time * 600)) * 1.6 - 0.5
+math.abs(math.sin(query.anim_time * 600)) * 2.2 - 0.8
+math.abs(math.sin(query.anim_time*450))*1.5
+math.abs(math.sin(query.anim_time*450))*1.8
+math.abs(math.sin(query.anim_time*540))*1.6
+math.abs(math.sin(query.anim_time*600))*0.6
+math.abs(math.sin(query.anim_time*600))*1.2
+math.abs(math.sin(query.anim_time*600))*2
+math.abs(math.sin(query.anim_time*720))*1.4
+math.abs(math.sin(query.anim_time*720))*2.5
+math.abs(math.sin(query.anim_time*720*1+0)) * 1.3 - 0.4
+math.acos(math.clamp((49.6 - math.max(math.min(query.twxv_baja + 34 * (1 - math.clamp(query.anim_time / 1.3, 0, 1)), 46), 0)) / 50.4, 0, 1))
+math.acos(math.clamp((49.6 - math.max(math.min(query.twxv_baja + 40 * math.clamp((query.anim_time - 0.9) / 0.7, 0, 1), 46), 0)) / 50.4, 0, 1))
+math.acos(math.clamp((49.6 - math.max(math.min(query.twxv_baja + 40 * math.clamp(query.anim_time / 0.8, 0, 1), 46), 0)) / 50.4, 0, 1))
+math.clamp(1 + query.anim_time * 2.5, 1, 1.6)
+math.clamp(query.twx_cam_pitch, -50, 50)
+math.clamp(query.twx_pitch, -40, 40)
+math.clamp(query.twx_yaw_rel, -75, 75)
+math.clamp(query.twx_yaw_rel, -75, 75) * 0.3
+math.cos(query.anim_time*720*1-110) * 16
+math.max(0, -math.sin(query.anim_time*450))*-25
+math.max(0, math.sin((query.anim_time / 0.5) * 360 + 270)) * 55
+math.max(0, math.sin((query.anim_time / 0.5) * 360 + 90)) * 55
+math.max(0, math.sin(query.anim_time * 360 + 270)) * 32
+math.max(0, math.sin(query.anim_time * 360 + 90)) * 32
+math.max(0, math.sin(query.anim_time*450))*-25
+math.max(0,-math.sin((query.anim_time*900)*1+0))*2.5
+math.max(0,-math.sin((query.anim_time/0.55)*360))*2.5
+math.max(0,-math.sin(query.anim_time*450))*-28
+math.max(0,math.sin((query.anim_time*900)*1+0))*2.5
+math.max(0,math.sin((query.anim_time/0.42)*360+160))*0.8
+math.max(0,math.sin((query.anim_time/0.42)*360+270))*0.8
+math.max(0,math.sin((query.anim_time/0.42)*360+340))*0.8
+math.max(0,math.sin((query.anim_time/0.42)*360+90))*0.8
+math.max(0,math.sin((query.anim_time/0.55)*360))*2.5
+math.max(0,math.sin(query.anim_time*450))*-28
+math.sin((query.anim_time / 0.5) * 360 + 0) * 15
+math.sin((query.anim_time / 0.5) * 360 + 0) * 6
+math.sin((query.anim_time / 0.5) * 360 + 0) * 7
+math.sin((query.anim_time / 0.5) * 360 + 180) * 6
+math.sin((query.anim_time / 0.5) * 360 + 90) * 6 + math.sin(query.anim_time * 1700) * 2
+math.sin((query.anim_time / 0.6) * 360 + 0) * 8
+math.sin((query.anim_time / 0.6) * 360 + 180) * 8
+math.sin((query.anim_time / 0.7) * 360 + 90) * 4
+math.sin((query.anim_time / 0.7) * 360 + 90) * 8
+math.sin((query.anim_time / 2.0) * 360 + 90) * 7
+math.sin((query.anim_time*900)*1+0)*1.4
+math.sin((query.anim_time*900)*1+0)*13
+math.sin((query.anim_time*900)*1+0)*14
+math.sin((query.anim_time*900)*1+0)*8
+math.sin((query.anim_time*900)*1+0)*9
+math.sin((query.anim_time*900)*1+100)*12
+math.sin((query.anim_time*900)*1+20)*20+math.sin((query.anim_time*900)*2+60)*5
+math.sin((query.anim_time*900)*1+20)*20-math.sin((query.anim_time*900)*2+60)*5
+math.sin((query.anim_time*900)*1+20)*24+math.sin((query.anim_time*900)*2+60)*6
+math.sin((query.anim_time*900)*1+20)*24-math.sin((query.anim_time*900)*2+60)*6
+math.sin((query.anim_time*900)*1+60)*10
+math.sin((query.anim_time/0.42)*360+0)*38
+math.sin((query.anim_time/0.42)*360+180)*38
+math.sin((query.anim_time/0.42)*360+250)*38
+math.sin((query.anim_time/0.42)*360+45)*7-6
+math.sin((query.anim_time/0.42)*360+70)*38
+math.sin((query.anim_time/0.42)*360+90)*0.6
+math.sin((query.anim_time/0.46)*360+0)*24
+math.sin((query.anim_time/0.46)*360+0)*26
+math.sin((query.anim_time/0.46)*360+180)*24
+math.sin((query.anim_time/0.46)*360+180)*26
+math.sin((query.anim_time/0.46)*360+90)*6
+math.sin((query.anim_time/0.46)*720+0)*10
+math.sin((query.anim_time/0.55)*360)*2
+math.sin((query.anim_time/0.55)*360)*5
+math.sin((query.anim_time/0.55)*360*2)*0.3
+math.sin((query.anim_time/0.55)*360*2)*3
+math.sin((query.anim_time/0.55)*360*2)*4
+math.sin((query.anim_time/0.55)*360+180)*8
+math.sin(query.anim_time * 120) * 2
+math.sin(query.anim_time * 150) * 3
+math.sin(query.anim_time * 1500) * 20
+math.sin(query.anim_time * 1500) * 25
+math.sin(query.anim_time * 160) * 1.8
+math.sin(query.anim_time * 160) * 2
+math.sin(query.anim_time * 1700) * 10
+math.sin(query.anim_time * 180 + 0) * 4
+math.sin(query.anim_time * 1900) * 10
+math.sin(query.anim_time * 1900) * 5
+math.sin(query.anim_time * 1900) * 6
+math.sin(query.anim_time * 200) * 3
+math.sin(query.anim_time * 200) * 5
+math.sin(query.anim_time * 2000) * 4
+math.sin(query.anim_time * 2100) * 0.3
+math.sin(query.anim_time * 2100) * 6
+math.sin(query.anim_time * 225) * 1.2
+math.sin(query.anim_time * 2300) * 3
+math.sin(query.anim_time * 2300) * 4
+math.sin(query.anim_time * 2300) * 4 * 0.4
+math.sin(query.anim_time * 240) * 4
+math.sin(query.anim_time * 240) * 6
+math.sin(query.anim_time * 260 + 0) * 6
+math.sin(query.anim_time * 260 + 140) * 6
+math.sin(query.anim_time * 260 + 70) * 6
+math.sin(query.anim_time * 2600) * 15
+math.sin(query.anim_time * 2700) * 8
+math.sin(query.anim_time * 3000) * 20
+math.sin(query.anim_time * 45) * 1.5
+math.sin(query.anim_time * 450) * 3 + (math.sin(query.anim_time * 1300)*(1-query.twxv_twx_calma)) * 1
+math.sin(query.anim_time * 50) * 1.5
+math.sin(query.anim_time * 50) * 3 * (query.twx_lado == 0 ? 1 : -1)
+math.sin(query.anim_time * 60) * 0.25
+math.sin(query.anim_time * 60) * 1.2
+math.sin(query.anim_time * 60) * 1.5
+math.sin(query.anim_time * 60) * 2.5
+math.sin(query.anim_time * 60) * 3
+math.sin(query.anim_time * 60) * 4
+math.sin(query.anim_time * 600 + -135) * 16
+math.sin(query.anim_time * 600 + -180) * 20
+math.sin(query.anim_time * 600 + -200) * 10
+math.sin(query.anim_time * 600 + -225) * 24
+math.sin(query.anim_time * 600 + -225) * 24 + math.sin(query.anim_time * 600 + -180) * 14
+math.sin(query.anim_time * 600 + -35) * 16
+math.sin(query.anim_time * 600 + -35) * 5
+math.sin(query.anim_time * 600 + -35) * 6
+math.sin(query.anim_time * 600 + -45) * 10
+math.sin(query.anim_time * 600 + -60) * 6
+math.sin(query.anim_time * 600 + -70) * 8
+math.sin(query.anim_time * 600 + -90) * 13
+math.sin(query.anim_time * 600 + 0) * 42
+math.sin(query.anim_time * 600 + 0) * 6
+math.sin(query.anim_time * 600 + 0) * 7
+math.sin(query.anim_time * 600 + 120) * 6
+math.sin(query.anim_time * 600 + 140) * 25
+math.sin(query.anim_time * 600 + 145) * 16
+math.sin(query.anim_time * 600 + 145) * 5
+math.sin(query.anim_time * 600 + 180) * 42
+math.sin(query.anim_time * 600 + 180) * 55
+math.sin(query.anim_time * 600 + 20) * 10
+math.sin(query.anim_time * 600 + 20) * 18
+math.sin(query.anim_time * 600 + 200) * 10
+math.sin(query.anim_time * 600 + 200) * 18
+math.sin(query.anim_time * 600 + 320) * 25
+math.sin(query.anim_time * 600 + 360) * 55
+math.sin(query.anim_time * 70) * 5 * (query.twx_lado == 0 ? 1 : -1)
+math.sin(query.anim_time * 72) * 2
+math.sin(query.anim_time * 90 + -120) * 8.5
+math.sin(query.anim_time * 90 + -160) * 10.0
+math.sin(query.anim_time * 90 + -200) * 11.5
+math.sin(query.anim_time * 90 + -40) * 10.0
+math.sin(query.anim_time * 90 + -40) * 4
+math.sin(query.anim_time * 90 + -40) * 5.5
+math.sin(query.anim_time * 90 + -80) * 11.5
+math.sin(query.anim_time * 90 + -80) * 5
+math.sin(query.anim_time * 90 + -80) * 7.0
+math.sin(query.anim_time * 90 + 0) * 2
+math.sin(query.anim_time * 90 + 0) * 4.0
+math.sin(query.anim_time * 90 + 0) * 8.5
+math.sin(query.anim_time * 90 + 120) * 2
+math.sin(query.anim_time * 90 + 120) * 4.0
+math.sin(query.anim_time * 90 + 30) * 2 * (query.twx_lado == 0 ? 1 : -1)
+math.sin(query.anim_time * 90 + 40) * 7.0
+math.sin(query.anim_time * 90 + 80) * 5.5
+math.sin(query.anim_time*1080)*30
+math.sin(query.anim_time*120)*0.30000000000000004
+math.sin(query.anim_time*120)*0.4
+math.sin(query.anim_time*120)*0.44999999999999996
+math.sin(query.anim_time*120)*0.6
+math.sin(query.anim_time*120)*1
+math.sin(query.anim_time*120)*2
+math.sin(query.anim_time*120)*7
+math.sin(query.anim_time*120+40)*2
+math.sin(query.anim_time*120+60)*4
+math.sin(query.anim_time*1200)*3
+math.sin(query.anim_time*1200)*4
+math.sin(query.anim_time*130+60)*7
+math.sin(query.anim_time*1300)*28
+math.sin(query.anim_time*1300)*28 + math.sin(query.anim_time*2100)*10
+math.sin(query.anim_time*1300)*30
+math.sin(query.anim_time*1500)*10
+math.sin(query.anim_time*1500)*4*math.clamp(1-query.anim_time/2.5,0,1)
+math.sin(query.anim_time*1700)*45
+math.sin(query.anim_time*1700)*5
+math.sin(query.anim_time*180)*0.2
+math.sin(query.anim_time*180)*0.25
+math.sin(query.anim_time*180)*0.3
+math.sin(query.anim_time*180)*0.4
+math.sin(query.anim_time*180)*3
+math.sin(query.anim_time*180)*6
+math.sin(query.anim_time*180+0)*0.25
+math.sin(query.anim_time*180+60)*6
+math.sin(query.anim_time*1800)*6
+math.sin(query.anim_time*1800)*8
+math.sin(query.anim_time*2100)*10
+math.sin(query.anim_time*2300)*24
+math.sin(query.anim_time*240)*4
+math.sin(query.anim_time*2400)*10*(1-query.twxv_twx_calma)
+math.sin(query.anim_time*2400)*50
+math.sin(query.anim_time*2400)*50 + math.sin(query.anim_time*3700)*22
+math.sin(query.anim_time*2600)*14
+math.sin(query.anim_time*2600)*30
+math.sin(query.anim_time*300)*1.7999999999999998
+math.sin(query.anim_time*300)*10
+math.sin(query.anim_time*300)*12
+math.sin(query.anim_time*300)*13
+math.sin(query.anim_time*300)*17
+math.sin(query.anim_time*300)*2
+math.sin(query.anim_time*300)*2.4
+math.sin(query.anim_time*300)*4
+math.sin(query.anim_time*300)*6
+math.sin(query.anim_time*300)*8
+math.sin(query.anim_time*300)*9
+math.sin(query.anim_time*300+60)*6
+math.sin(query.anim_time*3000)*40
+math.sin(query.anim_time*330)*11
+math.sin(query.anim_time*330)*15
+math.sin(query.anim_time*330)*19
+math.sin(query.anim_time*3400)*60
+math.sin(query.anim_time*360)*1.5
+math.sin(query.anim_time*360)*12
+math.sin(query.anim_time*360)*16
+math.sin(query.anim_time*360)*20
+math.sin(query.anim_time*360)*3
+math.sin(query.anim_time*360)*8
+math.sin(query.anim_time*400)*3
+math.sin(query.anim_time*402)*5
+math.sin(query.anim_time*420)*10
+math.sin(query.anim_time*420)*14
+math.sin(query.anim_time*45)*2
+math.sin(query.anim_time*45+0)*1.5
+math.sin(query.anim_time*450)*2
+math.sin(query.anim_time*450)*2.4000000000000004
+math.sin(query.anim_time*450)*22
+math.sin(query.anim_time*450)*24
+math.sin(query.anim_time*450)*28
+math.sin(query.anim_time*450)*3.2
+math.sin(query.anim_time*450)*4
+math.sin(query.anim_time*450)*5
+math.sin(query.anim_time*50)*10
+math.sin(query.anim_time*520)*16 + (math.sin(query.anim_time*1170)*(1-query.twxv_twx_calma))*9
+math.sin(query.anim_time*540)*6
+math.sin(query.anim_time*554)*-6
+math.sin(query.anim_time*554)*3
+math.sin(query.anim_time*60)*0.6
+math.sin(query.anim_time*60)*4
+math.sin(query.anim_time*60)*5
+math.sin(query.anim_time*60)*6+math.sin(query.anim_time*1500)*1.5*(1-query.twxv_twx_calma)
+math.sin(query.anim_time*600)*25
+math.sin(query.anim_time*600)*26
+math.sin(query.anim_time*600)*3
+math.sin(query.anim_time*600)*3.0
+math.sin(query.anim_time*600)*32
+math.sin(query.anim_time*600)*4
+math.sin(query.anim_time*600)*4.0
+math.sin(query.anim_time*600+0)*35
+math.sin(query.anim_time*600+180)*25
+math.sin(query.anim_time*600+40)*8
+math.sin(query.anim_time*660)*4
+math.sin(query.anim_time*700)*9
+math.sin(query.anim_time*700+0)*6
+math.sin(query.anim_time*720)*10
+math.sin(query.anim_time*720)*4
+math.sin(query.anim_time*720)*8
+math.sin(query.anim_time*720*1+0) * 7
+math.sin(query.anim_time*720*1+100) * 4
+math.sin(query.anim_time*720*1+140) * 3
+math.sin(query.anim_time*720*1-100) * 6
+math.sin(query.anim_time*720*1-120) * 4
+math.sin(query.anim_time*720*1-140) * 8
+math.sin(query.anim_time*720*1-160) * 5
+math.sin(query.anim_time*720*1-20) * 0.4
+math.sin(query.anim_time*720*1-20) * 5
+math.sin(query.anim_time*720*1-40) * 3
+math.sin(query.anim_time*720*1-50) * 3
+math.sin(query.anim_time*720*1-60) * 7
+math.sin(query.anim_time*720*1-70) * 4
+math.sin(query.anim_time*720*1-80) * 4
+math.sin(query.anim_time*720*1-80) * 5
+math.sin(query.anim_time*720*1-90) * 4
+math.sin(query.anim_time*720*2-60) * 2
+math.sin(query.anim_time*80)*3
+math.sin(query.anim_time*80+30)*4
+math.sin(query.anim_time*840)*4
+math.sin(query.anim_time*90)*-6
+math.sin(query.anim_time*90)*0.15
+math.sin(query.anim_time*90)*0.25
+math.sin(query.anim_time*90)*0.4
+math.sin(query.anim_time*90)*1.5
+math.sin(query.anim_time*90)*2
+math.sin(query.anim_time*90)*3
+math.sin(query.anim_time*90)*4
+math.sin(query.anim_time*90)*4+math.sin(query.anim_time*1300)*1.5*(1-query.twxv_twx_calma)
+math.sin(query.anim_time*90)*6
+math.sin(query.anim_time*90)*8
+math.sin(query.anim_time*90+0)*2
+math.sin(query.anim_time*90+1)*3
+math.sin(query.anim_time*90+2)*5
+math.sin(query.anim_time*90+2.5)*3
+math.sin(query.anim_time*90+3.5)*5
+math.sin(query.anim_time*90+40)*4
+math.sin(query.anim_time*90+90)*1.5
+math.sin(query.anim_time*900)*12
+math.sin(query.anim_time*900)*4
+math.sin(query.anim_time*900)*6
+math.sin(query.anim_time*900)*6+math.sin(query.anim_time*1500)*2*(1-query.twxv_twx_calma)
+math.sin(query.life_time * 1300) * 2.5 * (1-query.twxv_twx_calma)
+math.sin(query.life_time * 1400) * 6
+math.sin(query.life_time * 1400) * 8
+math.sin(query.life_time * 420) * 4 * (1-query.twxv_twx_calma)
+math.sin(query.life_time * 420) * 6 * (1-query.twxv_twx_calma*0.6)
+math.sin(query.life_time * 420) * 7 * (1-query.twxv_twx_calma*0.6)
+math.sin(query.life_time * 60) * 3
+math.sin(query.life_time * 950) * 12 * (1-query.twxv_twx_calma*0.6)
+math.sin(query.life_time*110)*5
+math.sin(query.life_time*1200)*4
+math.sin(query.life_time*1400)*10
+math.sin(query.life_time*170)*4
+math.sin(query.life_time*230)*4
+math.sin(query.life_time*240)*6
+math.sin(query.life_time*27)*2
+math.sin(query.life_time*40)*2
+math.sin(query.life_time*40)*3
+math.sin(query.life_time*45)*3
+math.sin(query.life_time*55)*3
+math.sin(query.life_time*60)*1.2
+math.sin(query.life_time*700)*4
+math.sin(query.life_time*90)*3
+math.sin(query.life_time*90)*3 + query.twx_cuello
+math.sin(query.life_time*90)*4
+query.anim_time > 6 ? math.sin(query.anim_time * 240) * 4 : 0
+query.anim_time*720
+query.anim_time*900
+query.life_time > 0.75 ? math.sin(query.life_time*2300)*4 : 0
+query.life_time > 0.75 ? math.sin(query.life_time*2900)*2.5 : 0
+query.twx_brazo
+query.twx_cam_pitch
+query.twx_cam_pitch * math.clamp(query.distance_from_camera / 2.5, 0.12, 0.55)
+query.twx_fino == 1 ? -7.2 : 0
+query.twx_inclina - 40
+query.twx_inclina - 45
+query.twx_inclina - 55
+query.twx_inclina - 58
+query.twx_inclina - 62
+query.twx_inclina - 64
+query.twx_inclina - 70
+query.twx_lado < 0 ? -1 : 1
+query.twx_parte==1 ? -73.41 : -61.35
+query.twx_pitch
+query.twx_yaw
+query.twxv_alto ? -115 : -158
+query.twxv_alto ? -118 : -160
+query.twxv_alto ? -128 : -162
+query.twxv_alto ? -135 : -166
+query.twxv_alto ? -20 : -26
+query.twxv_alto ? -24 : -10
+query.twxv_alto ? -24 : -30
+query.twxv_alto ? -30 : -16
+query.twxv_alto ? -30 : -34
+query.twxv_alto ? 1 : 0
+query.twxv_alto ? 1.0 : 0.85
+query.twxv_alto ? 115 : 158
+query.twxv_alto ? 118 : 160
+query.twxv_alto ? 128 : 162
+query.twxv_alto ? 135 : 166
+query.twxv_alto ? 32 : 34
+query.twxv_alto ? 36 : 40
+query.twxv_f==3?0:(query.twxv_em?(query.twxv_p<0.7?0.25+query.twxv_p*0.36:0.5+(query.twxv_p-0.7)*1.67):1)
+query.twxv_g*86 - query.twxv_e*14 + (query.twxv_an == 1 ? 8 : 0)*(1 - query.twxv_g) + query.twxv_tap*(18 + math.sin(query.life_time*1800)*6) + (query.twxv_an == 4 ? math.sin(query.life_time*900)*10 : 0)
+query.twxv_mat*10
+query.twxv_run*(-18-math.max(0,math.sin(query.life_time*720))*30)+query.twxv_idle*(-4-math.sin(query.life_time*150)*5)+query.twxv_em*(query.twxv_p<0.7?-90-math.sin(query.life_time*300)*35:-90*(1-(query.twxv_p-0.7)/0.3))+query.twxv_scr*(-78-math.sin(query.life_time*2400)*6)
+query.twxv_run*(-4 + math.sin(query.twxv_t*720 + 60)*8) - 8*query.twxv_bl - query.twxv_mat*30
+query.twxv_run*(-6 + query.twxv_s*14) + query.twxv_esc*(-150 + math.sin(query.twxv_t*360)*25) - query.twxv_caer*40 - query.twxv_salto*120 - query.twxv_mat*110 - query.twxv_agach*10
+query.twxv_run*(-8-math.sin(query.life_time*720)*16)+query.twxv_idle*(0)+query.twxv_em*(query.twxv_p<0.6?-16-math.sin(query.life_time*300)*10:0)+query.twxv_scr*(-10)
+query.twxv_run*(-math.abs(math.sin(query.life_time*720))*2.5)+query.twxv_idle*(math.sin(query.life_time*150)*0.8)+query.twxv_em*(0)+query.twxv_scr*(0)
+query.twxv_run*(-math.sin(query.life_time*720)*25)+query.twxv_idle*(0)+query.twxv_em*(0)+query.twxv_scr*(-30)
+query.twxv_run*(-math.sin(query.life_time*720)*30)+query.twxv_idle*(0)+query.twxv_em*(0)+query.twxv_scr*(0)
+query.twxv_run*(-math.sin(query.life_time*720)*7)+query.twxv_idle*(math.sin(query.life_time*150)*4)+query.twxv_em*(query.twxv_p<0.6?math.sin(query.life_time*300)*10:0)+query.twxv_scr*(math.sin(query.life_time*2400)*5)
+query.twxv_run*(0)+query.twxv_idle*(0)+query.twxv_em*(0)+query.twxv_scr*(math.cos(query.life_time*2400)*0.3)
+query.twxv_run*(0)+query.twxv_idle*(0)+query.twxv_em*(0)+query.twxv_scr*(math.sin(query.life_time*2400)*0.4)
+query.twxv_run*(10)+query.twxv_idle*(6)+query.twxv_em*(0)+query.twxv_scr*(22)
+query.twxv_run*(14)+query.twxv_idle*(0)+query.twxv_em*(query.twxv_p<0.6?60:(query.twxv_p<0.7?60+(query.twxv_p-0.6)*200:80-(query.twxv_p-0.7)*266))+query.twxv_scr*(0)
+query.twxv_run*(18+math.max(0,-math.sin(query.life_time*720))*30)+query.twxv_idle*(4-math.sin(query.life_time*150)*5)+query.twxv_em*(query.twxv_p<0.7?90-math.sin(query.life_time*300)*35:90*(1-(query.twxv_p-0.7)/0.3))+query.twxv_scr*(78+math.sin(query.life_time*2400)*6)
+query.twxv_run*(4 + math.sin(query.twxv_t*720 + 60)*8) + 8*query.twxv_br + query.twxv_mat*30
+query.twxv_run*(6 + query.twxv_s*14) + query.twxv_esc*(150 + math.sin(query.twxv_t*360)*25) + query.twxv_caer*40 + query.twxv_salto*120 + query.twxv_mat*110 + query.twxv_agach*10
+query.twxv_run*(8-math.sin(query.life_time*720)*16)+query.twxv_idle*(0)+query.twxv_em*(query.twxv_p<0.6?16-math.sin(query.life_time*300)*10:0)+query.twxv_scr*(10)
+query.twxv_run*(math.sin(query.life_time*720)*12)+query.twxv_idle*(math.sin(query.life_time*150+40)*16)+query.twxv_em*(query.twxv_p<0.6?math.sin(query.life_time*600)*20:0)+query.twxv_scr*(math.sin(query.life_time*2400)*8)
+query.twxv_run*(math.sin(query.life_time*720)*25)+query.twxv_idle*(0)+query.twxv_em*(0)+query.twxv_scr*(-30)
+query.twxv_run*(math.sin(query.life_time*720)*30)+query.twxv_idle*(0)+query.twxv_em*(0)+query.twxv_scr*(0)
+query.twxv_run*(math.sin(query.life_time*720)*5)+query.twxv_idle*(0)+query.twxv_em*(query.twxv_p<0.6?math.sin(query.life_time*300)*8:0)+query.twxv_scr*(0)
+query.twxv_run*10 + query.twxv_agach*35 + query.twxv_desl*70
+query.twxv_run*4
+query.twxv_run*math.abs(query.twxv_s)*2.0 - query.twxv_agach*10 + query.twxv_salto*4
+query.twxv_run*math.max(0, query.twxv_s)*22 - query.twxv_salto*40 - query.twxv_agach*40
+query.twxv_run*query.twxv_s*20
+query.twxv_run*query.twxv_s*24
+query.twxv_run*query.twxv_s*5
+query.twxv_s < 0 ? (query.twxv_ma * 0.15) : -4
+query.twxv_s < 0 ? (query.twxv_ma * 0.75) : -4
+query.twxv_s < 0 ? -(math.sin(query.anim_time * 450) * 6 + (math.sin(query.anim_time * 1300)*(1-query.twxv_twx_calma)) * 1.5) : 0
+query.twxv_s < 0 ? -10 : 0
+query.twxv_s < 0 ? -14 : 0
+query.twxv_s < 0 ? -2 : 0
+query.twxv_s < 0 ? -20 : 0
+query.twxv_s < 0 ? -28 : 0
+query.twxv_s < 0 ? -4 : 0
+query.twxv_s < 0 ? -40 : 0
+query.twxv_s < 0 ? -40 : 30
+query.twxv_s < 0 ? -44 : 34
+query.twxv_s < 0 ? -48 : 0
+query.twxv_s < 0 ? -48 : 10
+query.twxv_s < 0 ? -math.sin(query.anim_time * 225) * 3 : 0
+query.twxv_s < 0 ? 0.2 : 1
+query.twxv_s < 0 ? 0.32 : 1
+query.twxv_s < 0 ? 0.55 : 1
+query.twxv_s < 0 ? 0.6 : 1
+query.twxv_s < 0 ? 0.7 : 1
+query.twxv_s < 0 ? 1 : 1
+query.twxv_s < 0 ? 1.0 : 1
+query.twxv_s < 0 ? 100 : -4
+query.twxv_s < 0 ? 104 : -4
+query.twxv_s < 0 ? 104 : -58
+query.twxv_s < 0 ? 108 : -62
+query.twxv_s < 0 ? 112 : -4
+query.twxv_s < 0 ? 112 : -40
+query.twxv_s < 0 ? 165 : -4
+query.twxv_s < 0 ? 165 : -70
+query.twxv_s < 0 ? 25 : 0
+query.twxv_s < 0 ? 25 : 10
+query.twxv_s < 0 ? 35 : -4
+query.twxv_s < 0 ? 60 : -20
+query.twxv_s < 0 ? 60 : 0
+query.twxv_s < 0 ? 78 : -4
+query.twxv_s < 0 ? 82 : -4
+query.twxv_s < 0 ? 84 : -4
+query.twxv_s < 0 ? math.sin(query.anim_time * 240) * 4 : 0
+query.twxv_s < 0 ? query.twxv_ma : -4
+query.twxv_s > 0 ? -(query.twxv_ma * 0.15) : 4
+query.twxv_s > 0 ? -(query.twxv_ma * 0.75) : 4
+query.twxv_s > 0 ? -100 : 4
+query.twxv_s > 0 ? -104 : 4
+query.twxv_s > 0 ? -104 : 58
+query.twxv_s > 0 ? -108 : 62
+query.twxv_s > 0 ? -112 : 4
+query.twxv_s > 0 ? -112 : 40
+query.twxv_s > 0 ? -165 : 4
+query.twxv_s > 0 ? -165 : 70
+query.twxv_s > 0 ? -25 : -10
+query.twxv_s > 0 ? -25 : 0
+query.twxv_s > 0 ? -35 : 4
+query.twxv_s > 0 ? -6 : -20
+query.twxv_s > 0 ? -60 : -116
+query.twxv_s > 0 ? -60 : -119
+query.twxv_s > 0 ? -60 : -120
+query.twxv_s > 0 ? -60 : -150
+query.twxv_s > 0 ? -60 : -194
+query.twxv_s > 0 ? -60 : -197
+query.twxv_s > 0 ? -60 : 0
+query.twxv_s > 0 ? -60 : 20
+query.twxv_s > 0 ? -78 : 4
+query.twxv_s > 0 ? -82 : 4
+query.twxv_s > 0 ? -84 : 4
+query.twxv_s > 0 ? -query.twxv_ma : 4
+query.twxv_s > 0 ? 0 : -100
+query.twxv_s > 0 ? 0 : -112
+query.twxv_s > 0 ? 0 : -117
+query.twxv_s > 0 ? 0 : -121
+query.twxv_s > 0 ? 0 : -50
+query.twxv_s > 0 ? 0 : -60
+query.twxv_s > 0 ? 0 : -8
+query.twxv_s > 0 ? 0 : 0
+query.twxv_s > 0 ? 0.2 : 1
+query.twxv_s > 0 ? 0.32 : 1
+query.twxv_s > 0 ? 0.55 : 1
+query.twxv_s > 0 ? 0.6 : 1
+query.twxv_s > 0 ? 0.7 : 1
+query.twxv_s > 0 ? 1 : 1
+query.twxv_s > 0 ? 1.0 : 1
+query.twxv_s > 0 ? 10 : 0
+query.twxv_s > 0 ? 100 : 0
+query.twxv_s > 0 ? 112 : 0
+query.twxv_s > 0 ? 116 : 60
+query.twxv_s > 0 ? 117 : 0
+query.twxv_s > 0 ? 119 : 60
+query.twxv_s > 0 ? 120 : 60
+query.twxv_s > 0 ? 121 : 0
+query.twxv_s > 0 ? 14 : 0
+query.twxv_s > 0 ? 150 : 60
+query.twxv_s > 0 ? 194 : 60
+query.twxv_s > 0 ? 197 : 60
+query.twxv_s > 0 ? 2 : 0
+query.twxv_s > 0 ? 20 : 0
+query.twxv_s > 0 ? 20 : 6
+query.twxv_s > 0 ? 28 : 0
+query.twxv_s > 0 ? 4 : 0
+query.twxv_s > 0 ? 40 : -30
+query.twxv_s > 0 ? 40 : 0
+query.twxv_s > 0 ? 44 : -34
+query.twxv_s > 0 ? 48 : -10
+query.twxv_s > 0 ? 48 : 0
+query.twxv_s > 0 ? 50 : 0
+query.twxv_s > 0 ? 60 : 0
+query.twxv_s > 0 ? 8 : 0
+query.twxv_s > 0 ? math.sin(query.anim_time * 225) * 3 : 0
+query.twxv_s > 0 ? math.sin(query.anim_time * 240) * 4 : 0
+query.twxv_s > 0 ? math.sin(query.anim_time * 450) * 6 + (math.sin(query.anim_time * 1300)*(1-query.twxv_twx_calma)) * 1.5 : 0
+query.twxv_scr?-2.5:0
+query.twxv_scr?2.4:1
+query.twxv_scr?4.6:1
+query.twxv_twx_ang
+query.twxv_twx_ang * 0.9
+query.twxv_twx_ang * 2 - math.max(0, -query.twxv_twx_sw)
+query.twxv_twx_ang * 2 - math.max(0, query.twxv_twx_sw)
