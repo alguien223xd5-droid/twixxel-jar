@@ -112,7 +112,8 @@ def convert_geo():
         for g in doc.get("minecraft:geometry", []):      # formatos viejos (vanilla / Classic Aspect): se omiten
             ident = g["description"]["identifier"]
             name = ident.replace("geometry.", "", 1).lower()
-            single = {"format_version": doc["format_version"], "minecraft:geometry": [g]}
+            fv = doc["format_version"] if doc["format_version"] in ("1.12.0", "1.14.0", "1.21.0", "1.21.2", "1.21.20") else "1.12.0"
+            single = {"format_version": fv, "minecraft:geometry": [g]}   # GeckoLib 4.4.9 solo acepta esas versiones
             target = os.path.join(out, name + ".geo.json")
             # GeckoLib 4.4.9 crashea al cargar poly_mesh (Array must have size 1): se conserva el modelo que ya
             # habia (p. ej. twx_verityball con cubos; la malla real va aparte en verity_mesh.json) o se quita la malla
