@@ -1,3 +1,12 @@
+!(query.twx_fino != 1) ? -7.2 : 0
+!(query.twx_parte != 1) ? -73.41 : -61.35
+!(query.twxv_f != 3)?0:(query.twxv_em?(query.twxv_p<0.7?0.25+query.twxv_p*0.36:0.5+(query.twxv_p-0.7)*1.67):1)
+(!(query.twx_brazo != 0) ? -132 : -138)
+(!(query.twx_brazo != 0) ? -40 : -40)
+(!(query.twx_brazo != 0) ? 96 : 114)
+(!(query.twx_brazo != 0) ? 96 : 114) + 15
+(!(query.twx_modo != 4) ? 180 : 0) + math.sin(query.life_time * 80) * 2.5
+(!(query.twxv_an != 1) ? math.sin(query.life_time*420)*3 : 0)*(1 - query.twxv_g) + query.twxv_tap*math.sin(query.life_time*1500)*8 + query.twxv_e*math.sin(query.life_time*500)*7
 ((1 - query.twxv_g)*query.twxv_c + query.twxv_g) * (1 + query.twxv_sal*0.12)
 (0) + ((((query.twxv_sc) * (1)) + (-1)) * (81.0))
 (0.6) * (query.twxv_sc)
@@ -31,13 +40,7 @@
 (math.sin(query.life_time*160)*2.5) * (query.twx_quieta ? 0 : 1)
 (math.sin(query.life_time*200+70)*2) * (query.twx_quieta ? 0 : 1)
 (math.sin(query.life_time*220)*2) * (query.twx_quieta ? 0 : 1)
-(query.twx_brazo == 0 ? -132 : -138)
-(query.twx_brazo == 0 ? -40 : -40)
-(query.twx_brazo == 0 ? 96 : 114)
-(query.twx_brazo == 0 ? 96 : 114) + 15
-(query.twx_fase < 2 && query.twxv_an == 0 && query.twxv_tap < 0.1 ? math.sin(query.life_time*90)*0.6 : 0) + query.twxv_e*math.abs(math.sin(query.life_time*360))*4 + query.twxv_sal*3
-(query.twx_modo == 4 ? 180 : 0) + math.sin(query.life_time * 80) * 2.5
-(query.twxv_an == 1 ? math.sin(query.life_time*420)*3 : 0)*(1 - query.twxv_g) + query.twxv_tap*math.sin(query.life_time*1500)*8 + query.twxv_e*math.sin(query.life_time*500)*7
+(query.twx_fase < 2 && !(query.twxv_an != 0) && query.twxv_tap < 0.1 ? math.sin(query.life_time*90)*0.6 : 0) + query.twxv_e*math.abs(math.sin(query.life_time*360))*4 + query.twxv_sal*3
 (query.twxv_s < 0 ? (0.6 + (query.twxv_arm - 0.6) * 0.3) : 1) * (query.twxv_sc)
 (query.twxv_s < 0 ? (0.6 + (query.twxv_arm - 0.6) * 0.75) : 1) * (query.twxv_sc)
 (query.twxv_s < 0 ? 0.6 : 1) * (query.twxv_sc)
@@ -1183,7 +1186,7 @@
 -78.667 + (5.9687)*query.twxv_twx_calma
 -79.0 + (2.881)*query.twxv_twx_calma
 -79.0 + (8.8096)*query.twxv_twx_calma
--8 * (query.twx_lado == 0 ? 1 : -1) * math.clamp(1 - query.anim_time / 1.2, 0, 1)
+-8 * (!(query.twx_lado != 0) ? 1 : -1) * math.clamp(1 - query.anim_time / 1.2, 0, 1)
 -8 * query.twxv_s
 -8 + (0.1538)*query.twxv_twx_calma
 -8 + (0.8498)*query.twxv_twx_calma
@@ -1362,8 +1365,8 @@
 -math.sin(query.anim_time*900)*3
 -math.sin(query.life_time*45)*3
 -query.twx_body_yaw + query.twx_cam_yaw
--query.twx_body_yaw + query.twx_cam_yaw + (query.twx_lado == 1 ? 180 : 0)
--query.twx_body_yaw + query.twx_cam_yaw + (query.twx_lado == 1 ? 90 : -90)
+-query.twx_body_yaw + query.twx_cam_yaw + (!(query.twx_lado != 1) ? 180 : 0)
+-query.twx_body_yaw + query.twx_cam_yaw + (!(query.twx_lado != 1) ? 90 : -90)
 -query.twx_body_yaw + query.twx_cam_yaw - 90
 -query.twx_pitch * (1 - math.clamp((query.anim_time - 0.8) / 0.8, 0, 1))
 -query.twx_pitch * math.clamp(query.anim_time / 0.6, 0, 1)
@@ -3196,7 +3199,7 @@ math.sin(query.anim_time * 3000) * 20
 math.sin(query.anim_time * 45) * 1.5
 math.sin(query.anim_time * 450) * 3 + (math.sin(query.anim_time * 1300)*(1-query.twxv_twx_calma)) * 1
 math.sin(query.anim_time * 50) * 1.5
-math.sin(query.anim_time * 50) * 3 * (query.twx_lado == 0 ? 1 : -1)
+math.sin(query.anim_time * 50) * 3 * (!(query.twx_lado != 0) ? 1 : -1)
 math.sin(query.anim_time * 60) * 0.25
 math.sin(query.anim_time * 60) * 1.2
 math.sin(query.anim_time * 60) * 1.5
@@ -3230,7 +3233,7 @@ math.sin(query.anim_time * 600 + 200) * 10
 math.sin(query.anim_time * 600 + 200) * 18
 math.sin(query.anim_time * 600 + 320) * 25
 math.sin(query.anim_time * 600 + 360) * 55
-math.sin(query.anim_time * 70) * 5 * (query.twx_lado == 0 ? 1 : -1)
+math.sin(query.anim_time * 70) * 5 * (!(query.twx_lado != 0) ? 1 : -1)
 math.sin(query.anim_time * 72) * 2
 math.sin(query.anim_time * 90 + -120) * 8.5
 math.sin(query.anim_time * 90 + -160) * 10.0
@@ -3246,7 +3249,7 @@ math.sin(query.anim_time * 90 + 0) * 4.0
 math.sin(query.anim_time * 90 + 0) * 8.5
 math.sin(query.anim_time * 90 + 120) * 2
 math.sin(query.anim_time * 90 + 120) * 4.0
-math.sin(query.anim_time * 90 + 30) * 2 * (query.twx_lado == 0 ? 1 : -1)
+math.sin(query.anim_time * 90 + 30) * 2 * (!(query.twx_lado != 0) ? 1 : -1)
 math.sin(query.anim_time * 90 + 40) * 7.0
 math.sin(query.anim_time * 90 + 80) * 5.5
 math.sin(query.anim_time*1080)*30
@@ -3423,7 +3426,6 @@ query.life_time > 0.75 ? math.sin(query.life_time*2900)*2.5 : 0
 query.twx_brazo
 query.twx_cam_pitch
 query.twx_cam_pitch * math.clamp(query.distance_from_camera / 2.5, 0.12, 0.55)
-query.twx_fino == 1 ? -7.2 : 0
 query.twx_inclina - 40
 query.twx_inclina - 45
 query.twx_inclina - 55
@@ -3432,7 +3434,6 @@ query.twx_inclina - 62
 query.twx_inclina - 64
 query.twx_inclina - 70
 query.twx_lado < 0 ? -1 : 1
-query.twx_parte==1 ? -73.41 : -61.35
 query.twx_pitch
 query.twx_yaw
 query.twxv_alto ? -115 : -158
@@ -3452,8 +3453,7 @@ query.twxv_alto ? 128 : 162
 query.twxv_alto ? 135 : 166
 query.twxv_alto ? 32 : 34
 query.twxv_alto ? 36 : 40
-query.twxv_f==3?0:(query.twxv_em?(query.twxv_p<0.7?0.25+query.twxv_p*0.36:0.5+(query.twxv_p-0.7)*1.67):1)
-query.twxv_g*86 - query.twxv_e*14 + (query.twxv_an == 1 ? 8 : 0)*(1 - query.twxv_g) + query.twxv_tap*(18 + math.sin(query.life_time*1800)*6) + (query.twxv_an == 4 ? math.sin(query.life_time*900)*10 : 0)
+query.twxv_g*86 - query.twxv_e*14 + (!(query.twxv_an != 1) ? 8 : 0)*(1 - query.twxv_g) + query.twxv_tap*(18 + math.sin(query.life_time*1800)*6) + (!(query.twxv_an != 4) ? math.sin(query.life_time*900)*10 : 0)
 query.twxv_mat*10
 query.twxv_run*(-18-math.max(0,math.sin(query.life_time*720))*30)+query.twxv_idle*(-4-math.sin(query.life_time*150)*5)+query.twxv_em*(query.twxv_p<0.7?-90-math.sin(query.life_time*300)*35:-90*(1-(query.twxv_p-0.7)/0.3))+query.twxv_scr*(-78-math.sin(query.life_time*2400)*6)
 query.twxv_run*(-4 + math.sin(query.twxv_t*720 + 60)*8) - 8*query.twxv_bl - query.twxv_mat*30

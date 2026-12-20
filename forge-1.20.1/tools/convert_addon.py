@@ -73,6 +73,16 @@ def shortid(s):
 EXPR_HINT = re.compile(r"(query\.|math\.|\bq\.|\bv\.|variable\.|\bt\.|temp)")
 
 
+_ATOM = r"(-?\d+(?:\.\d+)?|(?:query|q|variable|v|math)\.[a-z_0-9]+)"
+
+
+def fix_compare(s):
+    s = re.sub(_ATOM + r"\s*==\s*" + _ATOM, r"!(\1 != \2)", s)
+    s = re.sub(_ATOM + r"\s*>=\s*" + _ATOM, r"!(\1 < \2)", s)
+    s = re.sub(_ATOM + r"\s*<=\s*" + _ATOM, r"!(\1 > \2)", s)
+    return s
+
+
 def fix_molang(s):
     """Convierte Molang de Bedrock a lo que entiende GeckoLib (query.property -> variable.p_x)."""
     if not isinstance(s, str) or not EXPR_HINT.search(s):
@@ -87,6 +97,8 @@ def fix_molang(s):
     s = re.sub(r"\b(?:query|q)\.body_y_rotation\b", "query.twx_body_yaw", s)
     s = re.sub(r"\bq\.", "query.", s)
     s = re.sub(r"\b(?:v|variable)\.([a-z_0-9]+)", r"query.twxv_\1", s)
+    # El parser de GeckoLib 4.4.9 (mclib) no entiende ==, >= ni <=: se reescriben con != , < y >
+    s = fix_compare(s)
     s = re.sub(r"\btrue\b", "1", s)
     s = re.sub(r"\bfalse\b", "0", s)
     return s
