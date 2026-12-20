@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [forge-1.20.1]
-    paths: ['.github/workflows/smoke.yml']
+    paths: ['.github/workflows/smoke.yml', 'forge-1.20.1/build.gradle']
 
 jobs:
   server:
