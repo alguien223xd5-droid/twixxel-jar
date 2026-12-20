@@ -9,7 +9,7 @@ public class Probe {
         for (String line : Files.readAllLines(Paths.get(a[0]))) {
             if (line.isBlank()) continue;
             try {
-                MolangParser.INSTANCE.parseOneLine(line, null);
+                MolangParser.parseJson(new com.google.gson.JsonPrimitive(line));
                 System.out.println("OK   " + line);
             } catch (Throwable t) {
                 bad++;
