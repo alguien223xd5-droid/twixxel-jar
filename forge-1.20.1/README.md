@@ -489,3 +489,9 @@ Entidades: 114 definiciones (45 nuevas, `stalker_observer` se conserva aunque 5.
 - `twx_verityball.geo.json` volvio a traer el `poly_mesh` de la 7.6.6 (la conversion de la Tanda 68 deshizo el arreglo de las primeras tandas) y GeckoLib 4.4.9 crashea al leerlo: "JsonSyntaxException: Array must have size 1, but has size 3" (PolyMesh). Restaurado el modelo con cubos, con `format_version` 1.12.0 porque GeckoLib 4.4.9 rechaza la 1.19.0 (la malla real sigue en `verity_mesh.json`; las texturas de la Verity son identicas en la 7.6.6). `tools/convert_addon.py` ya no vuelve a meter `poly_mesh`.
 - Nueva prueba de arranque en GitHub Actions (`.github/workflows/smoke.yml`): instala un servidor Forge 1.20.1-47.3.0 con GeckoLib 4.4.9 y el jar, crea un mundo y corre 60 s; y arranca el cliente con pantalla virtual hasta cargar todos los recursos. Falla si hay crash. Se lanza a mano (Actions > Prueba de arranque > Run workflow).
 - `build.gradle`: remapeo del refmap de mixins en las ejecuciones de desarrollo (GeckoLib no arrancaba en runClient). No afecta al jar.
+
+## Tanda 85
+- Las animaciones de "mirar al jugador" (cabezas que te siguen con la vista, la bola de la Verity, mascotas, goat_bed, ventanas, etc.) no se cargaban: usaban `query.rotation_to_camera(...)`, `query.body_y_rotation` y `query.property(...)`, que GeckoLib no tiene. Ahora usan las variables del mod (`twx_cam_pitch`, `twx_cam_yaw`, `twx_body_yaw`, `twx_<prop>`).
+- GeckoLib 4.4.9 tampoco entiende `==`, `>=` ni `<=`: se reescribieron como `!(a != b)`, `!(a < b)` y `!(a > b)` (17 expresiones: vigilante6, asomandome, grip, estrella, locust, pelea_rg...).
+- El conversor (`tools/convert_addon.py`) hace todo esto solo de ahora en adelante.
+- Nueva prueba `.github/workflows/molang.yml`: pasa las ~3600 expresiones de las animaciones por el parser real de GeckoLib (0 fallos). La prueba de arranque del cliente ya no muestra ningún "Unable to parse animation".
